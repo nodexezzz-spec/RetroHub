@@ -39,6 +39,21 @@ body{height:100svh;min-height:100%;overscroll-behavior:none}
 #gameTools:focus-within,#gameTools:hover{opacity:1}
 .tool{background:#151515dd;border:1px solid #ffffff30;color:#eee;border-radius:4px;padding:10px 12px;font-size:11px;font-weight:700;backdrop-filter:blur(8px)}
 #loadError{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;color:#bbb;font-size:14px;line-height:1.6;background:#000}
+#azaharControls{display:none;position:absolute;inset:0;z-index:16;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none}
+.az-cluster{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));display:grid;gap:7px;pointer-events:auto}
+#azDpad{left:clamp(14px,4vw,58px);grid-template:repeat(2,48px)/repeat(3,48px)}
+#azFace{right:clamp(14px,4vw,58px);grid-template:repeat(2,48px)/repeat(2,48px)}
+.az-key{width:48px;height:48px;border:1px solid #ffffff40;border-radius:15px;background:#151515c9;color:#fff;font-size:15px;font-weight:700;backdrop-filter:blur(8px);touch-action:none;box-shadow:0 3px 12px #0008}
+.az-key:active{background:#ffffff45}
+#azDpad [data-az-key="ArrowUp"]{grid-area:1/2}
+#azDpad [data-az-key="ArrowLeft"]{grid-area:2/1}
+#azDpad [data-az-key="ArrowDown"]{grid-area:2/2}
+#azDpad [data-az-key="ArrowRight"]{grid-area:2/3}
+#azSystemKeys{position:absolute;left:50%;bottom:max(29px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto}
+.az-small{width:auto;min-width:54px;height:34px;border-radius:10px;font-size:10px;padding:0 10px}
+@media(max-width:600px){#azDpad{grid-template:repeat(2,43px)/repeat(3,43px)}#azFace{grid-template:repeat(2,43px)/repeat(2,43px)}.az-key{width:43px;height:43px;border-radius:13px}#azSystemKeys{bottom:max(21px,env(safe-area-inset-bottom))}}
+@media(orientation:portrait){#azSystemKeys{bottom:max(82px,env(safe-area-inset-bottom))}}
+
 @media(max-width:600px){#slide{padding:4vh 12vw 11vh}#consoleImage{width:88vw;height:57vh}#consoleName{font-size:25px}.nav{font-size:34px;width:35px}.nav.prev{left:0}.nav.next{right:0}#romPanel img{height:150px}#gameTools{opacity:.55}}
 </style>
 </head>
@@ -68,6 +83,26 @@ body{height:100svh;min-height:100%;overscroll-behavior:none}
 </section>
 <section id="player">
 <div id="game"></div>
+<div id="azaharControls" aria-label="Controles táctiles de Nintendo 3DS">
+  <div id="azDpad" class="az-cluster">
+    <button class="az-key" data-az-key="ArrowUp" aria-label="Arriba">▲</button>
+    <button class="az-key" data-az-key="ArrowLeft" aria-label="Izquierda">◀</button>
+    <button class="az-key" data-az-key="ArrowDown" aria-label="Abajo">▼</button>
+    <button class="az-key" data-az-key="ArrowRight" aria-label="Derecha">▶</button>
+  </div>
+  <div id="azFace" class="az-cluster">
+    <button class="az-key" data-az-key="KeyX" aria-label="X">X</button>
+    <button class="az-key" data-az-key="KeyZ" aria-label="B">B</button>
+    <button class="az-key" data-az-key="KeyS" aria-label="Y">Y</button>
+    <button class="az-key" data-az-key="KeyA" aria-label="A">A</button>
+  </div>
+  <div id="azSystemKeys">
+    <button class="az-key az-small" data-az-key="ShiftRight">SELECT</button>
+    <button class="az-key az-small" data-az-key="Enter">START</button>
+    <button class="az-key az-small" data-az-key="KeyQ">L</button>
+    <button class="az-key az-small" data-az-key="KeyW">R</button>
+  </div>
+</div>
 <div id="gameTools">
 <button class="tool" id="changeRom">Cambiar ROM</button>
 <button class="tool" id="goBack">Volver</button>
@@ -201,6 +236,7 @@ async function launch(){
   $("player").style.display="block";
   $("loadError").style.display="none";
   const s=systems[index];
+  $("azaharControls").style.display=s.id==="3ds"?"block":"none";
   const game=$("game");
   game.innerHTML="";
   const old=document.getElementById("ejs-loader");if(old)old.remove();
@@ -215,9 +251,24 @@ async function launch(){
   window.EJS_player="#game";window.EJS_core=s.core;window.EJS_gameUrl=romObjectUrl;window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_startOnLoaded=true;window.EJS_fullscreenOnLoaded=true;window.EJS_gameName=currentRom.name;window.EJS_color="#d8d8d8";window.EJS_backgroundColor="#000000";window.EJS_askBeforeExit=false;
   const script=document.createElement("script");script.id="ejs-loader";script.src="https://cdn.emulatorjs.org/stable/data/loader.js";script.onerror=()=>{$("loadError").style.display="flex";$("loadError").textContent="No se pudo cargar EmulatorJS. Comprueba tu conexión y vuelve a elegir la ROM."};document.body.appendChild(script)
 }
-function openRomPicker(){disposeAzahar();const s=systems[index];$("player").style.display="none";$("romScreen").style.display="flex";$("romImage").hidden=!s.img;if(s.img)$("romImage").src=s.img;$("romTitle").textContent="Cambiar ROM · "+s.name;$("fileName").textContent="";$("romInput").value="";$("romInput").click()}
+function openRomPicker(){disposeAzahar();$("azaharControls").style.display="none";const s=systems[index];$("player").style.display="none";$("romScreen").style.display="flex";$("romImage").hidden=!s.img;if(s.img)$("romImage").src=s.img;$("romTitle").textContent="Cambiar ROM · "+s.name;$("fileName").textContent="";$("romInput").value="";$("romInput").click()}
 $("changeRom").onclick=openRomPicker;
-$("goBack").onclick=()=>{disposeAzahar();if(romObjectUrl){URL.revokeObjectURL(romObjectUrl);romObjectUrl=null}currentRom=null;$("player").style.display="none";$("romScreen").style.display="none";$("catalog").style.display="flex";$("game").innerHTML="";render()};
+function sendAzaharKey(code,type){
+  const w=azaharPlayer?.iframe?.contentWindow;
+  if(!w)return;
+  w.dispatchEvent(new w.KeyboardEvent(type,{code,key:code,bubbles:true,cancelable:true}));
+}
+document.querySelectorAll("[data-az-key]").forEach(button=>{
+  const code=button.dataset.azKey;
+  const down=e=>{e.preventDefault();sendAzaharKey(code,"keydown")};
+  const up=e=>{e.preventDefault();sendAzaharKey(code,"keyup")};
+  button.addEventListener("pointerdown",down);
+  button.addEventListener("pointerup",up);
+  button.addEventListener("pointercancel",up);
+  button.addEventListener("lostpointercapture",up);
+});
+
+$("goBack").onclick=()=>{disposeAzahar();$("azaharControls").style.display="none";if(romObjectUrl){URL.revokeObjectURL(romObjectUrl);romObjectUrl=null}currentRom=null;$("player").style.display="none";$("romScreen").style.display="none";$("catalog").style.display="flex";$("game").innerHTML="";render()};
 render();
 </script>
 </body>

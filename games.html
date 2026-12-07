@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>RetroHub Games</title>
+<style>
+:root{color-scheme:dark;--white:#f7f7f7}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:var(--white);font-family:Arial,Helvetica,sans-serif}
+body{height:100svh;overscroll-behavior:none}
+#catalog{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#feature{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:7vh 8vw 10vh;cursor:pointer;user-select:none}
+#art{position:absolute;inset:0;background:radial-gradient(ellipse at 68% 48%,#6b102b66 0,transparent 42%),radial-gradient(ellipse at 25% 35%,#153d7766 0,transparent 43%),linear-gradient(115deg,#050505 8%,#111 48%,#050505 100%);overflow:hidden}
+#art:before{content:"";position:absolute;inset:-30%;opacity:.18;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:9px 9px;transform:rotate(-12deg)}
+#art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,#000b 35%,#0004 72%,#000b 100%),linear-gradient(0deg,#000 0%,transparent 30%,transparent 75%,#0008 100%)}
+#artImage{position:absolute;right:4vw;top:50%;transform:translateY(-50%);width:min(58vw,850px);height:min(68vh,680px);object-fit:contain;filter:drop-shadow(0 25px 55px #000);opacity:.88}
+#copy{position:relative;z-index:2;width:min(560px,90vw);margin-right:auto;text-align:left}
+.eyebrow{font-size:11px;letter-spacing:4px;color:#c9c9c9;text-transform:uppercase;margin-bottom:22px}
+#gameTitle{font-size:clamp(36px,6.2vw,82px);font-weight:900;line-height:.94;letter-spacing:-3px;text-transform:uppercase;margin:0;max-width:680px;text-shadow:0 4px 30px #000}
+#gameTitle span{color:#e6d9d2}
+#subtitle{color:#bdbdbd;font-size:14px;line-height:1.7;max-width:430px;margin:22px 0 25px}
+.meta{display:flex;gap:12px;align-items:center;color:#aaa;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:27px}
+.meta i{width:4px;height:4px;background:#777;border-radius:50%}
+#play{border:0;border-radius:4px;background:#f4f4f4;color:#080808;padding:15px 27px;font-size:12px;font-weight:900;letter-spacing:1.4px;cursor:pointer;box-shadow:0 8px 30px #0008}
+#play:active{transform:scale(.98)}
+#count{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:3px;color:#666;white-space:nowrap;z-index:3}
+#player{position:fixed;inset:0;z-index:5;display:none;background:#000;overflow:auto;align-items:center;justify-content:center}
+#emu{width:100%;max-width:1100px;min-height:100%;margin:auto;background:#000;display:flex;align-items:center;justify-content:center}
+#tools{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;z-index:20}
+.tool{background:#151515dd;border:1px solid #ffffff30;color:#eee;border-radius:4px;padding:10px 14px;font-size:11px;font-weight:700;backdrop-filter:blur(8px);cursor:pointer}
+#loadMessage{position:fixed;z-index:15;inset:auto 18px 22px;text-align:center;color:#888;font-size:11px;pointer-events:none}
+@media(max-width:700px){
+ #feature{padding:7vh 8vw 12vh;align-items:flex-end}
+ #artImage{right:-16vw;top:32%;width:112vw;height:52vh;opacity:.5}
+ #art:after{background:linear-gradient(0deg,#000 0%,#000c 35%,#0003 100%),linear-gradient(90deg,#0007,transparent)}
+ #copy{margin:0 0 5vh}
+ #gameTitle{font-size:clamp(39px,11vw,64px);letter-spacing:-2px}
+ #subtitle{font-size:13px;margin:17px 0 20px}
+}
+</style>
+</head>
+<body>
+<main id="catalog">
+ <section id="feature" aria-label="Juego destacado">
+  <div id="art"></div>
+  <img id="artImage" src="https://adb.arcadeitalia.net/?mame=mvsc&amp;type=ingame" alt="Imagen de Marvel vs. Capcom: Clash of Super Heroes" onerror="this.style.display='none'">
+  <div id="copy">
+   <div class="eyebrow">RetroHub · Juego destacado</div>
+   <h1 id="gameTitle">MARVEL VS. <span>CAPCOM</span></h1>
+   <p id="subtitle">Clash of Super Heroes. El clásico juego de lucha arcade de Capcom y Marvel, presentado desde RetroHub.</p>
+   <div class="meta"><span>ARCADE</span><i></i><span>CPS-2</span><i></i><span>1998</span></div>
+   <button id="play" type="button">▶ &nbsp; JUGAR</button>
+  </div>
+  <div id="count">01 / 01</div>
+ </section>
+</main>
+<section id="player" aria-label="Emulador">
+ <div id="tools"><button id="back" class="tool" type="button">← VOLVER</button></div>
+ <div id="emu"></div>
+ <div id="loadMessage">Cargando el emulador…</div>
+</section>
+<script>
+var NepPlayer = "#emu";
+var NepEmu = "cps2";
+var NepZoom = "enable";
+var NepMaxWidth = "1100px";
+var NepLang = "en";
+var gameUrl = "https://data.neptunjs.com/roms/cps/mvsc.zip";
+
+const $ = id => document.getElementById(id);
+let loaderAdded = false;
+function startGame(){
+ $("catalog").style.display = "none";
+ $("player").style.display = "flex";
+ $("loadMessage").textContent = "Conectando con NeptunJS…";
+ if(loaderAdded) return;
+ loaderAdded = true;
+ const script = document.createElement("script");
+ script.src = "https://mem.neptunjs.com/njs/njsLoader.js";
+ script.type = "text/javascript";
+ script.async = true;
+ script.onerror = () => {
+  $("loadMessage").textContent = "No se pudo cargar NeptunJS. Comprueba tu conexión e inténtalo de nuevo.";
+  loaderAdded = false;
+ };
+ script.onload = () => { $("loadMessage").textContent = ""; };
+ document.body.appendChild(script);
+}
+function backToCatalog(){ window.location.reload(); }
+$("play").addEventListener("click",startGame);
+$("back").addEventListener("click",backToCatalog);
+</script>
+</body>
+</html>

@@ -1,83 +1,68 @@
 # RetroHub
 
-RetroHub es un directorio de emulación y videojuegos clásicos. La página separa los emuladores que se pueden ejecutar dentro del sitio de los programas y catálogos que solo ofrecen una página externa.
+RetroHub es una página sencilla para elegir una consola, cargar un archivo propio y abrir un emulador en el navegador.
 
 Web: https://nodexezzz-spec.github.io/RetroHub/
 
-## Qué se puede ejecutar dentro de RetroHub
+## Cómo se usa
 
-### EmulatorJS — integrado en la página
+1. Pulsa el cuadrado de la consola.
+2. Elige el motor disponible.
+3. Selecciona tu archivo cuando se te pida.
+4. El reproductor aparece debajo, dentro de RetroHub.
 
-La zona **«Jugar aquí»** utiliza EmulatorJS directamente dentro de `index.html`. No es un enlace a su menú ni un iframe a su web: el reproductor se carga en el espacio de juego de RetroHub.
+Las fotografías se cargan desde las miniaturas de los artículos de Wikipedia. Si una miniatura no está disponible, se muestra el nombre corto del sistema.
 
-Sistemas configurados:
-- NES
-- Super Nintendo
-- Game Boy / Game Boy Color
-- Game Boy Advance
-- Sega Mega Drive / Genesis
+## Motores que se pueden incrustar
 
-El visitante selecciona el sistema y carga su propio archivo compatible. El archivo se procesa en el navegador mediante una URL temporal; RetroHub no lo recibe ni lo aloja. La primera ejecución descarga el motor desde el CDN oficial de EmulatorJS.
+### EmulatorJS
 
-Documentación: https://emulatorjs.org/docs/getting-started/ y https://emulatorjs.org/docs/options/
+Es el reproductor principal. Se carga dentro de la página mediante el CDN oficial y ejecuta cores de RetroArch compilados para navegador.
 
-## Programas que no se pueden incrustar como reproductor en RetroHub
+La biblioteca incluye fichas para NES, SNES, Game Boy, Game Boy Color, Game Boy Advance, Nintendo 64, Nintendo DS, Virtual Boy, PlayStation, PSP, Mega Drive, Master System, Game Gear, Sega 32X, Sega CD, Sega Saturn, Atari 2600/5200/7800, Atari Lynx/Jaguar, 3DO, Neo Geo Pocket, WonderSwan, PC Engine, ColecoVision, Arcade, Commodore 64 y Amiga.
 
-Estos proyectos son aplicaciones independientes. Sus páginas oficiales no ofrecen un reproductor genérico que podamos insertar aquí para ejecutar juegos desde RetroHub. Por eso aparecen como enlaces externos:
+La compatibilidad real depende del core, del formato del archivo y, en algunos sistemas, de archivos de firmware/BIOS que el usuario debe aportar por su cuenta.
 
-| Proyecto | Plataforma |
-|---|---|
-| RetroArch | Multi-sistema |
-| mGBA | Game Boy, Game Boy Color y Game Boy Advance |
-| melonDS | Nintendo DS |
-| Dolphin | GameCube y Wii |
-| DuckStation | PlayStation |
-| PCSX2 | PlayStation 2 |
-| DOSBox Staging | MS-DOS |
-| SameBoy | Game Boy y Game Boy Color |
+Documentación:
+- https://emulatorjs.org/docs/getting-started/
+- https://emulatorjs.org/docs4devs/cores/
+- https://emulatorjs.org/docs/options/
 
-## Catálogos de juegos: enlaces externos
+### WebRetro
 
-Los siguientes sitios son directorios o comunidades, no un único juego que podamos incrustar entero:
+Segundo reproductor web, con interfaz independiente. Es RetroArch compilado a WebAssembly y tiene su propio selector de ROM dentro del marco incrustado.
 
-- [TIC-80](https://tic80.com/play)
-- [PICO-8 BBS](https://www.lexaloffle.com/bbs/)
-- [itch.io — Retro](https://itch.io/games/tag-retro)
-- [itch.io — GB Studio](https://itch.io/games/tag-gb-studio)
-- [js13kGames](https://js13kgames.com/)
-- [DOS Games](https://www.dosgames.com/)
-- [SuperTux](https://www.supertux.org/)
+- https://binbashbanana.github.io/webretro/
+- https://github.com/binbashbanana/webretro
 
-**Excepción importante:** itch.io permite incrustar juegos HTML5 concretos cuando el creador ha habilitado y proporciona su código oficial de inserción. Eso no significa que se pueda incrustar de forma genérica todo su catálogo. RetroHub no inventa códigos de inserción ni fuerza páginas que bloquean iframes.
+### js-dos
 
-Documentación de itch.io: https://itch.io/docs/creators/html5
+Motor específico para MS-DOS. La ficha de PC permite cargar bundles .jsdos y muestra el reproductor en la página. No acepta una ROM de consola ni un ZIP cualquiera: el archivo debe ser un bundle preparado para js-dos.
+
+- https://js-dos.com/dos-api.html
+- https://js-dos.com/overview.html
+
+La documentación de js-dos indica que la compatibilidad móvil de la rama v8 sigue en desarrollo, así que puede variar en móviles y tabletas.
+
+## Límites
+
+- No existe un único emulador web que ejecute absolutamente todas las consolas.
+- GameCube, Wii, PS2 y otras plataformas exigentes no se muestran como compatibles aquí: no hay un reproductor web genérico fiable para añadirlas simplemente con un selector.
+- Algunos sistemas necesitan BIOS/firmware. RetroHub no distribuye esos archivos.
+- La primera carga descarga código y datos de los motores desde sus proyectos oficiales; se necesita conexión.
+- Los archivos seleccionados se usan desde el navegador y no se suben a RetroHub.
+- La página no aloja ROMs, juegos comerciales, BIOS ni firmware. Utiliza solo archivos que tengas derecho a utilizar.
 
 ## Estructura
 
-```
-RetroHub/
-├── index.html
-├── assets/
-│   ├── css/
-│   │   ├── main.css
-│   │   └── guides.css
-│   └── js/
-│       └── main.js
-├── guias/
-│   ├── emuladores-retro.html
-│   ├── juegos-retro-gratis.html
-│   └── jugar-retro-en-navegador.html
-├── robots.txt
-├── sitemap.xml
-└── README.md
-```
+    RetroHub/
+    ├── index.html
+    ├── assets/
+    │   ├── css/main.css
+    │   └── js/main.js
+    ├── guias/
+    ├── robots.txt
+    ├── sitemap.xml
+    └── README.md
 
-## Desarrollo
-
-Es una web estática. No necesita compilación ni dependencias locales. Se publica con GitHub Pages desde la raíz de la rama `main`.
-
-## Legal y privacidad
-
-RetroHub no distribuye ROMs, BIOS, firmware ni juegos comerciales. Usa únicamente archivos que tengas derecho a utilizar. Los archivos que el visitante selecciona para el reproductor se quedan en su sesión del navegador y no se suben al repositorio.
-
-Los nombres, marcas y proyectos enlazados pertenecen a sus respectivos propietarios.
+Proyecto estático, preparado para GitHub Pages.

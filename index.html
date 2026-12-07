@@ -1,97 +1,153 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11131b"><meta name="description" content="RetroHub: juega a tus propios juegos retro directamente en el navegador con EmulatorJS.">
-<title>RetroHub — juega en el navegador</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>RetroHub</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
-:root{--bg:#10121a;--panel:#191c28;--panel2:#222638;--text:#f7f7fb;--muted:#a3a8ba;--accent:#a78bfa;--accent2:#6ee7d2;--line:#ffffff13}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#40336a55,transparent 36%),var(--bg);color:var(--text);font-family:Nunito,system-ui,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}
-header{height:74px;padding:0 clamp(16px,4vw,56px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#10121aeF;backdrop-filter:blur(16px);z-index:10}.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:-.7px}.logo{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,#a78bfa,#65e6cf);display:grid;place-items:center;color:#151523;font-size:21px;box-shadow:0 6px 24px #a78bfa35}.brand span span{color:var(--accent)}.topright{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:1px}
-main{max-width:1180px;margin:auto;padding:42px clamp(16px,4vw,42px) 80px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}.eyebrow{color:var(--accent2);font-size:11px;font-weight:900;letter-spacing:2.4px;text-transform:uppercase}.hero h1{font-size:clamp(35px,6vw,65px);line-height:.98;letter-spacing:-3px;margin:12px 0}.hero p{color:var(--muted);max-width:560px;line-height:1.65;margin:14px 0 0}.hero-art{font-size:clamp(62px,10vw,112px);filter:drop-shadow(0 15px 28px #a78bfa30);transform:rotate(-8deg);padding:0 18px 8px}
-.stepbar{display:flex;gap:10px;align-items:center;margin:30px 0 20px}.step{display:flex;align-items:center;gap:9px;color:#777e91;font-weight:900;font-size:12px;letter-spacing:.7px}.step b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);color:#aab0c2}.step.active{color:var(--text)}.step.active b{background:var(--accent);color:#171324}.step-line{height:1px;width:42px;background:var(--line)}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.toolbar h2{font-size:20px;margin:0;letter-spacing:-.5px}.search{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 14px;color:var(--text);width:min(250px,100%);outline:none}.search:focus{border-color:var(--accent)}
-.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 14px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 13px;border-radius:99px;font-size:12px;font-weight:800}.chip.active{background:#a78bfa22;border-color:#a78bfa77;color:#d9ccff}
-.carousel-wrap{position:relative}.console-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-auto-columns: minmax(190px, 1fr);grid-template-rows:repeat(2,auto);gap:13px;overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 2px 17px;scrollbar-width:thin;scrollbar-color:#55506a transparent}.console-card{scroll-snap-align:start;text-align:left;min-height:174px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#222638,#171a25);padding:17px;position:relative;overflow:hidden;color:var(--text);transition:.2s;min-width:190px}.console-card:hover{transform:translateY(-3px);border-color:#a78bfa88}.console-card.selected{border:2px solid var(--accent);background:linear-gradient(145deg,#342b50,#1c2030);box-shadow:0 8px 30px #a78bfa1b}.console-icon{font-size:37px;margin-bottom:12px;display:block}.console-name{font-weight:900;font-size:15px;display:block}.console-company{font-size:11px;color:var(--muted);font-weight:800;margin-top:3px;display:block}.console-tag{position:absolute;right:13px;top:14px;font-size:9px;letter-spacing:.7px;color:var(--accent2);background:#6ee7d211;border:1px solid #6ee7d233;border-radius:99px;padding:4px 7px}.carousel-hint{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:1px}.arrows{display:flex;gap:7px}.arrow{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:white}
-.selection{margin-top:24px;background:linear-gradient(110deg,#242039,#1a1e2b);border:1px solid #a78bfa44;border-radius:20px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.selection-info{display:flex;align-items:center;gap:14px}.selection-icon{font-size:34px}.selection h3{margin:0;font-size:17px}.selection p{margin:3px 0 0;color:var(--muted);font-size:12px}.primary{border:0;border-radius:13px;padding:13px 20px;background:linear-gradient(120deg,#b39aff,#8b78ed);color:#171324;font-weight:900;box-shadow:0 7px 22px #a78bfa2a}.primary:disabled{opacity:.35;cursor:not-allowed}.secondary{border:1px solid var(--line);border-radius:12px;padding:11px 16px;background:var(--panel2);color:var(--text);font-weight:800}
-#romSection{display:none;margin-top:24px}.rom-box{border:1px dashed #a78bfa88;background:#a78bfa0b;border-radius:20px;padding:32px 22px;text-align:center}.rom-box .big{font-size:46px}.rom-box h2{margin:10px 0 5px}.rom-box p{color:var(--muted);font-size:13px;line-height:1.6;margin:0 auto 18px;max-width:520px}.file-label{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#171324;font-weight:900;padding:13px 19px;border-radius:13px;cursor:pointer}.file-label input{display:none}.file-name{margin-top:14px;font-size:12px;color:var(--accent2);font-weight:800;overflow-wrap:anywhere}.format-note{font-size:11px!important;margin-top:12px!important}
-#playerSection{display:none;margin-top:26px}.player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.player-head h2{font-size:20px;margin:0}.player-meta{color:var(--muted);font-size:12px}.player-frame{background:#05060a;border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:320px;position:relative}.player-frame #game{width:100%;height:min(72vh,720px);min-height:320px}.player-frame #game canvas{max-width:100%;max-height:100%;object-fit:contain}.loading-note{padding:30px;text-align:center;color:var(--muted)}.player-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
-.notice{color:var(--muted);font-size:11px;line-height:1.6;margin-top:25px;border-top:1px solid var(--line);padding-top:17px}.notice a{color:var(--accent2)}footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:#73798b;font-size:11px}
-@media(min-width:850px){.console-grid{grid-auto-columns:calc((100% - 39px)/4);grid-template-rows:repeat(2,auto)}}@media(max-width:600px){header{height:62px}.topright{display:none}main{padding-top:30px}.hero{align-items:center}.hero-art{padding:0;font-size:65px}.hero h1{letter-spacing:-2px}.console-grid{grid-auto-columns: minmax(165px, 46vw)}.selection{padding:17px}.selection .primary{width:100%}.rom-box{padding:25px 14px}.step-line{width:20px}}
+:root{color-scheme:dark;--white:#f7f7f7;--muted:#a5a5a5}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:var(--white);font-family:Arial,Helvetica,sans-serif}
+body{height:100svh;min-height:100%;overscroll-behavior:none}
+#catalog{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y}
+#slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5vh 8vw 10vh;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+#consoleImage{display:block;width:min(78vw,900px);height:min(67vh,680px);object-fit:contain;filter:drop-shadow(0 22px 40px #ffffff12);pointer-events:none;transition:opacity .22s ease,transform .35s ease}
+#slide.changing #consoleImage{opacity:0;transform:scale(.96)}
+#consoleName{font-size:clamp(23px,3vw,39px);font-weight:700;letter-spacing:-.7px;margin:12px 0 0;text-align:center}
+#maker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-top:8px}
+#tapHint{font-size:11px;color:#686868;letter-spacing:1.6px;text-transform:uppercase;margin-top:25px}
+#count{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:2px;color:#656565;white-space:nowrap}
+.nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#777;font-size:42px;width:54px;height:80px;opacity:.5;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+.nav:active{opacity:1;color:white}.nav.prev{left:10px}.nav.next{right:10px}
+#romScreen{position:fixed;inset:0;z-index:5;display:none;background:#000;align-items:center;justify-content:center;padding:24px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+#romPanel{width:min(480px,100%);text-align:center}
+#romPanel img{width:min(52vw,280px);height:190px;object-fit:contain;filter:drop-shadow(0 12px 30px #fff2)}
+#romPanel h1{font-size:clamp(23px,5vw,34px);margin:18px 0 8px}
+#romPanel p{color:#999;font-size:13px;line-height:1.6;margin:0 auto 25px;max-width:380px}
+.pick{display:inline-flex;align-items:center;justify-content:center;background:#f4f4f4;color:#080808;border:0;border-radius:4px;padding:15px 25px;font-size:13px;font-weight:800;letter-spacing:.5px;cursor:pointer}
+#fileName{color:#bbb;font-size:12px;margin-top:16px;overflow-wrap:anywhere}
+#romFoot{color:#5d5d5d;font-size:10px;line-height:1.5;margin-top:28px}
+#romInput{display:none}
+#player{position:fixed;inset:0;z-index:8;display:none;background:#000;overflow:hidden}
+#game{position:absolute;inset:0;width:100%;height:100%;background:#000}
+#game canvas{max-width:100%;max-height:100%;object-fit:contain}
+#gameTools{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;z-index:20;display:flex;gap:7px;opacity:.12;transition:opacity .2s}
+#gameTools:focus-within,#gameTools:hover{opacity:1}
+.tool{background:#151515dd;border:1px solid #ffffff30;color:#eee;border-radius:4px;padding:10px 12px;font-size:11px;font-weight:700;backdrop-filter:blur(8px)}
+#loadError{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;color:#bbb;font-size:14px;line-height:1.6;background:#000}
+@media(max-width:600px){#slide{padding:4vh 12vw 11vh}#consoleImage{width:88vw;height:57vh}#consoleName{font-size:25px}.nav{font-size:34px;width:35px}.nav.prev{left:0}.nav.next{right:0}#romPanel img{height:150px}#gameTools{opacity:.55}}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">✦</div><span>Retro<span>Hub</span></span></div><div class="topright">TU COLECCIÓN · TU NAVEGADOR</div></header>
-<main>
-<section class="hero"><div><div class="eyebrow">PLAYER RETRO · POWERED BY EMULATORJS</div><h1>Tu máquina del<br>tiempo empieza aquí.</h1><p>Elige una consola deslizando por el catálogo, carga tu propio archivo de juego y juega directamente en el navegador. Sin instalaciones.</p></div><div class="hero-art">🕹️</div></section>
-<div class="stepbar"><div class="step active" id="step1"><b>1</b> CONSOLA</div><div class="step-line"></div><div class="step" id="step2"><b>2</b> TU ROM</div><div class="step-line"></div><div class="step" id="step3"><b>3</b> JUGAR</div></div>
-<div class="toolbar"><h2>Explora las consolas</h2><input class="search" id="search" placeholder="⌕  Buscar consola..." aria-label="Buscar consola"></div>
-<div class="filters" id="filters"></div>
-<div class="carousel-wrap"><div class="console-grid" id="consoleGrid" aria-label="Carrusel de consolas"></div><div class="carousel-hint"><span>← Desliza para descubrir más consolas →</span><div class="arrows"><button class="arrow" id="prev" aria-label="Anterior">←</button><button class="arrow" id="next" aria-label="Siguiente">→</button></div></div></div>
-<div class="selection"><div class="selection-info"><div class="selection-icon" id="selectedIcon">🎮</div><div><h3 id="selectedName">Selecciona una consola</h3><p id="selectedDesc">Toca una tarjeta para elegir el sistema</p></div></div><button class="primary" id="continueBtn" disabled>Elegir esta consola →</button></div>
-<section id="romSection"><div class="rom-box"><div class="big">📂</div><h2 id="romTitle">Carga tu juego</h2><p id="romDescription">Selecciona un archivo ROM que ya tengas. El archivo se procesa localmente en tu navegador y no se sube a RetroHub.</p><label class="file-label">＋ Seleccionar archivo<input type="file" id="romInput"></label><div class="file-name" id="fileName"></div><p class="format-note" id="formatNote">Formatos admitidos dependen de la consola seleccionada.</p></div></section>
-<section id="playerSection"><div class="player-head"><div><h2 id="playingTitle">Ahora jugando</h2><div class="player-meta" id="playingMeta"></div></div><button class="secondary" id="backBtn">← Cambiar consola</button></div><div class="player-frame"><div id="game"><div class="loading-note" id="loadingNote">Preparando el emulador…</div></div></div><div class="player-actions"><button class="secondary" id="fullscreenBtn">⛶ Pantalla completa</button><button class="secondary" id="restartBtn">↻ Reiniciar juego</button><button class="secondary" id="newRomBtn">＋ Cambiar ROM</button></div></section>
-<div class="notice">RetroHub no incluye juegos ni distribuye ROMs. Usa únicamente copias de juegos que tengas derecho a utilizar. EmulatorJS se carga desde su CDN oficial; la primera carga necesita conexión a Internet. La compatibilidad y el rendimiento dependen del navegador y del dispositivo. <a href="https://emulatorjs.org/docs4devs/cores/" target="_blank" rel="noopener">Ver documentación de núcleos</a>.</div>
-</main><footer>RETROHUB · Hecho para preservar la diversión de los videojuegos clásicos</footer>
+<section id="catalog" aria-label="Consolas">
+<button class="nav prev" id="prev" aria-label="Consola anterior">‹</button>
+<div id="slide" role="button" tabindex="0" aria-label="Toca para cargar una ROM">
+<img id="consoleImage" alt="">
+<div id="consoleName"></div>
+<div id="maker"></div>
+<div id="tapHint">Toca para elegir tu ROM</div>
+</div>
+<button class="nav next" id="next" aria-label="Siguiente consola">›</button>
+<div id="count"></div>
+</section>
+<section id="romScreen">
+<div id="romPanel">
+<img id="romImage" alt="">
+<h1 id="romTitle">Carga tu juego</h1>
+<p>Selecciona el archivo del juego que tienes guardado en tu dispositivo. Se abrirá directamente en el emulador y no se subirá a ningún servidor.</p>
+<label class="pick" for="romInput">SELECCIONAR ROM</label>
+<input id="romInput" type="file">
+<div id="fileName"></div>
+<div id="romFoot">RetroHub no incluye ROMs. Utiliza archivos que tengas derecho a usar.<br>La primera carga necesita conexión a Internet.</div>
+</div>
+</section>
+<section id="player">
+<div id="game"></div>
+<div id="gameTools">
+<button class="tool" id="changeRom">Cambiar ROM</button>
+<button class="tool" id="goBack">Volver</button>
+</div>
+<div id="loadError"></div>
+</section>
 <script>
-const systems = [
-{id:'nes',name:'Nintendo Entertainment System',short:'NES / Famicom',maker:'Nintendo',icon:'🟥',group:'Nintendo',format:'.nes, .unf, .zip',desc:'La 8-bit que lo empezó todo',core:'fceumm'},
-{id:'snes',name:'Super Nintendo',short:'SNES / Super Famicom',maker:'Nintendo',icon:'🟪',group:'Nintendo',format:'.smc, .sfc, .zip',desc:'16 bits, color y aventuras',core:'snes9x'},
-{id:'gb',name:'Game Boy',short:'Game Boy',maker:'Nintendo',icon:'⬜',group:'Nintendo',format:'.gb, .zip',desc:'La portátil legendaria',core:'gambatte'},
-{id:'gbc',emulator:'gb',name:'Game Boy Color',short:'Game Boy Color',maker:'Nintendo',icon:'🟩',group:'Nintendo',format:'.gbc, .gb, .zip',desc:'Un mundo de color en tu bolsillo',core:'gambatte'},
-{id:'gba',name:'Game Boy Advance',short:'Game Boy Advance',maker:'Nintendo',icon:'🟦',group:'Nintendo',format:'.gba, .zip',desc:'La portátil de 32 bits',core:'mgba'},
-{id:'n64',name:'Nintendo 64',short:'Nintendo 64',maker:'Nintendo',icon:'🎮',group:'Nintendo',format:'.z64, .n64, .v64, .zip',desc:'Mundos 3D para explorar',core:'mupen64plus_next'},
-{id:'nds',name:'Nintendo DS',short:'Nintendo DS',maker:'Nintendo',icon:'📟',group:'Nintendo',format:'.nds, .zip',desc:'Dos pantallas, nuevas ideas',core:'melonds'},
-{id:'3ds',name:'Nintendo 3DS',short:'Nintendo 3DS',maker:'Nintendo',icon:'🟦',group:'Nintendo',format:'.3ds, .cci, .cxi',desc:'Portátil 3D · requiere más recursos',core:'azahar'},
-{id:'vb',name:'Virtual Boy',short:'Virtual Boy',maker:'Nintendo',icon:'🔴',group:'Nintendo',format:'.vb, .zip',desc:'Una curiosidad en rojo y negro',core:'beetle_vb'},
-{id:'psx',name:'PlayStation',short:'PlayStation / PS1',maker:'Sony',icon:'💿',group:'Sony',format:'.cue, .bin, .iso, .chd, .pbp',desc:'El salto a los mundos 3D',core:'pcsx_rearmed'},
-{id:'psp',name:'PlayStation Portable',short:'PSP',maker:'Sony',icon:'🎮',group:'Sony',format:'.iso, .cso, .pbp',desc:'Juegos portátiles de gran formato',core:'ppsspp'},
-{id:'segaMD',name:'Mega Drive / Genesis',short:'Sega Mega Drive',maker:'Sega',icon:'🔵',group:'Sega',format:'.md, .gen, .bin, .zip',desc:'La era de los 16 bits de Sega',core:'genesis_plus_gx'},
-{id:'segaCD',name:'Sega CD',short:'Sega CD / Mega-CD',maker:'Sega',icon:'💿',group:'Sega',format:'.cue, .bin, .iso',desc:'La expansión en formato CD',core:'genesis_plus_gx'},
-{id:'segaGG',name:'Game Gear',short:'Sega Game Gear',maker:'Sega',icon:'🟦',group:'Sega',format:'.gg, .zip',desc:'La portátil a color de Sega',core:'genesis_plus_gx'},
-{id:'segaMS',name:'Master System',short:'Sega Master System',maker:'Sega',icon:'⬛',group:'Sega',format:'.sms, .zip',desc:'Clásicos de 8 bits',core:'smsplus'},
-{id:'sega32x',name:'Mega Drive 32X',short:'Sega 32X',maker:'Sega',icon:'🟣',group:'Sega',format:'.32x, .bin',desc:'La ampliación de 32 bits',core:'picodrive'},
-{id:'segaSaturn',name:'Sega Saturn',short:'Sega Saturn',maker:'Sega',icon:'⚪',group:'Sega',format:'.cue, .bin, .iso, .chd',desc:'Una consola 3D de culto',core:'yabause'},
-{id:'3do',name:'3DO Interactive Multiplayer',short:'3DO',maker:'Panasonic · 3DO',icon:'💿',group:'Otros',format:'.cue, .bin, .iso',desc:'Una consola multimedia de los 90',core:'opera'},
-{id:'arcade',name:'Arcade',short:'Arcade / FBNeo',maker:'Arcade',icon:'👾',group:'Arcade',format:'.zip',desc:'Recreativas clásicas compatibles',core:'fbneo'},
-{id:'mame2003',name:'MAME 2003',short:'MAME 2003',maker:'Arcade',icon:'🕹️',group:'Arcade',format:'.zip',desc:'Máquinas arcade compatibles',core:'mame2003'},
-{id:'atari2600',name:'Atari 2600',short:'Atari 2600',maker:'Atari',icon:'🟫',group:'Atari',format:'.a26, .bin, .zip',desc:'Los primeros clásicos domésticos',core:'stella2014'},
-{id:'a5200',name:'Atari 5200',short:'Atari 5200',maker:'Atari',icon:'🟫',group:'Atari',format:'.a52, .bin, .zip',desc:'La siguiente generación Atari',core:'a5200'},
-{id:'atari7800',name:'Atari 7800',short:'Atari 7800',maker:'Atari',icon:'🟫',group:'Atari',format:'.a78, .bin, .zip',desc:'Más potencia de 8 bits',core:'prosystem'},
-{id:'jaguar',name:'Atari Jaguar',short:'Atari Jaguar',maker:'Atari',icon:'🐆',group:'Atari',format:'.j64, .jag, .rom',desc:'La consola felina de 64 bits',core:'virtualjaguar'},
-{id:'lynx',name:'Atari Lynx',short:'Atari Lynx',maker:'Atari',icon:'🟧',group:'Atari',format:'.lnx, .lyx, .zip',desc:'Una portátil adelantada a su tiempo',core:'handy'},
-{id:'coleco',name:'ColecoVision',short:'ColecoVision',maker:'Coleco',icon:'🟨',group:'Otros',format:'.col, .rom, .zip',desc:'Arcade en el salón de casa',core:'gearcoleco'},
-{id:'c64',name:'Commodore 64',short:'Commodore 64',maker:'Commodore',icon:'⌨️',group:'Ordenadores',format:'.d64, .t64, .prg, .crt',desc:'El ordenador doméstico mítico',core:'vice_x64sc'},
-{id:'c128',name:'Commodore 128',short:'Commodore 128',maker:'Commodore',icon:'⌨️',group:'Ordenadores',format:'.d64, .d71, .d81, .prg',desc:'La evolución del C64',core:'vice_x128'},
-{id:'amiga',name:'Commodore Amiga',short:'Amiga',maker:'Commodore',icon:'🖥️',group:'Ordenadores',format:'.adf, .adz, .dms, .ipf',desc:'Una leyenda multimedia',core:'puae'},
-{id:'pet',name:'Commodore PET',short:'Commodore PET',maker:'Commodore',icon:'🖥️',group:'Ordenadores',format:'.prg, .crt',desc:'Uno de los primeros ordenadores',core:'vice_xpet'},
-{id:'plus4',name:'Commodore Plus/4',short:'Commodore Plus/4',maker:'Commodore',icon:'🖥️',group:'Ordenadores',format:'.prg, .d64',desc:'Otra rama de la familia Commodore',core:'vice_xplus4'},
-{id:'vic20',name:'Commodore VIC-20',short:'Commodore VIC-20',maker:'Commodore',icon:'🖥️',group:'Ordenadores',format:'.prg, .d64',desc:'Pequeño ordenador, grandes recuerdos',core:'vice_xvic'},
-{id:'pce',name:'PC Engine / TurboGrafx-16',short:'PC Engine',maker:'NEC',icon:'💠',group:'Otros',format:'.pce, .cue, .bin, .zip',desc:'Una consola compacta y potente',core:'mednafen_pce'},
-{id:'pcfx',name:'PC-FX',short:'PC-FX',maker:'NEC',icon:'💿',group:'Otros',format:'.cue, .bin, .iso',desc:'La consola CD de NEC',core:'mednafen_pcfx'},
-{id:'ngp',name:'Neo Geo Pocket',short:'Neo Geo Pocket',maker:'SNK',icon:'🟡',group:'Otros',format:'.ngp, .zip',desc:'La portátil de SNK',core:'mednafen_ngp'},
-{id:'ws',name:'WonderSwan',short:'WonderSwan / Color',maker:'Bandai',icon:'🟪',group:'Otros',format:'.ws, .wsc, .zip',desc:'Portátiles japonesas de culto',core:'mednafen_wswan'},
-{id:'dos',name:'MS-DOS',short:'DOS / PC',maker:'PC',icon:'💾',group:'Ordenadores',format:'.zip, .exe, .com',desc:'Juegos clásicos de ordenador',core:'dosbox_pure'}
-];
-const groups=['Todas','Nintendo','Sony','Sega','Atari','Arcade','Ordenadores','Otros'];
-let selected=null,romFile=null,romUrl=null,activeGroup='Todas',searchTerm='',playerStarted=false;
-const grid=document.getElementById('consoleGrid');
-function renderFilters(){document.getElementById('filters').innerHTML=groups.map(g=>'<button class="chip '+(g===activeGroup?'active':'')+'" data-group="'+g+'">'+g+'</button>').join('');document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.group;renderFilters();renderSystems()})}
-function renderSystems(){const list=systems.filter(s=>(activeGroup==='Todas'||s.group===activeGroup)&& (s.name+' '+s.short+' '+s.maker).toLowerCase().includes(searchTerm));grid.innerHTML=list.map(s=>'<button class="console-card '+(selected?.id===s.id?'selected':'')+'" data-id="'+s.id+'"><span class="console-tag">'+s.group.toUpperCase()+'</span><span class="console-icon">'+s.icon+'</span><span class="console-name">'+s.short+'</span><span class="console-company">'+s.maker+'</span></button>').join('')||'<p style="color:#a3a8ba;padding:20px">No se encontraron consolas.</p>';grid.querySelectorAll('.console-card').forEach(b=>b.onclick=()=>selectSystem(systems.find(s=>s.id===b.dataset.id)))}
-function selectSystem(s){selected=s;document.getElementById('selectedIcon').textContent=s.icon;document.getElementById('selectedName').textContent=s.short;document.getElementById('selectedDesc').textContent=s.desc+' · Núcleo '+s.core;document.getElementById('continueBtn').disabled=false;renderSystems()}
-function setStep(n){[1,2,3].forEach(i=>document.getElementById('step'+i).classList.toggle('active',i<=n))}
-document.getElementById('search').addEventListener('input',e=>{searchTerm=e.target.value.toLowerCase();renderSystems()});
-document.getElementById('prev').onclick=()=>grid.scrollBy({left:-grid.clientWidth*.8,behavior:'smooth'});
-document.getElementById('next').onclick=()=>grid.scrollBy({left:grid.clientWidth*.8,behavior:'smooth'});
-document.getElementById('continueBtn').onclick=()=>{if(!selected)return;document.getElementById('romSection').style.display='block';document.getElementById('playerSection').style.display='none';document.getElementById('romTitle').textContent='Carga tu juego de '+selected.short;document.getElementById('formatNote').textContent='Formatos habituales: '+selected.format+' · Algunos sistemas pueden necesitar BIOS que debes aportar por separado.';document.getElementById('romInput').value='';document.getElementById('fileName').textContent='';romFile=null;setStep(2);document.getElementById('romSection').scrollIntoView({behavior:'smooth',block:'center'})};
-document.getElementById('romInput').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;romFile=f;document.getElementById('fileName').textContent='✓ '+f.name+' · '+(f.size/1048576).toFixed(2)+' MB';startEmulator()});
-function startEmulator(){if(!selected||!romFile)return; if(romUrl)URL.revokeObjectURL(romUrl);romUrl=URL.createObjectURL(romFile);playerStarted=true;document.getElementById('romSection').style.display='none';document.getElementById('playerSection').style.display='block';document.getElementById('playingTitle').textContent=romFile.name;document.getElementById('playingMeta').textContent=selected.short+' · EmulatorJS · '+selected.core;setStep(3);bootCore();document.getElementById('playerSection').scrollIntoView({behavior:'smooth',block:'start'})}
-function bootCore(){const game=document.getElementById('game');game.innerHTML='<div class="loading-note" id="loadingNote">Cargando '+selected.short+'… La primera carga puede tardar un poco.</div>';const old=document.getElementById('ejs-loader');if(old)old.remove();['EJS_player','EJS_core','EJS_gameUrl','EJS_pathtodata','EJS_startOnLoaded','EJS_gameName','EJS_color','EJS_backgroundColor','EJS_threads'].forEach(k=>{try{delete window[k]}catch(e){window[k]=undefined}});window.EJS_player='#game';window.EJS_core=selected.emulator||selected.id;window.EJS_gameUrl=romUrl;window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';window.EJS_startOnLoaded=true;window.EJS_gameName=romFile.name;window.EJS_color='#a78bfa';window.EJS_backgroundColor='#080910';const script=document.createElement('script');script.id='ejs-loader';script.src='https://cdn.emulatorjs.org/stable/data/loader.js';script.onerror=()=>{game.innerHTML='<div class="loading-note">No se pudo cargar EmulatorJS. Comprueba tu conexión, desactiva bloqueadores para esta página y vuelve a intentarlo.</div>'};document.body.appendChild(script)}
-document.getElementById('backBtn').onclick=()=>{document.getElementById('playerSection').style.display='none';document.getElementById('romSection').style.display='none';document.getElementById('continueBtn').scrollIntoView({behavior:'smooth',block:'center'});setStep(1)};
-document.getElementById('newRomBtn').onclick=()=>{document.getElementById('playerSection').style.display='none';document.getElementById('romSection').style.display='block';document.getElementById('romInput').click();setStep(2)};
-document.getElementById('restartBtn').onclick=()=>{if(playerStarted)bootCore()};
-document.getElementById('fullscreenBtn').onclick=()=>{const el=document.getElementById('game');if(el.requestFullscreen)el.requestFullscreen();else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen()};
-renderFilters();renderSystems();
+const assets={
+nes:"https://toppng.com/uploads/preview/nes-classic-edition-11549345566qep61j8x88.png",
+snes:"https://commons.wikimedia.org/wiki/Special:FilePath/SNES-Mod1-Console-Set.png",
+gb:"https://pngimg.com/uploads/game_boy/game_boy_PNG6.png",
+gba:"https://image.pngaaa.com/529/254529-middle.png",
+n64:"https://image.pngaaa.com/769/1789769-middle.png",
+nds:"https://image.pngaaa.com/921/1220921-middle.png",
+psx:"https://www.vhv.rs/dpng/d/471-4711029_playstation-1-png-transparent-png.png",
+psp:"https://toppng.com/uploads/preview/psp-png-115539448959hwelcpj2p.png",
+mega:"https://www.vhv.rs/dpng/d/491-4910465_mega-drive-hd-png-download.png",
+saturn:"https://image.pngaaa.com/168/761168-middle.png",
+atari:"https://e7.pngegg.com/pngimages/996/848/png-clipart-atari-2600-adventure-pac-man-video-game-consoles-console-video-game-emulator.png",
+master:"https://p7.hiclipart.com/preview/73/214/430/sega-saturn-master-system-video-game-consoles-retrogaming-others.jpg",
+gamegear:"https://p7.hiclipart.com/preview/339/828/1009/game-gear-video-game-sega-mega-drive-handheld-game-console-nintendo.jpg",
+thirtytwo:"https://www.vhv.rs/dpng/d/586-5864252_sega-32x-genesis-sega-32x-png-transparent-png.png",
+threeDO:"https://cdn.shopify.com/s/files/1/0439/3104/1951/t/2/assets/description_image_3do_gdo_101m_console_set.png?v=1597052338",
+jaguar:"https://img.favpng.com/15/9/9/super-nintendo-entertainment-system-atari-jaguar-atari-st-atari-7800-png-favpng-8ANYsnsigfhLarR1C2Rmfd2sp.jpg",
+lynx:"https://image.jimcdn.com/app/cms/image/transf/none/path/saa01f20febca2c93/image/ia0929b3929f67ba6/version/1450537542/image.jpg",
+c64:"https://toppng.com/uploads/preview/commodore-64-vintage-computer-11549345515e0zvp4txff.png",
+amiga:"https://cbmmuseum.kuto.de/images/amiga_500.jpg"
+};
+const systems=[
+["nes","Nintendo Entertainment System","Nintendo","fceumm","nes"],
+["snes","Super Nintendo","Nintendo","snes9x","snes"],
+["gb","Game Boy","Nintendo","gambatte","gb"],
+["gbc","Game Boy Color","Nintendo","gambatte","gb"],
+["gba","Game Boy Advance","Nintendo","mgba","gba"],
+["n64","Nintendo 64","Nintendo","mupen64plus_next","n64"],
+["nds","Nintendo DS","Nintendo","melonds","nds"],
+["3ds","Nintendo 3DS","Nintendo","azahar","nds"],
+["vb","Virtual Boy","Nintendo","beetle_vb","gb"],
+["psx","PlayStation / PS1","Sony","pcsx_rearmed","psx"],
+["psp","PlayStation Portable","Sony","ppsspp","psp"],
+["segaMD","Mega Drive / Genesis","Sega","genesis_plus_gx","mega"],
+["segaCD","Sega CD / Mega-CD","Sega","genesis_plus_gx","mega"],
+["segaGG","Game Gear","Sega","genesis_plus_gx","gamegear"],
+["segaMS","Master System","Sega","smsplus","master"],
+["sega32x","Mega Drive 32X","Sega","picodrive","thirtytwo"],
+["segaSaturn","Sega Saturn","Sega","yabause","saturn"],
+["3do","3DO Interactive Multiplayer","Panasonic · 3DO","opera","threeDO"],
+["arcade","Arcade / FinalBurn Neo","Arcade","fbneo","nes"],
+["mame2003","MAME 2003","Arcade","mame2003","nes"],
+["atari2600","Atari 2600","Atari","stella2014","atari"],
+["a5200","Atari 5200","Atari","a5200","atari"],
+["atari7800","Atari 7800","Atari","prosystem","atari"],
+["jaguar","Atari Jaguar","Atari","virtualjaguar","jaguar"],
+["lynx","Atari Lynx","Atari","handy","lynx"],
+["coleco","ColecoVision","Coleco","gearcoleco","master"],
+["c64","Commodore 64","Commodore","vice_x64sc","c64"],
+["c128","Commodore 128","Commodore","vice_x128","c64"],
+["amiga","Commodore Amiga","Commodore","puae","amiga"],
+["pet","Commodore PET","Commodore","vice_xpet","c64"],
+["plus4","Commodore Plus/4","Commodore","vice_xplus4","c64"],
+["vic20","Commodore VIC-20","Commodore","vice_xvic","c64"],
+["pce","PC Engine / TurboGrafx-16","NEC","mednafen_pce","mega"],
+["pcfx","PC-FX","NEC","mednafen_pcfx","threeDO"],
+["ngp","Neo Geo Pocket","SNK","mednafen_ngp","gba"],
+["ws","WonderSwan / Color","Bandai","mednafen_wswan","gba"],
+["dos","MS-DOS / PC","PC","dosbox_pure","c64"]
+].map(([id,name,maker,core,img])=>({id,name,maker,core,img:assets[img]}));
+let index=0,romObjectUrl=null,currentRom=null;
+const $=id=>document.getElementById(id);
+function render(){const s=systems[index];$("slide").classList.add("changing");window.setTimeout(()=>{$("consoleImage").src=s.img;$("consoleImage").alt=s.name;$("consoleName").textContent=s.name;$("maker").textContent=s.maker;$("count").textContent=String(index+1).padStart(2,"0")+" / "+String(systems.length).padStart(2,"0");$("slide").classList.remove("changing")},130)}
+function move(dir){index=(index+dir+systems.length)%systems.length;render()}
+function choose(){const s=systems[index];$("catalog").style.display="none";$("romScreen").style.display="flex";$("romImage").src=s.img;$("romTitle").textContent="Carga tu "+s.name;$("fileName").textContent="";$("romInput").value="";$("romInput").accept="";$("romInput").click()}
+$("slide").addEventListener("click",choose);$("slide").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose()}});
+$("prev").onclick=e=>{e.stopPropagation();move(-1)};$("next").onclick=e=>{e.stopPropagation();move(1)};
+let touchX=0,touchY=0;
+$("catalog").addEventListener("touchstart",e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY},{passive:true});
+$("catalog").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25)move(dx<0?1:-1)},{passive:true});
+window.addEventListener("keydown",e=>{if($("catalog").style.display!=="none"){if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)}});
+$("romInput").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;currentRom=f;$("fileName").textContent=f.name+" · "+(f.size/1048576).toFixed(1)+" MB";launch()});
+function launch(){if(!currentRom)return;if(romObjectUrl)URL.revokeObjectURL(romObjectUrl);romObjectUrl=URL.createObjectURL(currentRom);$("romScreen").style.display="none";$("player").style.display="block";$("loadError").style.display="none";const s=systems[index];const game=$("game");game.innerHTML="";const old=document.getElementById("ejs-loader");if(old)old.remove();["EJS_player","EJS_core","EJS_gameUrl","EJS_pathtodata","EJS_startOnLoaded","EJS_fullscreenOnLoaded","EJS_gameName","EJS_color","EJS_backgroundColor","EJS_askBeforeExit","EJS_onExit"].forEach(k=>{try{delete window[k]}catch(_){window[k]=undefined}});window.EJS_player="#game";window.EJS_core=s.core;window.EJS_gameUrl=romObjectUrl;window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_startOnLoaded=true;window.EJS_fullscreenOnLoaded=true;window.EJS_gameName=currentRom.name;window.EJS_color="#d8d8d8";window.EJS_backgroundColor="#000000";window.EJS_askBeforeExit=false;const script=document.createElement("script");script.id="ejs-loader";script.src="https://cdn.emulatorjs.org/stable/data/loader.js";script.onerror=()=>{$("loadError").style.display="flex";$("loadError").textContent="No se pudo cargar EmulatorJS. Comprueba tu conexión y vuelve a elegir la ROM."};document.body.appendChild(script)}
+function openRomPicker(){const s=systems[index];$("player").style.display="none";$("romScreen").style.display="flex";$("romImage").src=s.img;$("romTitle").textContent="Cambiar ROM · "+s.name;$("fileName").textContent="";$("romInput").value="";$("romInput").click()}
+$("changeRom").onclick=openRomPicker;
+$("goBack").onclick=()=>{if(romObjectUrl){URL.revokeObjectURL(romObjectUrl);romObjectUrl=null}currentRom=null;$("player").style.display="none";$("romScreen").style.display="none";$("catalog").style.display="flex";$("game").innerHTML="";render()};
+render();
 </script>
-</body></html>
+</body>
+</html>

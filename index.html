@@ -2,90 +2,122 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101018">
-  <title>RetroHub — Juegos retro, emuladores y clásicos de siempre</title>
-  <meta name="description" content="Tu rincón retro: descubre emuladores, juegos clásicos, homebrew, ports y guías para volver a jugar a los videojuegos de siempre.">
-  <meta name="keywords" content="juegos retro, emuladores, videojuegos clásicos, homebrew, juegos arcade, juegos de navegador, Game Boy, NES, SNES, DOS">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f0e9">
+  <title>RetroHub — Juegos y emulación clásica</title>
+  <meta name="description" content="Un directorio cuidado de emuladores, juegos homebrew y proyectos retro. Prueba EmulatorJS directamente en RetroHub con tus propios archivos.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://nodexezzz-spec.github.io/RetroHub/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="RetroHub — Vuelve a jugar">
-  <meta property="og:description" content="Emuladores, juegos retro, homebrew y ports en un solo lugar.">
+  <meta property="og:title" content="RetroHub — Juegos y emulación clásica">
+  <meta property="og:description" content="Emuladores, juegos independientes y una zona de juego integrada.">
   <meta property="og:url" content="https://nodexezzz-spec.github.io/RetroHub/">
-  <meta property="og:site_name" content="RetroHub">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="RetroHub — Vuelve a jugar">
-  <meta name="twitter:description" content="Descubre emuladores, juegos retro y proyectos homebrew.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237c6cff'/%3E%3Cpath d='M25 25h50v12H37v13h31v12H37v13H25z' fill='white'/%3E%3C/svg%3E">
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"WebSite","name":"RetroHub","url":"https://nodexezzz-spec.github.io/RetroHub/","description":"Guía de emuladores, videojuegos retro, homebrew y ports.","inLanguage":["es","en"]}
-  </script>
-    <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b64e3d'/%3E%3Cpath d='M15 18h34v8H23v7h22v8H23v7h-8z' fill='%23fffaf1'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-<header class="top"><div class="wrap nav">
-  <a class="brand" href="#" aria-label="RetroHub inicio"><span class="logo">R</span> retrohub<span style="color:var(--accent)">.</span></a>
-  <nav class="navlinks" aria-label="Navegación"><a href="#emuladores">Emuladores</a><a href="#juegos">Juegos</a><a href="#guias">Guías</a><a href="guias/emuladores-retro.html">Guía de emuladores</a><a href="guias/juegos-retro-gratis.html">Juegos gratis</a><a href="#faq">FAQ</a></nav>
-  <div class="navright"><span class="pill">✦ Hecho para fans del retro</span></div>
-</div></header>
-<main>
-<section class="wrap hero">
- <div><div class="eyebrow"><span class="dot"></span> PLAYER 1 · READY</div>
-  <h1>Los clásicos nunca <span>pasan de moda.</span></h1>
-  <p class="lead">Explora el mundo de los videojuegos retro: emuladores, proyectos open source, juegos homebrew y pequeñas joyas que siguen mereciendo una partida.</p>
-  <div class="actions"><a class="btn primary" href="#juegos">✦ Descubrir juegos <span>↗</span></a><a class="btn ghost" href="#emuladores">Ver emuladores</a></div>
-  <div class="stats"><div class="stat"><b>8–64 bit</b><span>De lo clásico a lo moderno</span></div><div class="stat"><b>Gratis</b><span>Recursos y proyectos abiertos</span></div><div class="stat"><b>Sin ROMs</b><span>Juega con copias propias</span></div></div>
- </div>
- <div class="pixel-window" aria-label="Ilustración retro pixel art"><div class="windowbar"><i></i><i></i><i></i></div><div class="pixel-screen"><div class="sun"></div><div class="mountain back"></div><div class="mountain"></div><div class="pixel-copy"><small>INSERT COIN</small><strong>RETRO<br>NEVER DIES</strong><small>PRESS START TO EXPLORE</small></div></div></div>
-</section>
-<section class="wrap section" id="emuladores">
- <div class="section-head"><div><div class="kicker">Tu máquina del tiempo</div><h2>Emuladores y herramientas</h2><p class="sub">Proyectos conocidos para preservar y ejecutar sistemas clásicos.</p></div></div>
- <div class="grid">
-  <a class="card" href="https://github.com/EmulatorJS/EmulatorJS" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🕹️</span><span class="tag">Navegador</span></div><h3>EmulatorJS</h3><p>Framework para integrar emulación retro directamente en páginas web.</p><div class="cardfoot"><span>Web · Multi-sistema</span><span class="arrow">↗</span></div></a>
-  <a class="card" href="https://www.retroarch.com/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🎮</span><span class="tag">Multi-sistema</span></div><h3>RetroArch</h3><p>Interfaz unificada para utilizar distintos núcleos de emulación.</p><div class="cardfoot"><span>PC · Móvil · Más</span><span class="arrow">↗</span></div></a>
-  <a class="card" href="https://mgba.io/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🍃</span><span class="tag">Game Boy</span></div><h3>mGBA</h3><p>Emulador de Game Boy Advance con soporte también para Game Boy y Color.</p><div class="cardfoot"><span>GBA · GB · GBC</span><span class="arrow">↗</span></div></a>
-  <a class="card" href="https://melonds.kuribo64.net/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">📟</span><span class="tag">Nintendo DS</span></div><h3 melonDS</h3><p>Proyecto de emulación de Nintendo DS centrado en precisión y compatibilidad.</p><div class="cardfoot"><span>DS</span><span class="arrow">↗</span></div></a>
-  <a class="card" href="https://dolphin-emu.org/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🐬</span><span class="tag">Nintendo</span></div><h3>Dolphin</h3><p>Emulador open source para las consolas GameCube y Wii.</p><div class="cardfoot"><span>GameCube · Wii</span><span class="arrow">↗</span></div></a>
-  <a class="card" href="https://www.duckstation.org/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">💿</span><span class="tag">PlayStation</span></div><h3>DuckStation</h3><p>Emulador centrado en la precisión y las mejoras visuales de PS1.</p><div class="cardfoot"><span>PlayStation 1</span><span class="arrow">↗</span></div></a>
-  <a class="card" href="https://dosbox-staging.github.io/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">⌨️</span><span class="tag">Ordenadores</span></div><h3>DOSBox Staging</h3><p>Para volver a ejecutar software y juegos clásicos de MS-DOS.</p><div class="cardfoot"><span>MS-DOS</span><span class="arrow">↗</span></div></a>
-  <a class="card" href="https://sameboy.github.io/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🟩</span><span class="tag">Game Boy</span></div><h3>SameBoy</h3><p>Emulador preciso de Game Boy y Game Boy Color.</p><div class="cardfoot"><span>GB · GBC</span><span class="arrow">↗</span></div></a>
-  <a class="card" href="https://pcsx2.net/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">📀</span><span class="tag">PlayStation</span></div><h3>PCSX2</h3><p>Emulador open source de PlayStation 2 para ordenador.</p><div class="cardfoot"><span>PlayStation 2</span><span class="arrow">↗</span></div></a>
- </div>
-</section>
-<section class="wrap section" id="juegos">
- <div class="section-head"><div><div class="kicker">Encuentra tu próxima partida</div><h2>Juegos y mundos retro</h2><p class="sub">Directorios y proyectos donde descubrir juegos gratuitos, homebrew y clásicos independientes.</p></div></div>
- <div class="searchrow"><label class="search"><input id="search" type="search" placeholder="Busca juegos, plataformas o estilos..." aria-label="Buscar juegos y recursos"></label><div class="filters" id="filters"><button class="filter active" data-filter="all">Todo</button><button class="filter" data-filter="arcade">Arcade</button><button class="filter" data-filter="homebrew">Homebrew</button><button class="filter" data-filter="browser">Navegador</button><button class="filter" data-filter="dos">DOS</button></div></div>
- <div class="grid" id="games">
-  <a class="card game" data-tags="arcade browser" data-search="itch.io juegos retro arcade navegador gratis indie" href="https://itch.io/games/tag-retro" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">👾</span><span class="tag">Arcade · Indie</span></div><h3>Retro games en itch.io</h3><p>Un enorme catálogo de juegos independientes con estética y espíritu retro.</p><div class="cardfoot"><span>Explorar catálogo</span><span class="arrow">↗</span></div></a>
-  <a class="card game" data-tags="homebrew" data-search="gb studio game boy homebrew juegos" href="https://itch.io/games/tag-gb-studio" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🎒</span><span class="tag">Game Boy</span></div><h3>Creaciones GB Studio</h3><p>Aventuras y experimentos hechos por la comunidad con estética Game Boy.</p><div class="cardfoot"><span>Homebrew</span><span class="arrow">↗</span></div></a>
-  <a class="card game" data-tags="homebrew browser" data-search="tic 80 fantasy console carts juegos retro navegador" href="https://tic80.com/play" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🧩</span><span class="tag">Fantasy console</span></div><h3>TIC-80 — jugar</h3><p>Juega a creaciones de la comunidad en una consola fantasy de estilo pixel art.</p><div class="cardfoot"><span>Jugar en web</span><span class="arrow">↗</span></div></a>
-  <a class="card game" data-tags="homebrew" data-search="pico 8 bbs fantasy console juegos" href="https://www.lexaloffle.com/bbs/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🌈</span><span class="tag">Pixel art</span></div><h3>PICO-8 BBS</h3><p>Cartuchos y proyectos de una comunidad llena de ideas pequeñas y creativas.</p><div class="cardfoot"><span>Comunidad</span><span class="arrow">↗</span></div></a>
-  <a class="card game" data-tags="dos" data-search="dos games archive juegos ms dos" href="https://www.dosgames.com/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🖥️</span><span class="tag">MS-DOS</span></div><h3>DOS Games</h3><p>Información y descubrimiento de juegos de la era MS-DOS.</p><div class="cardfoot"><span>Explorar archivo</span><span class="arrow">↗</span></div></a>
-  <a class="card game" data-tags="arcade browser" data-search="js13k games javascript html5 juegos navegador" href="https://js13kgames.com/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">⚡</span><span class="tag">HTML5</span></div><h3>js13kGames</h3><p>Juegos web diminutos creados en retos de programación: perfectos para curiosear.</p><div class="cardfoot"><span>Jugar y descubrir</span><span class="arrow">↗</span></div></a>
-  <a class="card game" data-tags="homebrew" data-search="sokoban open source puzzle game github" href="https://github.com/search?q=sokoban+game&type=repositories" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">📦</span><span class="tag">Puzles</span></div><h3>Sokoban y variantes</h3><p>Busca proyectos abiertos inspirados en uno de los grandes puzles clásicos.</p><div class="cardfoot"><span>Proyectos open source</span><span class="arrow">↗</span></div></a>
-  <a class="card game" data-tags="homebrew browser" data-search="super tux open source platform game" href="https://www.supertux.org/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🐧</span><span class="tag">Plataformas</span></div><h3>SuperTux</h3><p>Plataformas gratuito y de código abierto con encanto de la vieja escuela.</p><div class="cardfoot"><span>Web oficial</span><span class="arrow">↗</span></div></a>
-  <a class="card game" data-tags="arcade homebrew" data-search="open source arcade games free retro" href="https://github.com/topics/retro-game" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🛠️</span><span class="tag">Open source</span></div><h3>Retro games en GitHub</h3><p>Proyectos, remakes y juegos experimentales creados por desarrolladores.</p><div class="cardfoot"><span>Ver proyectos</span><span class="arrow">↗</span></div></a>
- </div><div class="empty" id="empty">No hay resultados. Prueba con otra búsqueda.</div>
-</section>
-<section class="wrap section">
- <div class="section-head"><div><div class="kicker">Empieza con buen pie</div><h2>Pequeñas guías para volver al juego</h2><p class="sub">Lo básico para disfrutar del retro sin complicaciones.</p></div></div>
- <div class="guidegrid" id="guias">
-  <article class="guide"><span class="num">01 / EMPEZAR</span><b><a href="guias/emuladores-retro.html">Guía de emuladores</a></b><p>Un programa que reproduce el funcionamiento de otro sistema. El emulador no suele incluir los juegos.</p></article>
-  <article class="guide"><span class="num">02 / COMPATIBILIDAD</span><b><a href="guias/jugar-retro-en-navegador.html">Jugar desde el navegador</a></b><p>Comprueba el sistema operativo, los formatos compatibles y los requisitos antes de instalar.</p></article>
-  <article class="guide"><span class="num">03 / JUGAR CON SEGURIDAD</span><b><a href="guias/juegos-retro-gratis.html">Juegos gratis y homebrew</a></b><p>Utiliza juegos homebrew, títulos de dominio público o copias que tengas derecho a usar. Las normas dependen del país.</p></article>
- </div>
-</section>
-<section class="wrap section" id="faq">
- <div class="section-head"><div><div class="kicker">Dudas rápidas</div><h2>Preguntas frecuentes</h2></div></div>
- <div class="faq">
-  <details><summary>¿RetroHub aloja ROMs o BIOS?</summary><p>No. RetroHub enlaza a proyectos y catálogos externos, pero no distribuye ROMs, BIOS ni copias de juegos comerciales.</p></details>
-  <details><summary>¿Puedo jugar desde el navegador?</summary><p>Sí, algunos recursos enlazados ofrecen juegos web. Otros son proyectos que tendrás que instalar en tu dispositivo.</p></details>
-  <details><summary>¿Los emuladores incluyen juegos?</summary><p>Normalmente no. Un emulador es el software que reproduce un sistema; los juegos y archivos de sistema son elementos distintos.</p></details>
-  <details><summary>¿RetroHub es gratis?</summary><p>La web es gratuita. Cada proyecto enlazado tiene sus propias condiciones, licencias y requisitos.</p></details>
- </div>
-</section>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="wordmark" href="#inicio" aria-label="RetroHub, inicio"><span class="mark">R</span><span>retrohub</span></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#jugar">Jugar</a><a href="#emuladores">Emuladores</a><a href="#juegos">Juegos</a><a href="#proyecto">El proyecto</a>
+    </nav>
+    <a class="github-link" href="https://github.com/nodexezzz-spec/RetroHub" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="intro shell">
+    <div class="intro-copy">
+      <p class="overline">ARCHIVO DE CULTURA DIGITAL · Nº 01</p>
+      <h1>Los juegos<br>siguen <em>vivos.</em></h1>
+      <p class="intro-text">Un lugar para encontrar emuladores, proyectos independientes y juegos que mantienen vivo el espíritu de las máquinas clásicas.</p>
+      <div class="intro-actions"><a class="button button-dark" href="#jugar">Abrir la zona de juego <span>↓</span></a><a class="text-link" href="#emuladores">Ver el directorio</a></div>
+    </div>
+    <div class="intro-art" aria-label="Ilustración geométrica de una consola retro">
+      <div class="art-label">RETRO<br>IS A STATE<br>OF MIND</div>
+      <div class="art-disc"></div><div class="art-square"></div><div class="art-line"></div>
+      <span class="art-caption">Desde los 8 bits hasta hoy.</span>
+    </div>
+    <div class="intro-bottom"><span>Una selección independiente</span><span>Actualizado a mano · 2026</span></div>
+  </section>
+
+  <section class="play-section" id="jugar">
+    <div class="shell">
+      <div class="section-heading">
+        <div><p class="overline">01 / JUGAR AQUÍ</p><h2>Tu navegador es la consola.</h2></div>
+        <p class="section-note">EmulatorJS está integrado en esta página. Elige el sistema y carga un archivo de juego que tengas derecho a utilizar.</p>
+      </div>
+      <div class="player-layout">
+        <div class="player-controls">
+          <label for="system">Sistema</label>
+          <select id="system">
+            <option value="nes">Nintendo Entertainment System</option>
+            <option value="snes">Super Nintendo</option>
+            <option value="gb">Game Boy / Color</option>
+            <option value="gba">Game Boy Advance</option>
+            <option value="segaMD">Mega Drive / Genesis</option>
+          </select>
+          <label for="rom">Archivo del juego</label>
+          <input id="rom" type="file" accept=".nes,.unf,.unif,.sfc,.smc,.gb,.gbc,.gba,.md,.gen,.bin,.zip">
+          <p class="field-help">El archivo se utiliza desde tu navegador. No se sube a RetroHub ni se guarda en el servidor.</p>
+          <button class="button button-red" id="launch" type="button">Cargar juego <span>→</span></button>
+          <p class="player-status" id="playerStatus" role="status" aria-live="polite">Esperando un archivo.</p>
+        </div>
+        <div class="player-screen">
+          <div class="screen-top"><span>RETROHUB PLAYER</span><span class="screen-light">● STANDBY</span></div>
+          <div id="game" class="game-canvas"><div class="screen-placeholder"><span class="crosshair">+</span><strong>READY WHEN YOU ARE</strong><small>Selecciona un sistema y un archivo para empezar.</small></div></div>
+          <div class="screen-bottom"><span>EMULATORJS</span><span>CONTROLES EN PANTALLA SEGÚN EL SISTEMA</span></div>
+        </div>
+      </div>
+      <p class="player-footnote">La primera carga necesita conexión para descargar el motor de emulación. Algunos sistemas o juegos pueden requerir archivos de firmware adicionales y el rendimiento depende del navegador y del dispositivo.</p>
+    </div>
+  </section>
+
+  <section class="shell content-section" id="emuladores">
+    <div class="section-heading">
+      <div><p class="overline">02 / SOFTWARE</p><h2>Emuladores para instalar.</h2></div>
+      <p class="section-note">Programas mantenidos por sus comunidades. Estos proyectos no se ejecutan dentro de RetroHub: visita sus páginas oficiales para descargarlos y consultar compatibilidad.</p>
+    </div>
+    <div class="directory">
+      <a class="directory-item" href="https://www.retroarch.com/" target="_blank" rel="noopener"><span class="item-index">01</span><span class="item-name">RetroArch</span><span class="item-detail">Multi-sistema · PC y móvil</span><span class="item-arrow">↗</span></a>
+      <a class="directory-item" href="https://mgba.io/" target="_blank" rel="noopener"><span class="item-index">02</span><span class="item-name">mGBA</span><span class="item-detail">Game Boy · GBC · GBA</span><span class="item-arrow">↗</span></a>
+      <a class="directory-item" href="https://melonds.kuribo64.net/" target="_blank" rel="noopener"><span class="item-index">03</span><span class="item-name">melonDS</span><span class="item-detail">Nintendo DS</span><span class="item-arrow">↗</span></a>
+      <a class="directory-item" href="https://dolphin-emu.org/" target="_blank" rel="noopener"><span class="item-index">04</span><span class="item-name">Dolphin</span><span class="item-detail">GameCube · Wii</span><span class="item-arrow">↗</span></a>
+      <a class="directory-item" href="https://www.duckstation.org/" target="_blank" rel="noopener"><span class="item-index">05</span><span class="item-name">DuckStation</span><span class="item-detail">PlayStation</span><span class="item-arrow">↗</span></a>
+      <a class="directory-item" href="https://pcsx2.net/" target="_blank" rel="noopener"><span class="item-index">06</span><span class="item-name">PCSX2</span><span class="item-detail">PlayStation 2</span><span class="item-arrow">↗</span></a>
+      <a class="directory-item" href="https://dosbox-staging.github.io/" target="_blank" rel="noopener"><span class="item-index">07</span><span class="item-name">DOSBox Staging</span><span class="item-detail">MS-DOS</span><span class="item-arrow">↗</span></a>
+      <a class="directory-item" href="https://sameboy.github.io/" target="_blank" rel="noopener"><span class="item-index">08</span><span class="item-name">SameBoy</span><span class="item-detail">Game Boy · Game Boy Color</span><span class="item-arrow">↗</span></a>
+    </div>
+    <div class="inline-note"><span class="note-mark">i</span><p><strong>¿Por qué no están incrustados?</strong> Son aplicaciones independientes, no reproductores web que permitan cargar su interfaz en otra página. Por eso enlazamos a sus sitios oficiales en lugar de mostrar un marco vacío.</p></div>
+  </section>
+
+  <section class="games-section" id="juegos">
+    <div class="shell">
+      <div class="section-heading">
+        <div><p class="overline">03 / DESCUBRIR</p><h2>Juegos y comunidades.</h2></div>
+        <p class="section-note">Sitios donde descubrir creaciones originales, homebrew y juegos web. Cada ficha lleva a la página del proyecto; no todos sus títulos permiten incrustación externa.</p>
+      </div>
+      <div class="game-tools"><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Buscar por nombre o plataforma" aria-label="Buscar juegos y comunidades"></label><div class="filters" id="filters"><button class="filter active" data-filter="all">Todo</button><button class="filter" data-filter="browser">Navegador</button><button class="filter" data-filter="homebrew">Homebrew</button><button class="filter" data-filter="retro">Retro</button></div></div>
+      <div class="game-list" id="games">
+        <a class="game-row" data-tags="browser retro" data-search="tic-80 fantasy console navegador juegos" href="https://tic80.com/play" target="_blank" rel="noopener"><span class="game-type">WEB</span><span><strong>TIC-80</strong><small>Una consola fantasy con juegos que se pueden probar online.</small></span><span class="game-arrow">↗</span></a>
+        <a class="game-row" data-tags="homebrew retro" data-search="pico-8 bbs fantasy console pixel art" href="https://www.lexaloffle.com/bbs/" target="_blank" rel="noopener"><span class="game-type">PIXEL</span><span><strong>PICO-8 BBS</strong><small>Cartuchos y creaciones de la comunidad PICO-8.</small></span><span class="game-arrow">↗</span></a>
+        <a class="game-row" data-tags="browser retro" data-search="itch.io retro browser indie html5" href="https://itch.io/games/tag-retro" target="_blank" rel="noopener"><span class="game-type">INDIE</span><span><strong>itch.io / Retro</strong><small>Juegos independientes con estética y mecánicas clásicas.</small></span><span class="game-arrow">↗</span></a>
+        <a class="game-row" data-tags="homebrew retro" data-search="gb studio game boy homebrew" href="https://itch.io/games/tag-gb-studio" target="_blank" rel="noopener"><span class="game-type">GB</span><span><strong>GB Studio</strong><small>Juegos creados por la comunidad con estilo Game Boy.</small></span><span class="game-arrow">↗</span></a>
+        <a class="game-row" data-tags="browser" data-search="js13kgames javascript html5 juegos navegador" href="https://js13kgames.com/" target="_blank" rel="noopener"><span class="game-type">HTML5</span><span><strong>js13kGames</strong><small>Pequeños juegos web creados en una competición anual.</small></span><span class="game-arrow">↗</span></a>
+        <a class="game-row" data-tags="retro" data-search="dosgames ms dos archive clásicos" href="https://www.dosgames.com/" target="_blank" rel="noopener"><span class="game-type">DOS</span><span><strong>DOS Games</strong><small>Archivo y descubrimiento de juegos de ordenador clásicos.</small></span><span class="game-arrow">↗</span></a>
+        <a class="game-row" data-tags="homebrew retro" data-search="supertux plataformas open source" href="https://www.supertux.org/" target="_blank" rel="noopener"><span class="game-type">OPEN</span><span><strong>SuperTux</strong><small>Un plataformas gratuito y de código abierto.</small></span><span class="game-arrow">↗</span></a>
+      </div>
+      <p class="no-results" id="empty" hidden>No hay resultados para esa búsqueda.</p>
+    </div>
+  </section>
+
+  <section class="shell project-section" id="proyecto">
+    <div class="project-copy"><p class="overline">04 / SOBRE RETROHUB</p><h2>Hecho para encontrar,<br>no para complicar.</h2><p>RetroHub reúne herramientas y sitios útiles en una sola página. No distribuye juegos comerciales, ROMs, BIOS ni firmware. El contenido enlazado pertenece a sus respectivos autores.</p></div>
+    <div class="project-links"><a href="guias/emuladores-retro.html">Guía de emuladores <span>↗</span></a><a href="guias/juegos-retro-gratis.html">Juegos gratis y homebrew <span>↗</span></a><a href="guias/jugar-retro-en-navegador.html">Jugar desde el navegador <span>↗</span></a><a href="https://github.com/nodexezzz-spec/RetroHub" target="_blank" rel="noopener">Código fuente en GitHub <span>↗</span></a></div>
+  </section>
 </main>
-<footer><div class="wrap foot"><div><strong>retrohub.</strong><br>Un pequeño homenaje a los videojuegos que lo empezaron todo.</div><div>Hecho con cariño por la comunidad retro · <a href="https://github.com/nodexezzz-spec/RetroHub" target="_blank" rel="noopener">Código fuente ↗</a></div></div></footer>
-  <script src="assets/js/main.js" defer></script>
-</body></html>
+<footer class="site-footer"><div class="shell footer-inner"><a class="wordmark" href="#inicio"><span class="mark">R</span><span>retrohub</span></a><span>Una guía independiente para la cultura del videojuego.</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+</body>
+</html>

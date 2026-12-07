@@ -108,7 +108,11 @@ pce:commons("NEC-PC-Engine-Console-FL.png"),
 pcfx:commons("PC-FX-Console-Set.png"),
 ngp:commons("Neo-Geo-Pocket-Color-Anthra-Left.png"),
 ws:commons("WonderSwan-Black-Left.png"),
-arcade:commons("Pong cabinet - 320846208 - axeldeviaje.png")
+arcade:commons("Pong cabinet - 320846208 - axeldeviaje.png"),
+segaCD:commons("MegaCD.png"),
+c128:commons("Commodore-128.png"),
+plus4:commons("Commodore Plus 4 Knurri.png"),
+dos:commons("IBM PC 5150.jpg")
 };
 const systems=[
 ["nes","Nintendo Entertainment System","Nintendo","fceumm","nes"],
@@ -123,14 +127,14 @@ const systems=[
 ["psx","PlayStation / PS1","Sony","pcsx_rearmed","psx"],
 ["psp","PlayStation Portable","Sony","ppsspp","psp"],
 ["segaMD","Mega Drive / Genesis","Sega","genesis_plus_gx","mega"],
-["segaCD","Sega CD / Mega-CD","Sega","genesis_plus_gx",null],
+["segaCD","Sega CD / Mega-CD","Sega","genesis_plus_gx","segaCD"],
 ["segaGG","Game Gear","Sega","genesis_plus_gx","segaGG"],
 ["segaMS","Master System","Sega","smsplus","master"],
 ["sega32x","Mega Drive 32X","Sega","picodrive","sega32x"],
 ["segaSaturn","Sega Saturn","Sega","yabause","saturn"],
 ["3do","3DO Interactive Multiplayer","Panasonic · 3DO","opera","threeDO"],
 ["arcade","Arcade / FinalBurn Neo","Arcade","fbneo","arcade"],
-["mame2003","MAME 2003","Arcade","mame2003",null],
+["mame2003","MAME 2003","Arcade","mame2003","arcade"],
 ["atari2600","Atari 2600","Atari","stella2014","atari2600"],
 ["a5200","Atari 5200","Atari","a5200","atari5200"],
 ["atari7800","Atari 7800","Atari","prosystem","atari7800"],
@@ -138,19 +142,19 @@ const systems=[
 ["lynx","Atari Lynx","Atari","handy","lynx"],
 ["coleco","ColecoVision","Coleco","gearcoleco","coleco"],
 ["c64","Commodore 64","Commodore","vice_x64sc","c64"],
-["c128","Commodore 128","Commodore","vice_x128",null],
+["c128","Commodore 128","Commodore","vice_x128","c128"],
 ["amiga","Commodore Amiga","Commodore","puae","amiga"],
 ["pet","Commodore PET","Commodore","vice_xpet","pet"],
-["plus4","Commodore Plus/4","Commodore","vice_xplus4",null],
+["plus4","Commodore Plus/4","Commodore","vice_xplus4","plus4"],
 ["vic20","Commodore VIC-20","Commodore","vice_xvic","vic20"],
 ["pce","PC Engine / TurboGrafx-16","NEC","mednafen_pce","pce"],
 ["pcfx","PC-FX","NEC","mednafen_pcfx","pcfx"],
 ["ngp","Neo Geo Pocket","SNK","mednafen_ngp","ngp"],
 ["ws","WonderSwan / Color","Bandai","mednafen_wswan","ws"],
-["dos","MS-DOS / PC","PC","dosbox_pure",null]
+["dos","MS-DOS / PC","PC","dosbox_pure","dos"]
 ].map(([id,name,maker,core,img])=>({id,name,maker,core,img:img?assets[img]:null}));let index=0,romObjectUrl=null,currentRom=null;
 const $=id=>document.getElementById(id);
-function render(){const s=systems[index];$("slide").classList.add("changing");window.setTimeout(()=>{$("consoleImage").hidden=!s.img;$("imageFallback").hidden=!!s.img;if(s.img){$("consoleImage").onerror=()=>{$("consoleImage").hidden=true;$("imageFallback").hidden=false};$("consoleImage").src=s.img}else{$("consoleImage").removeAttribute("src")}$("consoleImage").alt=s.name;$("consoleName").textContent=s.name;$("maker").textContent=s.maker;$("count").textContent=String(index+1).padStart(2,"0")+" / "+String(systems.length).padStart(2,"0");$("slide").classList.remove("changing")},130)}
+function render(){const s=systems[index];$("slide").classList.add("changing");window.setTimeout(()=>{$("consoleImage").hidden=!s.img;$("imageFallback").hidden=!!s.img;if(s.img){$("imageFallback").textContent="Imagen no disponible · "+s.name;$("consoleImage").onerror=()=>{$("consoleImage").hidden=true;$("imageFallback").hidden=false};$("consoleImage").src=s.img}else{$("consoleImage").removeAttribute("src");$("imageFallback").textContent="Imagen no disponible · "+s.name}$("consoleImage").alt=s.name;$("consoleName").textContent=s.name;$("maker").textContent=s.maker;$("count").textContent=String(index+1).padStart(2,"0")+" / "+String(systems.length).padStart(2,"0");$("slide").classList.remove("changing")},130)}
 function move(dir){index=(index+dir+systems.length)%systems.length;render()}
 function backToCatalog(){currentRom=null;$("romInput").value="";$("romScreen").style.display="none";$("catalog").style.display="flex";render()}
 $("romBack").addEventListener("click",backToCatalog);

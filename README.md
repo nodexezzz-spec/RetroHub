@@ -6,13 +6,13 @@
 
 **Integración web:** una aplicación de escritorio/Android no se puede incrustar automáticamente en una página web. Los cores Libretro tampoco son, por sí solos, un reproductor web: necesitan un frontend compatible o una compilación WebAssembly. Por eso se indica claramente cuándo la entrada no es incrustable directamente.
 
-**Imágenes:** cada sección incluye una imagen de referencia de la consola o familia. Se usan como identificación visual, no como prueba de compatibilidad.
+**Fotografías:** se han sustituido los enlaces de imagen por fotografías concretas de Wikimedia Commons, comprobando que cada archivo existe y corresponde al sistema o familia de la sección. Pulsa una foto para abrir su ficha original y consultar autoría y licencia. Las imágenes son ilustrativas, no una prueba de compatibilidad.
 
 ---
 
 ## Nintendo Entertainment System (NES / Famicom)
 
-![Nintendo Entertainment System (NES / Famicom)](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo_Entertainment_System.png)
+[![Nintendo Entertainment System (NES / Famicom)](https://commons.wikimedia.org/wiki/Special:FilePath/NES-Console-Set.jpg)](https://commons.wikimedia.org/wiki/File:NES-Console-Set.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -26,7 +26,7 @@
 
 ## Super Nintendo (SNES / Super Famicom)
 
-![Super Nintendo (SNES / Super Famicom)](https://commons.wikimedia.org/wiki/Special:FilePath/Super_Nintendo_Entertainment_System.jpg)
+[![Super Nintendo (SNES / Super Famicom)](https://commons.wikimedia.org/wiki/Special:FilePath/SNES-Mod1-Console-Set.jpg)](https://commons.wikimedia.org/wiki/File:SNES-Mod1-Console-Set.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -39,7 +39,7 @@
 
 ## Game Boy / Game Boy Color
 
-![Game Boy / Game Boy Color](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo_Game_Boy.jpg)
+[![Game Boy / Game Boy Color](https://commons.wikimedia.org/wiki/Special:FilePath/Game-Boy-BL-Open.jpg)](https://commons.wikimedia.org/wiki/File:Game-Boy-BL-Open.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -53,7 +53,7 @@
 
 ## Game Boy Advance
 
-![Game Boy Advance](https://commons.wikimedia.org/wiki/Special:FilePath/Game_Boy_Advance.jpg)
+[![Game Boy Advance](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo%20DS%20%26%20GBA%20SP.jpg)](https://commons.wikimedia.org/wiki/File:Nintendo_DS_&_GBA_SP.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -66,7 +66,7 @@
 
 ## Nintendo 64
 
-![Nintendo 64](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo_64_Console.jpg)
+[![Nintendo 64](https://commons.wikimedia.org/wiki/Special:FilePath/N64-Console-Set.jpg)](https://commons.wikimedia.org/wiki/File:N64-Console-Set.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -79,7 +79,7 @@
 
 ## Nintendo DS
 
-![Nintendo DS](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo_DS.jpg)
+[![Nintendo DS](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo%20DS%20(16485019949).jpg)](https://commons.wikimedia.org/wiki/File:Nintendo_DS_(16485019949).jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -91,7 +91,7 @@
 
 ## Nintendo 3DS
 
-![Nintendo 3DS](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo_3DS.jpg)
+[![Nintendo 3DS](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo%203DS%20Aqua%20Blue%20open.png)](https://commons.wikimedia.org/wiki/File:Nintendo_3DS_Aqua_Blue_open.png)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -102,7 +102,7 @@
 
 ## Nintendo GameCube / Wii
 
-![Nintendo GameCube / Wii](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo_GameCube.png)
+[![Nintendo GameCube / Wii](https://commons.wikimedia.org/wiki/Special:FilePath/GameCube-Set.jpg)](https://commons.wikimedia.org/wiki/File:GameCube-Set.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -112,7 +112,7 @@
 
 ## Nintendo Switch
 
-![Nintendo Switch](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo_Switch.jpg)
+[![Nintendo Switch](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo-Switch-Console-Docked-wJoyConRB.jpg)](https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -123,7 +123,7 @@
 
 ## Sony PlayStation (PS1)
 
-![Sony PlayStation (PS1)](https://commons.wikimedia.org/wiki/Special:FilePath/Sony-PlayStation-Console-Set.jpg)
+[![Sony PlayStation (PS1)](https://commons.wikimedia.org/wiki/Special:FilePath/PSX-Console-wController.jpg)](https://commons.wikimedia.org/wiki/File:PSX-Console-wController.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -136,7 +136,7 @@
 
 ## Sony PlayStation 2
 
-![Sony PlayStation 2](https://commons.wikimedia.org/wiki/Special:FilePath/Sony-PlayStation-2-30001.jpg)
+[![Sony PlayStation 2](https://commons.wikimedia.org/wiki/Special:FilePath/PS2-Fat-Console-Set.jpg)](https://commons.wikimedia.org/wiki/File:PS2-Fat-Console-Set.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -148,7 +148,7 @@
 
 ## Sony PlayStation Portable (PSP)
 
-![Sony PlayStation Portable (PSP)](https://commons.wikimedia.org/wiki/Special:FilePath/Sony-PSP-1000-Body.png)
+[![Sony PlayStation Portable (PSP)](https://commons.wikimedia.org/wiki/Special:FilePath/Psp-1000.jpg)](https://commons.wikimedia.org/wiki/File:Psp-1000.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -158,7 +158,7 @@
 
 ## Sony PlayStation 3 / 4
 
-![Sony PlayStation 3 / 4](https://commons.wikimedia.org/wiki/Special:FilePath/Sony-PlayStation-3-CECHA01-wController-L.jpg)
+[![Sony PlayStation 3 / 4](https://commons.wikimedia.org/wiki/Special:FilePath/PS3-Consoles-Set.jpg)](https://commons.wikimedia.org/wiki/File:PS3-Consoles-Set.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -169,7 +169,7 @@
 
 ## Sega (Master System, Mega Drive, Saturn y Dreamcast)
 
-![Sega (Master System, Mega Drive, Saturn y Dreamcast)](https://commons.wikimedia.org/wiki/Special:FilePath/Sega-Genesis-Mk2-Console-Set.jpg)
+[![Sega (Master System, Mega Drive, Saturn y Dreamcast)](https://commons.wikimedia.org/wiki/Special:FilePath/Sega-Genesis-Mk2-Console-01.jpg)](https://commons.wikimedia.org/wiki/File:Sega-Genesis-Mk2-Console-01.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -186,7 +186,7 @@
 
 ## Atari (2600, 7800, Lynx y Jaguar)
 
-![Atari (2600, 7800, Lynx y Jaguar)](https://commons.wikimedia.org/wiki/Special:FilePath/Atari-2600-Wood-4Sw-Set.jpg)
+[![Atari (2600, 7800, Lynx y Jaguar)](https://commons.wikimedia.org/wiki/Special:FilePath/Atari-2600-Console.jpg)](https://commons.wikimedia.org/wiki/File:Atari-2600-Console.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -198,7 +198,7 @@
 
 ## Arcade / recreativas
 
-![Arcade / recreativas](https://commons.wikimedia.org/wiki/Special:FilePath/Arcade_game_machine.jpg)
+[![Arcade / recreativas](https://commons.wikimedia.org/wiki/Special:FilePath/Arcade%20cabinet.png)](https://commons.wikimedia.org/wiki/File:Arcade_cabinet.png)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -210,7 +210,7 @@
 
 ## NEC PC Engine / TurboGrafx-16 y SNK Neo Geo
 
-![NEC PC Engine / TurboGrafx-16 y SNK Neo Geo](https://commons.wikimedia.org/wiki/Special:FilePath/NEC-PC-Engine.jpg)
+[![NEC PC Engine / TurboGrafx-16 y SNK Neo Geo](https://commons.wikimedia.org/wiki/Special:FilePath/PC-Engine-Console-Set.jpg)](https://commons.wikimedia.org/wiki/File:PC-Engine-Console-Set.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -222,7 +222,7 @@
 
 ## Ordenadores clásicos (Commodore, Amiga, Atari ST y PC)
 
-![Ordenadores clásicos (Commodore, Amiga, Atari ST y PC)](https://commons.wikimedia.org/wiki/Special:FilePath/Commodore-64-Computer.png)
+[![Ordenadores clásicos (Commodore, Amiga, Atari ST y PC)](https://commons.wikimedia.org/wiki/Special:FilePath/Commodore64.jpg)](https://commons.wikimedia.org/wiki/File:Commodore64.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -236,7 +236,7 @@
 
 ## Microsoft Xbox / Xbox 360
 
-![Microsoft Xbox / Xbox 360](https://commons.wikimedia.org/wiki/Special:FilePath/Xbox-Console.jpg)
+[![Microsoft Xbox / Xbox 360](https://commons.wikimedia.org/wiki/Special:FilePath/Xbox-360-S-and-E.png)](https://commons.wikimedia.org/wiki/File:Xbox-360-S-and-E.png)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -244,6 +244,10 @@
 | 100 | Xenia | [xenia-project/xenia](https://github.com/xenia-project/xenia) | PC | No — aplicación nativa |
 
 ---
+
+## Créditos de las fotografías
+
+Las fotografías enlazan a sus fichas originales de Wikimedia Commons. Muchas son de Evan-Amos y están en dominio público; otras tienen licencias Creative Commons que requieren atribución o compartir bajo la misma licencia. Consulta siempre la ficha enlazada antes de reutilizar, modificar o redistribuir una imagen.
 
 ## Notas importantes para RetroHub
 

@@ -1,124 +1,324 @@
+const DEFAULT_FRONTEND_HTML_URL =
+  "https://cdn.jsdelivr.net/gh/SomeRandomFella/Azahar-Web/index.html";
+const DEFAULT_FRONTEND_APP_FILE = "app.js";
+
 function resolveElement(target) {
-  if (!target) return document.body;
+  if (!target) {
+    return document.body;
+  }
   if (typeof target === "string") {
     const element = document.querySelector(target);
-    if (!element) throw new Error(`Could not find mount target: ${target}`);
+    if (!element) {
+      throw new Error(`Could not find mount target: ${target}`);
+    }
     return element;
   }
   return target;
 }
+
 function ensureTrailingSlash(text) {
   return text.endsWith("/") ? text : `${text}/`;
 }
-function buildFrontendUrl(frontendUrl, renderer, hwShaders) {
-  const url = new URL(ensureTrailingSlash(frontendUrl), window.location.href);
-  url.searchParams.set("embed", "1");
-  if (renderer === "software") url.searchParams.set("renderer", "software");
-  else if (renderer === "webgl-full") url.searchParams.set("renderer", "webgl-full");
-  else {
-    url.searchParams.set("renderer", "webgl");
-    if (hwShaders) url.searchParams.set("hwshaders", "on");
-    else url.searchParams.delete("hwshaders");
-  }
-  return url.toString();
+
+function deriveFrontendBaseUrl(frontendHtmlUrl) {
+  return new URL(".", frontendHtmlUrl).href;
 }
+
+async function fetchText(url, fetchInit) {
+  const response = await fetch(url, fetchInit);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`);
+  }
+  return response.text();
+}
+
+async function fetchBytes(url, fetchInit) {
+  const response = await fetch(url, fetchInit);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`);
+  }
+  return new Uint8Array(await response.arrayBuffer());
+}
+
 function guessFileName(url, fallback) {
   try {
     const pathname = new URL(url, window.location.href).pathname;
-    return pathname.split("/").filter(Boolean).pop() || fallback;
-  } catch { return fallback; }
+    const leaf = pathname.split("/").filter(Boolean).pop();
+    return leaf || fallback;
+  } catch {
+    return fallback;
+  }
 }
-async function fetchBytes(url, fetchInit) {
-  const response = await fetch(url, fetchInit);
-  if (!response.ok) throw new Error(`Failed to fetch ${url}: ${response.status} ${response.statusText}`);
-  return new Uint8Array(await response.arrayBuffer());
+
+function setEmbedMode(html, embedUi) {
+  const embedCheck = 'new URLSearchParams(window.location.search).get("embed") === "1"';
+  if (html.includes(embedCheck)) {
+    return html.replace(embedCheck, embedUi ? "true" : "false");
+  }
+  return html;
 }
+
+function injectHeadMarkup(html, markup) {
+  if (/<head[^>]*>/i.test(html)) {
+    return html.replace(/<head([^>]*)>/i, `<head$1>\n${markup}`);
+  }
+  return `${markup}\n${html}`;
+}
+
+function injectInlineFrontendScript(html, scriptContent) {
+  const inlineScript = `<script>\n${scriptContent}\n<\/script>`;
+  const scriptTagPattern = /<script[^>]*src=["'][^"']*app\.js["'][^>]*>\s*<\/script>/i;
+  if (scriptTagPattern.test(html)) {
+    return html.replace(scriptTagPattern, inlineScript);
+  }
+  if (/<\/body>/i.test(html)) {
+    return html.replace(/<\/body>/i, `${inlineScript}\n</body>`);
+  }
+  return `${html}\n${inlineScript}`;
+}
+
+function patchFrontendScript(scriptContent) {
+  let patched = scriptContent.replace(
+    /new URL\(["']\.\/Build\/azahar_libretro\.js["'],\s*window\.location\.href\)/g,
+    'new URL("./emulators/azahar/Build/azahar_libretro.js", window.parent.location.href)',
+  );
+  patched = patched.replace(
+    /locateFile:\s*\(path\)\s*=>\s*new URL\(\x60\.\/Build\/\$\{path\}\x60,\s*window\.location\.href\)\.href/,
+    'locateFile: (path) => path.endsWith(".wasm") ? "https://cdn.jsdelivr.net/gh/SomeRandomFella/Azahar-Web@main/Build/" + path : new URL("./emulators/azahar/Build/" + path, window.parent.location.href).href',
+  );
+  return patched;
+}
+
+async function prepareFrontendHtml(html, frontendHtmlUrl, fetchInit, embedUi) {
+  const frontendBaseUrl = ensureTrailingSlash(deriveFrontendBaseUrl(frontendHtmlUrl));
+  const frontendAppUrl = new URL(DEFAULT_FRONTEND_APP_FILE, frontendBaseUrl).href;
+  let prepared = setEmbedMode(html, embedUi);
+  const headMarkup =
+    `<base href="${frontendBaseUrl}">\n` +
+    `<script>window.__AZAHAR_SRC_DOC__ = true; window.__AZAHAR_FRONTEND_BASE_URL__ = ${JSON.stringify(frontendBaseUrl)};<\/script>`;
+  prepared = injectHeadMarkup(prepared, headMarkup);
+  const appScript = await fetchText(frontendAppUrl, fetchInit);
+  return injectInlineFrontendScript(prepared, patchFrontendScript(appScript));
+}
+
 class AzaharWebPlayer {
   constructor(options = {}) {
-    this.options = { target: document.body, frontendUrl: "./", renderer: "webgl", hwShaders: false, autoLoadCore: true, width: "100%", height: "100%", ...options };
+    this.options = {
+      target: document.body,
+      frontendHtmlUrl: DEFAULT_FRONTEND_HTML_URL,
+      embedUi: true,
+      autoLoadCore: true,
+      width: "100%",
+      height: "100%",
+      iframeTitle: "Azahar Web",
+      ...options,
+    };
     this.mount = resolveElement(this.options.target);
-    this.iframe = null; this.app = null; this.ready = null;
+    this.iframe = null;
+    this.app = null;
+    this.ready = null;
+    this.frontendHtmlPromise = null;
   }
+
+  async fetchFrontendHtml() {
+    if (!this.frontendHtmlPromise) {
+      this.frontendHtmlPromise = fetchText(
+        this.options.frontendHtmlUrl,
+        this.options.frontendFetchInit,
+      ).then((html) =>
+        prepareFrontendHtml(
+          html,
+          this.options.frontendHtmlUrl,
+          this.options.frontendFetchInit,
+          this.options.embedUi,
+        ),
+      );
+    }
+    return this.frontendHtmlPromise;
+  }
+
   async init() {
-    if (this.ready) return this.ready;
+    if (this.ready) {
+      return this.ready;
+    }
+
     const iframe = document.createElement("iframe");
-    iframe.src = buildFrontendUrl(this.options.frontendUrl, this.options.renderer, this.options.hwShaders);
     iframe.allow = "fullscreen";
-    iframe.style.cssText = `width:${this.options.width};height:${this.options.height};border:0;display:block;background:#000`;
-    this.mount.replaceChildren(iframe); this.iframe = iframe;
+    iframe.style.width = this.options.width;
+    iframe.style.height = this.options.height;
+    iframe.style.border = "0";
+    iframe.style.display = "block";
+    iframe.style.background = "#000";
+    iframe.title = this.options.iframeTitle;
+    this.mount.replaceChildren(iframe);
+    this.iframe = iframe;
+
     this.ready = (async () => {
-      await new Promise((resolve,reject) => {
-        iframe.addEventListener("load",resolve,{once:true});
-        iframe.addEventListener("error",()=>reject(new Error("Failed to load Azahar frontend")),{once:true});
+      const html = await this.fetchFrontendHtml();
+      await new Promise((resolve, reject) => {
+        iframe.addEventListener("load", resolve, { once: true });
+        iframe.addEventListener(
+          "error",
+          () => reject(new Error("Failed to load Azahar frontend srcdoc")),
+          { once: true },
+        );
+        iframe.srcdoc = html;
       });
+
       this.app = await this.waitForApp();
-      if (this.options.autoLoadCore) await this.app.loadCore();
-      if (this.options.sdEntries?.length) await this.importSdEntriesFromUrls(this.options.sdEntries,{autoSelectExecutable:false});
-      if (this.options.autoBoot) await this.handleAutoBoot(this.options.autoBoot);
+      if (this.options.autoLoadCore) {
+        await this.app.loadCore();
+      }
+      if (this.options.sdEntries?.length) {
+        await this.importSdEntriesFromUrls(this.options.sdEntries, {
+          autoSelectExecutable: false,
+        });
+      }
+      if (this.options.autoBoot) {
+        await this.handleAutoBoot(this.options.autoBoot);
+      }
       return this;
     })();
+
     return this.ready;
   }
-  async waitForApp(timeoutMs=30000) {
-    const start=Date.now();
-    while(Date.now()-start<timeoutMs) {
-      const app=this.iframe?.contentWindow?.AzaharWebApp;
-      if(app) return app;
-      await new Promise(resolve=>setTimeout(resolve,50));
+
+  async waitForApp(timeoutMs = 30000) {
+    const start = Date.now();
+    while (Date.now() - start < timeoutMs) {
+      const app = this.iframe?.contentWindow?.AzaharWebApp;
+      if (app) {
+        return app;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 50));
     }
     throw new Error("Timed out waiting for Azahar frontend API");
   }
-  async call(method,...args) {
+
+  async call(method, ...args) {
     await this.init();
-    const fn=this.app?.[method];
-    if(typeof fn!=="function") throw new Error(`Azahar frontend API is missing method: ${method}`);
+    const fn = this.app?.[method];
+    if (typeof fn !== "function") {
+      throw new Error(`Azahar frontend API is missing method: ${method}`);
+    }
     return fn(...args);
   }
+
   async handleAutoBoot(autoBoot) {
-    if(autoBoot.homebrew) {
-      if(Array.isArray(autoBoot.homebrew)) await this.importSdEntriesFromUrls(autoBoot.homebrew);
-      else { await this.bootHomebrewFromUrl(autoBoot.homebrew.url,autoBoot.homebrew); return; }
+    if (autoBoot.homebrew) {
+      if (Array.isArray(autoBoot.homebrew)) {
+        await this.importSdEntriesFromUrls(autoBoot.homebrew);
+      } else {
+        await this.bootHomebrewFromUrl(autoBoot.homebrew.url, autoBoot.homebrew);
+        return;
+      }
     }
-    if(autoBoot.romUrl) await this.bootRomFromUrl(autoBoot.romUrl,autoBoot);
+    if (autoBoot.romUrl) {
+      await this.bootRomFromUrl(autoBoot.romUrl, autoBoot);
+    }
   }
-  loadCore(){return this.call("loadCore")}
-  unloadGame(){return this.call("unloadGame")}
-  stopCore(){return this.call("stopCore")}
-  resetCore(){return this.call("resetCore")}
-  selectRomData(name,bytes,options={}){return this.call("selectRomData",name,bytes,options)}
-  bootSelected(){return this.call("bootGame")}
-  bootRomData(name,bytes,options={}){return this.call("bootRomData",name,bytes,options)}
-  async bootRomFromUrl(url,options={}) {
-    const bytes=await fetchBytes(url,options.fetchInit);
-    return this.bootRomData(options.name||guessFileName(url,"game.3ds"),bytes,options);
+
+  async loadCore() {
+    return this.call("loadCore");
   }
-  async bootHomebrewFromUrl(url,options={}) {
-    const bytes=await fetchBytes(url,options.fetchInit);
-    return this.bootRomData(options.name||guessFileName(url,"app.3dsx"),bytes,options);
+
+  async unloadGame() {
+    return this.call("unloadGame");
   }
-  importSdEntries(entries,options={}){return this.call("importSdEntries",entries,options)}
-  async importSdEntriesFromUrls(entries,options={}) {
-    const resolved=await Promise.all(Array.from(entries||[]).map(async entry=>{
-      const bytes=await fetchBytes(entry.url,entry.fetchInit);
-      return {name:entry.name||guessFileName(entry.url,"file.bin"),bytes,relativePath:entry.relativePath,virtualPath:entry.virtualPath};
-    }));
-    return this.importSdEntries(resolved,options);
+
+  async stopCore() {
+    return this.call("stopCore");
   }
-  getState(){return this.call("getState")}
+
+  async resetCore() {
+    return this.call("resetCore");
+  }
+
+  async selectRomData(name, bytes, options = {}) {
+    return this.call("selectRomData", name, bytes, options);
+  }
+
+  async bootSelected() {
+    return this.call("bootGame");
+  }
+
+  async bootRomData(name, bytes, options = {}) {
+    return this.call("bootRomData", name, bytes, options);
+  }
+
+  async bootRomFromBuffer(buffer, options = {}) {
+    const bytes =
+      buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
+    const name = options.name || "game.3ds";
+    return this.bootRomData(name, bytes, options);
+  }
+
+  async bootRomFromUrl(url, options = {}) {
+    const bytes = await fetchBytes(url, options.fetchInit);
+    const name = options.name || guessFileName(url, "game.3ds");
+    return this.bootRomData(name, bytes, options);
+  }
+
+  async bootHomebrewFromUrl(url, options = {}) {
+    const bytes = await fetchBytes(url, options.fetchInit);
+    const name = options.name || guessFileName(url, "app.3dsx");
+    return this.bootRomData(name, bytes, options);
+  }
+
+  async bootHomebrewFromBuffer(buffer, options = {}) {
+    const bytes =
+      buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
+    const name = options.name || "app.3dsx";
+    return this.bootRomData(name, bytes, options);
+  }
+
+  async importSdEntries(entries, options = {}) {
+    return this.call("importSdEntries", entries, options);
+  }
+
+  async importSdEntriesFromUrls(entries, options = {}) {
+    const resolved = await Promise.all(
+      Array.from(entries || []).map(async (entry) => {
+        const bytes = await fetchBytes(entry.url, entry.fetchInit);
+        return {
+          name: entry.name || guessFileName(entry.url, "file.bin"),
+          bytes,
+          relativePath: entry.relativePath,
+          virtualPath: entry.virtualPath,
+        };
+      }),
+    );
+    return this.importSdEntries(resolved, options);
+  }
+
+  async getState() {
+    return this.call("getState");
+  }
+
   destroy() {
-    this.app=null; this.ready=null;
-    if(this.iframe){this.iframe.remove();this.iframe=null;}
+    this.app = null;
+    this.ready = null;
+    if (this.iframe) {
+      this.iframe.remove();
+      this.iframe = null;
+    }
   }
 }
-async function createAzaharWeb(options={}) {
-  const player=new AzaharWebPlayer(options);
+
+async function createAzaharWeb(options = {}) {
+  const player = new AzaharWebPlayer(options);
   await player.init();
   return player;
 }
-const azaharWebApi={AzaharWebPlayer,createAzaharWeb};
-if(typeof globalThis!=="undefined") {
-  globalThis.AzaharWeb=azaharWebApi;
-  globalThis.AzaharWebPlayer=AzaharWebPlayer;
-  globalThis.createAzaharWeb=createAzaharWeb;
+
+const azaharWebApi = { AzaharWebPlayer, createAzaharWeb };
+
+if (typeof globalThis !== "undefined") {
+  globalThis.AzaharWeb = azaharWebApi;
+  globalThis.AzaharWebPlayer = AzaharWebPlayer;
+  globalThis.createAzaharWeb = createAzaharWeb;
 }
-if(typeof module!=="undefined"&&module.exports) module.exports=azaharWebApi;
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = azaharWebApi;
+}

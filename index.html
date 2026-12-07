@@ -13,7 +13,9 @@ body{height:100svh;min-height:100%;overscroll-behavior:none}
 #catalog{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y}
 #slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5vh 8vw 10vh;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 #consoleImage{display:block;width:min(78vw,900px);height:min(67vh,680px);object-fit:contain;filter:drop-shadow(0 22px 40px #ffffff12);pointer-events:none;transition:opacity .22s ease,transform .35s ease}
-#slide.changing #consoleImage{opacity:0;transform:scale(.96)}\n#imageFallback{width:min(78vw,900px);height:min(67vh,680px);display:flex;align-items:center;justify-content:center;color:#555;font-size:13px;letter-spacing:1px;text-align:center}\n#imageFallback[hidden]{display:none}
+#slide.changing #consoleImage{opacity:0;transform:scale(.96)}
+#imageFallback{width:min(78vw,900px);height:min(67vh,680px);display:flex;align-items:center;justify-content:center;color:#555;font-size:13px;letter-spacing:1px;text-align:center}
+#imageFallback[hidden]{display:none}
 #consoleName{font-size:clamp(23px,3vw,39px);font-weight:700;letter-spacing:-.7px;margin:12px 0 0;text-align:center}
 #maker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-top:8px}
 #tapHint{font-size:11px;color:#686868;letter-spacing:1.6px;text-transform:uppercase;margin-top:25px}
@@ -21,7 +23,8 @@ body{height:100svh;min-height:100%;overscroll-behavior:none}
 .nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#777;font-size:42px;width:54px;height:80px;opacity:.5;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
 .nav:active{opacity:1;color:white}.nav.prev{left:10px}.nav.next{right:10px}
 #romScreen{position:fixed;inset:0;z-index:5;display:none;background:#000;align-items:center;justify-content:center;padding:24px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
-#romPanel{width:min(480px,100%);text-align:center}
+#romPanel{width:min(480px,100%);text-align:center;position:relative}
+.backButton{display:block;margin:0 auto 18px;opacity:1;background:#171717;color:#eee;border:1px solid #ffffff30;border-radius:20px;padding:10px 18px;font-size:12px;cursor:pointer}
 #romPanel img{width:min(52vw,280px);height:190px;object-fit:contain;filter:drop-shadow(0 12px 30px #fff2)}
 #romPanel h1{font-size:clamp(23px,5vw,34px);margin:18px 0 8px}
 #romPanel p{color:#999;font-size:13px;line-height:1.6;margin:0 auto 25px;max-width:380px}
@@ -53,6 +56,7 @@ body{height:100svh;min-height:100%;overscroll-behavior:none}
 </section>
 <section id="romScreen">
 <div id="romPanel">
+<button id="romBack" class="tool backButton" type="button">← Volver</button>
 <img id="romImage" alt="">
 <h1 id="romTitle">Carga tu juego</h1>
 <p>Selecciona el archivo del juego que tienes guardado en tu dispositivo. Se abrirá directamente en el emulador y no se subirá a ningún servidor.</p>
@@ -83,7 +87,7 @@ nds:commons("Nintendo-DS-Fat-Blue.png"),
 "3ds":commons("Nintendo-3DS-AquaOpen.png"),
 mega:commons("Sega-Mega-Drive-JP-Mk1-Console-Set.png"),
 master:commons("Sega-Master-System-Set.png"),
-saturn:commons("Sega Saturn Console.png"),
+saturn:commons("Sega-Saturn-Console-Set-Mk1.png"),
 sega32x:commons("Sega 32x No BG.png"),
 atari2600:commons("Atari-2600-Jr-FL.png"),
 atari5200:commons("Atari 5200.png"),
@@ -94,7 +98,17 @@ coleco:commons("ColecoVision-wController-L.png"),
 c64:commons("Commodore64.png"),
 pet:commons("Commodore 2001 Series-IMG 0448b.png"),
 vic20:commons("Commodore-VIC-20-FL.png"),
-threeDO:commons("3DO-FZ-1-Console-FL.png")
+threeDO:commons("3DO-FZ-1-Console-FL.png"),
+psx:commons("PlayStationConsole bkg-transparent.png"),
+psp:commons("PSP-1000.png"),
+vb:commons("Virtual-Boy-Set.png"),
+segaGG:commons("Sega-Game-Gear-WB.png"),
+amiga:commons("Amiga500 system.jpg"),
+pce:commons("NEC-PC-Engine-Console-FL.png"),
+pcfx:commons("PC-FX-Console-Set.png"),
+ngp:commons("Neo-Geo-Pocket-Color-Anthra-Left.png"),
+ws:commons("WonderSwan-Black-Left.png"),
+arcade:commons("Pong cabinet - 320846208 - axeldeviaje.png")
 };
 const systems=[
 ["nes","Nintendo Entertainment System","Nintendo","fceumm","nes"],
@@ -105,17 +119,17 @@ const systems=[
 ["n64","Nintendo 64","Nintendo","mupen64plus_next","n64"],
 ["nds","Nintendo DS","Nintendo","melonds","nds"],
 ["3ds","Nintendo 3DS","Nintendo","azahar","3ds"],
-["vb","Virtual Boy","Nintendo","beetle_vb",null],
-["psx","PlayStation / PS1","Sony","pcsx_rearmed",null],
-["psp","PlayStation Portable","Sony","ppsspp",null],
+["vb","Virtual Boy","Nintendo","beetle_vb","vb"],
+["psx","PlayStation / PS1","Sony","pcsx_rearmed","psx"],
+["psp","PlayStation Portable","Sony","ppsspp","psp"],
 ["segaMD","Mega Drive / Genesis","Sega","genesis_plus_gx","mega"],
 ["segaCD","Sega CD / Mega-CD","Sega","genesis_plus_gx",null],
-["segaGG","Game Gear","Sega","genesis_plus_gx",null],
+["segaGG","Game Gear","Sega","genesis_plus_gx","segaGG"],
 ["segaMS","Master System","Sega","smsplus","master"],
 ["sega32x","Mega Drive 32X","Sega","picodrive","sega32x"],
 ["segaSaturn","Sega Saturn","Sega","yabause","saturn"],
 ["3do","3DO Interactive Multiplayer","Panasonic · 3DO","opera","threeDO"],
-["arcade","Arcade / FinalBurn Neo","Arcade","fbneo",null],
+["arcade","Arcade / FinalBurn Neo","Arcade","fbneo","arcade"],
 ["mame2003","MAME 2003","Arcade","mame2003",null],
 ["atari2600","Atari 2600","Atari","stella2014","atari2600"],
 ["a5200","Atari 5200","Atari","a5200","atari5200"],
@@ -125,19 +139,21 @@ const systems=[
 ["coleco","ColecoVision","Coleco","gearcoleco","coleco"],
 ["c64","Commodore 64","Commodore","vice_x64sc","c64"],
 ["c128","Commodore 128","Commodore","vice_x128",null],
-["amiga","Commodore Amiga","Commodore","puae",null],
+["amiga","Commodore Amiga","Commodore","puae","amiga"],
 ["pet","Commodore PET","Commodore","vice_xpet","pet"],
 ["plus4","Commodore Plus/4","Commodore","vice_xplus4",null],
 ["vic20","Commodore VIC-20","Commodore","vice_xvic","vic20"],
-["pce","PC Engine / TurboGrafx-16","NEC","mednafen_pce",null],
-["pcfx","PC-FX","NEC","mednafen_pcfx",null],
-["ngp","Neo Geo Pocket","SNK","mednafen_ngp",null],
-["ws","WonderSwan / Color","Bandai","mednafen_wswan",null],
+["pce","PC Engine / TurboGrafx-16","NEC","mednafen_pce","pce"],
+["pcfx","PC-FX","NEC","mednafen_pcfx","pcfx"],
+["ngp","Neo Geo Pocket","SNK","mednafen_ngp","ngp"],
+["ws","WonderSwan / Color","Bandai","mednafen_wswan","ws"],
 ["dos","MS-DOS / PC","PC","dosbox_pure",null]
 ].map(([id,name,maker,core,img])=>({id,name,maker,core,img:img?assets[img]:null}));let index=0,romObjectUrl=null,currentRom=null;
 const $=id=>document.getElementById(id);
 function render(){const s=systems[index];$("slide").classList.add("changing");window.setTimeout(()=>{$("consoleImage").hidden=!s.img;$("imageFallback").hidden=!!s.img;if(s.img){$("consoleImage").onerror=()=>{$("consoleImage").hidden=true;$("imageFallback").hidden=false};$("consoleImage").src=s.img}else{$("consoleImage").removeAttribute("src")}$("consoleImage").alt=s.name;$("consoleName").textContent=s.name;$("maker").textContent=s.maker;$("count").textContent=String(index+1).padStart(2,"0")+" / "+String(systems.length).padStart(2,"0");$("slide").classList.remove("changing")},130)}
 function move(dir){index=(index+dir+systems.length)%systems.length;render()}
+function backToCatalog(){currentRom=null;$("romInput").value="";$("romScreen").style.display="none";$("catalog").style.display="flex";render()}
+$("romBack").addEventListener("click",backToCatalog);
 function choose(){const s=systems[index];$("catalog").style.display="none";$("romScreen").style.display="flex";$("romImage").hidden=!s.img;if(s.img)$("romImage").src=s.img;$("romTitle").textContent="Carga tu "+s.name;$("fileName").textContent="";$("romInput").value="";$("romInput").accept="";$("romInput").click()}
 $("slide").addEventListener("click",choose);$("slide").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose()}});
 $("prev").onclick=e=>{e.stopPropagation();move(-1)};$("next").onclick=e=>{e.stopPropagation();move(1)};

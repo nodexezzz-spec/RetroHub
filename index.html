@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101018">
+  <title>RetroHub — Juegos retro, emuladores y clásicos de siempre</title>
+  <meta name="description" content="Tu rincón retro: descubre emuladores, juegos clásicos, homebrew, ports y guías para volver a jugar a los videojuegos de siempre.">
+  <meta name="keywords" content="juegos retro, emuladores, videojuegos clásicos, homebrew, juegos arcade, juegos de navegador, Game Boy, NES, SNES, DOS">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://nodexezzz-spec.github.io/RetroHub/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RetroHub — Vuelve a jugar">
+  <meta property="og:description" content="Emuladores, juegos retro, homebrew y ports en un solo lugar.">
+  <meta property="og:url" content="https://nodexezzz-spec.github.io/RetroHub/">
+  <meta property="og:site_name" content="RetroHub">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="RetroHub — Vuelve a jugar">
+  <meta name="twitter:description" content="Descubre emuladores, juegos retro y proyectos homebrew.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%237c6cff'/%3E%3Cpath d='M25 25h50v12H37v13h31v12H37v13H25z' fill='white'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"RetroHub","url":"https://nodexezzz-spec.github.io/RetroHub/","description":"Guía de emuladores, videojuegos retro, homebrew y ports.","inLanguage":["es","en"]}
+  </script>
+  <style>
+    :root{color-scheme:dark;--bg:#101018;--panel:#191925;--panel2:#202033;--text:#f4f1ff;--muted:#aaa6bf;--line:#ffffff14;--accent:#a18bff;--accent2:#6fe0c0;--pink:#ff91c8;--shadow:0 18px 60px #0005}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#33245b66,transparent 36rem),radial-gradient(ellipse at 95% 16%,#174b4560,transparent 30rem),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
+    .top{position:sticky;top:0;z-index:20;background:#101018d9;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:-.7px}.logo{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,#a18bff,#ff91c8);display:grid;place-items:center;color:#151221;font-weight:1000;font-size:20px;box-shadow:0 5px 25px #a18bff55}
+    .navlinks{display:flex;gap:22px;color:var(--muted);font-size:13px}.navlinks a:hover{color:white}.navright{display:flex;gap:9px;align-items:center}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--muted);font-size:12px;background:#ffffff08}
+    .hero{padding:76px 0 46px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:35px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent2);font-weight:750;font-size:11px;letter-spacing:1.7px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 12px var(--accent2)}
+    h1{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-3.5px;margin:17px 0 18px;max-width:680px}h1 span{background:linear-gradient(90deg,#b7a5ff,#ff9bce 65%,#7fe4cb);background-clip:text;color:transparent}.lead{font-size:17px;color:var(--muted);max-width:590px;margin:0 0 27px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:13px;font-weight:800;font-size:13px;border:1px solid var(--line);transition:.2s}.btn.primary{background:var(--text);color:#171421}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.ghost{background:#ffffff08}
+    .pixel-window{border:1px solid #ffffff24;border-radius:24px;padding:17px;background:linear-gradient(145deg,#28233d,#171b2b);box-shadow:var(--shadow);transform:rotate(1.5deg)}.windowbar{display:flex;gap:6px;padding:2px 2px 14px}.windowbar i{width:8px;height:8px;border-radius:50%;background:#ff8eaa}.windowbar i:nth-child(2){background:#f9d27b}.windowbar i:nth-child(3){background:#7de0bb}.pixel-screen{min-height:240px;border-radius:15px;background:linear-gradient(180deg,#302e64,#4a4b86 60%,#263d55);position:relative;overflow:hidden;display:grid;place-items:center}.sun{position:absolute;width:100px;height:100px;border-radius:50%;background:#ffc77d;top:28px;right:35px;box-shadow:0 0 55px #ffc77d99}.mountain{position:absolute;bottom:0;width:130%;height:100px;background:#293b61;clip-path:polygon(0 100%,25% 15%,42% 65%,60% 0,82% 70%,100% 20%,100% 100%)}.mountain.back{height:140px;background:#3b4a75;transform:translateX(-20%);opacity:.8}.pixel-copy{z-index:2;text-align:center;text-shadow:0 3px 12px #111;font-weight:950;letter-spacing:2px}.pixel-copy strong{display:block;font-size:28px}.pixel-copy small{color:#d7d2ff;font-size:10px;letter-spacing:3px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.stat{background:#ffffff08;border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{display:block;font-size:19px}.stat span{font-size:11px;color:var(--muted)}
+    .section{padding:44px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.kicker{color:var(--accent);font-size:11px;font-weight:850;letter-spacing:1.7px;text-transform:uppercase}.section h2{font-size:clamp(25px,3vw,34px);letter-spacing:-1.1px;margin:5px 0}.sub{color:var(--muted);margin:0;font-size:13px}.searchrow{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 17px}.search{flex:1;min-width:220px;position:relative}.search input{width:100%;padding:13px 15px 13px 42px;border-radius:13px;background:var(--panel);border:1px solid var(--line);color:white;outline:none}.search input:focus{border-color:var(--accent)}.search:before{content:"⌕";position:absolute;left:15px;top:5px;font-size:24px;color:var(--muted)}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:#ffffff08;color:var(--muted);padding:9px 13px;border-radius:999px;font-size:12px;cursor:pointer}.filter.active,.filter:hover{background:#a18bff20;border-color:#a18bff88;color:white}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,#1d1d2b,#171722);border:1px solid var(--line);border-radius:18px;padding:17px;min-height:190px;display:flex;flex-direction:column;transition:.2s;position:relative;overflow:hidden}.card:hover{transform:translateY(-4px);border-color:#a18bff70;box-shadow:0 15px 40px #0003}.cardtop{display:flex;justify-content:space-between;align-items:center}.emoji{width:42px;height:42px;border-radius:13px;background:#ffffff0d;display:grid;place-items:center;font-size:22px}.tag{font-size:10px;color:var(--accent2);border:1px solid #6fe0c033;background:#6fe0c00d;border-radius:999px;padding:4px 8px}.card h3{margin:13px 0 5px;font-size:16px;letter-spacing:-.3px}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}.cardfoot{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:center;color:#c9c3e2;font-size:11px;font-weight:750}.arrow{color:var(--accent);font-size:17px}.empty{display:none;color:var(--muted);padding:25px;text-align:center;border:1px dashed var(--line);border-radius:15px}
+    .feature{display:grid;grid-template-columns:1fr 1fr;gap:14px}.featurebox{padding:23px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(140deg,#28213d,#1a202b)}.featurebox:nth-child(2){background:linear-gradient(140deg,#1d3836,#1c2030)}.featurebox .big{font-size:27px}.featurebox h3{margin:8px 0}.featurebox p{color:var(--muted);font-size:13px;margin:0 0 15px}.textlink{color:var(--accent2);font-weight:800;font-size:12px}
+    .guidegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.guide{border:1px solid var(--line);background:#ffffff06;border-radius:17px;padding:18px}.guide b{display:block;margin:7px 0}.guide p{color:var(--muted);font-size:12px;margin:0}.guide .num{font-size:11px;color:var(--pink);font-weight:900;letter-spacing:1px}
+    .faq{max-width:800px}.faq details{border-bottom:1px solid var(--line);padding:15px 0}.faq summary{font-weight:750;cursor:pointer}.faq details p{color:var(--muted);font-size:13px;margin:10px 0 0}
+    footer{margin-top:40px;border-top:1px solid var(--line);padding:30px 0 45px;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:var(--text)}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:54px}.pixel-window{max-width:500px;width:100%;margin:0 auto}.grid{grid-template-columns:repeat(2,1fr)}.guidegrid{grid-template-columns:1fr 1fr}.navlinks{display:none}}
+    @media(max-width:520px){.wrap{width:min(100% - 26px,1160px)}.grid{grid-template-columns:1fr}.guidegrid,.feature{grid-template-columns:1fr}.hero{padding-top:42px}h1{letter-spacing:-2.3px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:16px}.section{padding:32px 0}.nav{height:62px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+  <a class="brand" href="#" aria-label="RetroHub inicio"><span class="logo">R</span> retrohub<span style="color:var(--accent)">.</span></a>
+  <nav class="navlinks" aria-label="Navegación"><a href="#emuladores">Emuladores</a><a href="#juegos">Juegos</a><a href="#guias">Guías</a><a href="#faq">FAQ</a></nav>
+  <div class="navright"><span class="pill">✦ Hecho para fans del retro</span></div>
+</div></header>
+<main>
+<section class="wrap hero">
+ <div><div class="eyebrow"><span class="dot"></span> PLAYER 1 · READY</div>
+  <h1>Los clásicos nunca <span>pasan de moda.</span></h1>
+  <p class="lead">Explora el mundo de los videojuegos retro: emuladores, proyectos open source, juegos homebrew y pequeñas joyas que siguen mereciendo una partida.</p>
+  <div class="actions"><a class="btn primary" href="#juegos">✦ Descubrir juegos <span>↗</span></a><a class="btn ghost" href="#emuladores">Ver emuladores</a></div>
+  <div class="stats"><div class="stat"><b>8–64 bit</b><span>De lo clásico a lo moderno</span></div><div class="stat"><b>Gratis</b><span>Recursos y proyectos abiertos</span></div><div class="stat"><b>Sin ROMs</b><span>Juega con copias propias</span></div></div>
+ </div>
+ <div class="pixel-window" aria-label="Ilustración retro pixel art"><div class="windowbar"><i></i><i></i><i></i></div><div class="pixel-screen"><div class="sun"></div><div class="mountain back"></div><div class="mountain"></div><div class="pixel-copy"><small>INSERT COIN</small><strong>RETRO<br>NEVER DIES</strong><small>PRESS START TO EXPLORE</small></div></div></div>
+</section>
+<section class="wrap section" id="emuladores">
+ <div class="section-head"><div><div class="kicker">Tu máquina del tiempo</div><h2>Emuladores y herramientas</h2><p class="sub">Proyectos conocidos para preservar y ejecutar sistemas clásicos.</p></div></div>
+ <div class="grid">
+  <a class="card" href="https://github.com/EmulatorJS/EmulatorJS" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🕹️</span><span class="tag">Navegador</span></div><h3>EmulatorJS</h3><p>Framework para integrar emulación retro directamente en páginas web.</p><div class="cardfoot"><span>Web · Multi-sistema</span><span class="arrow">↗</span></div></a>
+  <a class="card" href="https://www.retroarch.com/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🎮</span><span class="tag">Multi-sistema</span></div><h3>RetroArch</h3><p>Interfaz unificada para utilizar distintos núcleos de emulación.</p><div class="cardfoot"><span>PC · Móvil · Más</span><span class="arrow">↗</span></div></a>
+  <a class="card" href="https://mgba.io/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🍃</span><span class="tag">Game Boy</span></div><h3>mGBA</h3><p>Emulador de Game Boy Advance con soporte también para Game Boy y Color.</p><div class="cardfoot"><span>GBA · GB · GBC</span><span class="arrow">↗</span></div></a>
+  <a class="card" href="https://melonds.kuribo64.net/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">📟</span><span class="tag">Nintendo DS</span></div><h3 melonDS</h3><p>Proyecto de emulación de Nintendo DS centrado en precisión y compatibilidad.</p><div class="cardfoot"><span>DS</span><span class="arrow">↗</span></div></a>
+  <a class="card" href="https://dolphin-emu.org/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🐬</span><span class="tag">Nintendo</span></div><h3>Dolphin</h3><p>Emulador open source para las consolas GameCube y Wii.</p><div class="cardfoot"><span>GameCube · Wii</span><span class="arrow">↗</span></div></a>
+  <a class="card" href="https://www.duckstation.org/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">💿</span><span class="tag">PlayStation</span></div><h3>DuckStation</h3><p>Emulador centrado en la precisión y las mejoras visuales de PS1.</p><div class="cardfoot"><span>PlayStation 1</span><span class="arrow">↗</span></div></a>
+  <a class="card" href="https://dosbox-staging.github.io/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">⌨️</span><span class="tag">Ordenadores</span></div><h3>DOSBox Staging</h3><p>Para volver a ejecutar software y juegos clásicos de MS-DOS.</p><div class="cardfoot"><span>MS-DOS</span><span class="arrow">↗</span></div></a>
+  <a class="card" href="https://sameboy.github.io/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🟩</span><span class="tag">Game Boy</span></div><h3>SameBoy</h3><p>Emulador preciso de Game Boy y Game Boy Color.</p><div class="cardfoot"><span>GB · GBC</span><span class="arrow">↗</span></div></a>
+  <a class="card" href="https://pcsx2.net/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">📀</span><span class="tag">PlayStation</span></div><h3>PCSX2</h3><p>Emulador open source de PlayStation 2 para ordenador.</p><div class="cardfoot"><span>PlayStation 2</span><span class="arrow">↗</span></div></a>
+ </div>
+</section>
+<section class="wrap section" id="juegos">
+ <div class="section-head"><div><div class="kicker">Encuentra tu próxima partida</div><h2>Juegos y mundos retro</h2><p class="sub">Directorios y proyectos donde descubrir juegos gratuitos, homebrew y clásicos independientes.</p></div></div>
+ <div class="searchrow"><label class="search"><input id="search" type="search" placeholder="Busca juegos, plataformas o estilos..." aria-label="Buscar juegos y recursos"></label><div class="filters" id="filters"><button class="filter active" data-filter="all">Todo</button><button class="filter" data-filter="arcade">Arcade</button><button class="filter" data-filter="homebrew">Homebrew</button><button class="filter" data-filter="browser">Navegador</button><button class="filter" data-filter="dos">DOS</button></div></div>
+ <div class="grid" id="games">
+  <a class="card game" data-tags="arcade browser" data-search="itch.io juegos retro arcade navegador gratis indie" href="https://itch.io/games/tag-retro" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">👾</span><span class="tag">Arcade · Indie</span></div><h3>Retro games en itch.io</h3><p>Un enorme catálogo de juegos independientes con estética y espíritu retro.</p><div class="cardfoot"><span>Explorar catálogo</span><span class="arrow">↗</span></div></a>
+  <a class="card game" data-tags="homebrew" data-search="gb studio game boy homebrew juegos" href="https://itch.io/games/tag-gb-studio" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🎒</span><span class="tag">Game Boy</span></div><h3>Creaciones GB Studio</h3><p>Aventuras y experimentos hechos por la comunidad con estética Game Boy.</p><div class="cardfoot"><span>Homebrew</span><span class="arrow">↗</span></div></a>
+  <a class="card game" data-tags="homebrew browser" data-search="tic 80 fantasy console carts juegos retro navegador" href="https://tic80.com/play" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🧩</span><span class="tag">Fantasy console</span></div><h3>TIC-80 — jugar</h3><p>Juega a creaciones de la comunidad en una consola fantasy de estilo pixel art.</p><div class="cardfoot"><span>Jugar en web</span><span class="arrow">↗</span></div></a>
+  <a class="card game" data-tags="homebrew" data-search="pico 8 bbs fantasy console juegos" href="https://www.lexaloffle.com/bbs/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🌈</span><span class="tag">Pixel art</span></div><h3>PICO-8 BBS</h3><p>Cartuchos y proyectos de una comunidad llena de ideas pequeñas y creativas.</p><div class="cardfoot"><span>Comunidad</span><span class="arrow">↗</span></div></a>
+  <a class="card game" data-tags="dos" data-search="dos games archive juegos ms dos" href="https://www.dosgames.com/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🖥️</span><span class="tag">MS-DOS</span></div><h3>DOS Games</h3><p>Información y descubrimiento de juegos de la era MS-DOS.</p><div class="cardfoot"><span>Explorar archivo</span><span class="arrow">↗</span></div></a>
+  <a class="card game" data-tags="arcade browser" data-search="js13k games javascript html5 juegos navegador" href="https://js13kgames.com/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">⚡</span><span class="tag">HTML5</span></div><h3>js13kGames</h3><p>Juegos web diminutos creados en retos de programación: perfectos para curiosear.</p><div class="cardfoot"><span>Jugar y descubrir</span><span class="arrow">↗</span></div></a>
+  <a class="card game" data-tags="homebrew" data-search="sokoban open source puzzle game github" href="https://github.com/search?q=sokoban+game&type=repositories" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">📦</span><span class="tag">Puzles</span></div><h3>Sokoban y variantes</h3><p>Busca proyectos abiertos inspirados en uno de los grandes puzles clásicos.</p><div class="cardfoot"><span>Proyectos open source</span><span class="arrow">↗</span></div></a>
+  <a class="card game" data-tags="homebrew browser" data-search="super tux open source platform game" href="https://www.supertux.org/" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🐧</span><span class="tag">Plataformas</span></div><h3>SuperTux</h3><p>Plataformas gratuito y de código abierto con encanto de la vieja escuela.</p><div class="cardfoot"><span>Web oficial</span><span class="arrow">↗</span></div></a>
+  <a class="card game" data-tags="arcade homebrew" data-search="open source arcade games free retro" href="https://github.com/topics/retro-game" target="_blank" rel="noopener"><div class="cardtop"><span class="emoji">🛠️</span><span class="tag">Open source</span></div><h3>Retro games en GitHub</h3><p>Proyectos, remakes y juegos experimentales creados por desarrolladores.</p><div class="cardfoot"><span>Ver proyectos</span><span class="arrow">↗</span></div></a>
+ </div><div class="empty" id="empty">No hay resultados. Prueba con otra búsqueda.</div>
+</section>
+<section class="wrap section">
+ <div class="section-head"><div><div class="kicker">Empieza con buen pie</div><h2>Pequeñas guías para volver al juego</h2><p class="sub">Lo básico para disfrutar del retro sin complicaciones.</p></div></div>
+ <div class="guidegrid" id="guias">
+  <article class="guide"><span class="num">01 / EMPEZAR</span><b>¿Qué es un emulador?</b><p>Un programa que reproduce el funcionamiento de otro sistema. El emulador no suele incluir los juegos.</p></article>
+  <article class="guide"><span class="num">02 / COMPATIBILIDAD</span><b>Elige el emulador adecuado</b><p>Comprueba el sistema operativo, los formatos compatibles y los requisitos antes de instalar.</p></article>
+  <article class="guide"><span class="num">03 / JUGAR CON SEGURIDAD</span><b>ROMs y propiedad intelectual</b><p>Utiliza juegos homebrew, títulos de dominio público o copias que tengas derecho a usar. Las normas dependen del país.</p></article>
+ </div>
+</section>
+<section class="wrap section" id="faq">
+ <div class="section-head"><div><div class="kicker">Dudas rápidas</div><h2>Preguntas frecuentes</h2></div></div>
+ <div class="faq">
+  <details><summary>¿RetroHub aloja ROMs o BIOS?</summary><p>No. RetroHub enlaza a proyectos y catálogos externos, pero no distribuye ROMs, BIOS ni copias de juegos comerciales.</p></details>
+  <details><summary>¿Puedo jugar desde el navegador?</summary><p>Sí, algunos recursos enlazados ofrecen juegos web. Otros son proyectos que tendrás que instalar en tu dispositivo.</p></details>
+  <details><summary>¿Los emuladores incluyen juegos?</summary><p>Normalmente no. Un emulador es el software que reproduce un sistema; los juegos y archivos de sistema son elementos distintos.</p></details>
+  <details><summary>¿RetroHub es gratis?</summary><p>La web es gratuita. Cada proyecto enlazado tiene sus propias condiciones, licencias y requisitos.</p></details>
+ </div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><strong>retrohub.</strong><br>Un pequeño homenaje a los videojuegos que lo empezaron todo.</div><div>Hecho con cariño por la comunidad retro · <a href="https://github.com/nodexezzz-spec/RetroHub" target="_blank" rel="noopener">Código fuente ↗</a></div></div></footer>
+<script>
+(() => {
+ const search=document.getElementById('search'), cards=[...document.querySelectorAll('.game')], filters=[...document.querySelectorAll('.filter')], empty=document.getElementById('empty');
+ let active='all';
+ function update(){const q=search.value.trim().toLocaleLowerCase();let shown=0;cards.forEach(card=>{const tags=card.dataset.tags||'', words=(card.dataset.search||'')+' '+card.innerText;const ok=(active==='all'||tags.split(' ').includes(active))&&(!q||words.toLocaleLowerCase().includes(q));card.hidden=!ok;if(ok)shown++});empty.style.display=shown?'none':'block'}
+ search.addEventListener('input',update);filters.forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.filter;filters.forEach(b=>b.classList.toggle('active',b===btn));update()}));
+})();
+</script>
+</body></html>

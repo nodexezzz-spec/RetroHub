@@ -13,7 +13,7 @@ body{height:100svh;min-height:100%;overscroll-behavior:none}
 #catalog{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y}
 #slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5vh 8vw 10vh;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 #consoleImage{display:block;width:min(78vw,900px);height:min(67vh,680px);object-fit:contain;filter:drop-shadow(0 22px 40px #ffffff12);pointer-events:none;transition:opacity .22s ease,transform .35s ease}
-#slide.changing #consoleImage{opacity:0;transform:scale(.96)}
+#slide.changing #consoleImage{opacity:0;transform:scale(.96)}\n#imageFallback{width:min(78vw,900px);height:min(67vh,680px);display:flex;align-items:center;justify-content:center;color:#555;font-size:13px;letter-spacing:1px;text-align:center}#imageFallback[hidden]{display:none}
 #consoleName{font-size:clamp(23px,3vw,39px);font-weight:700;letter-spacing:-.7px;margin:12px 0 0;text-align:center}
 #maker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-top:8px}
 #tapHint{font-size:11px;color:#686868;letter-spacing:1.6px;text-transform:uppercase;margin-top:25px}
@@ -43,7 +43,7 @@ body{height:100svh;min-height:100%;overscroll-behavior:none}
 <section id="catalog" aria-label="Consolas">
 <button class="nav prev" id="prev" aria-label="Consola anterior">‹</button>
 <div id="slide" role="button" tabindex="0" aria-label="Toca para cargar una ROM">
-<img id="consoleImage" alt="">
+<img id="consoleImage" alt=""><div id="imageFallback" hidden>Fotografía de esta consola pendiente</div>
 <div id="consoleName"></div>
 <div id="maker"></div>
 <div id="tapHint">Toca para elegir tu ROM</div>
@@ -71,71 +71,74 @@ body{height:100svh;min-height:100%;overscroll-behavior:none}
 <div id="loadError"></div>
 </section>
 <script>
+const commons=name=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(name);
 const assets={
-nes:"https://toppng.com/uploads/preview/nes-classic-edition-11549345566qep61j8x88.png",
-snes:"https://commons.wikimedia.org/wiki/Special:FilePath/SNES-Mod1-Console-Set.png",
-gb:"https://pngimg.com/uploads/game_boy/game_boy_PNG6.png",
-gba:"https://image.pngaaa.com/529/254529-middle.png",
-n64:"https://image.pngaaa.com/769/1789769-middle.png",
-nds:"https://image.pngaaa.com/921/1220921-middle.png",
-psx:"https://www.vhv.rs/dpng/d/471-4711029_playstation-1-png-transparent-png.png",
-psp:"https://toppng.com/uploads/preview/psp-png-115539448959hwelcpj2p.png",
-mega:"https://www.vhv.rs/dpng/d/491-4910465_mega-drive-hd-png-download.png",
-saturn:"https://image.pngaaa.com/168/761168-middle.png",
-atari:"https://e7.pngegg.com/pngimages/996/848/png-clipart-atari-2600-adventure-pac-man-video-game-consoles-console-video-game-emulator.png",
-master:"https://p7.hiclipart.com/preview/73/214/430/sega-saturn-master-system-video-game-consoles-retrogaming-others.jpg",
-gamegear:"https://p7.hiclipart.com/preview/339/828/1009/game-gear-video-game-sega-mega-drive-handheld-game-console-nintendo.jpg",
-thirtytwo:"https://www.vhv.rs/dpng/d/586-5864252_sega-32x-genesis-sega-32x-png-transparent-png.png",
-threeDO:"https://cdn.shopify.com/s/files/1/0439/3104/1951/t/2/assets/description_image_3do_gdo_101m_console_set.png?v=1597052338",
-jaguar:"https://img.favpng.com/15/9/9/super-nintendo-entertainment-system-atari-jaguar-atari-st-atari-7800-png-favpng-8ANYsnsigfhLarR1C2Rmfd2sp.jpg",
-lynx:"https://image.jimcdn.com/app/cms/image/transf/none/path/saa01f20febca2c93/image/ia0929b3929f67ba6/version/1450537542/image.jpg",
-c64:"https://toppng.com/uploads/preview/commodore-64-vintage-computer-11549345515e0zvp4txff.png",
-amiga:"https://cbmmuseum.kuto.de/images/amiga_500.jpg"
+nes:commons("NES-Console-Set.png"),
+snes:commons("SNES-Mod1-Console-Set.png"),
+gb:commons("Game Boy Play It Loud! Transparent American Edition.png"),
+gbc:commons("Nintendo-Game-Boy-Color-FL.png"),
+gba:commons("GameBoyAdvance-transparent.png"),
+n64:commons("N64-Console-Set.png"),
+nds:commons("Nintendo-DS-Fat-Blue.png"),
+3ds:commons("Nintendo-3DS-AquaOpen.png"),
+mega:commons("Sega-Mega-Drive-JP-Mk1-Console-Set.png"),
+master:commons("Sega-Master-System-Set.png"),
+saturn:commons("Sega Saturn Console.png"),
+sega32x:commons("Sega 32x No BG.png"),
+atari2600:commons("Atari-2600-Jr-FL.png"),
+atari5200:commons("Atari 5200.png"),
+atari7800:commons("Atari-7800-Console-Set.png"),
+jaguar:commons("Atari-Jaguar-Console-Set.png"),
+lynx:commons("Atari-Lynx-I-Handheld.png"),
+coleco:commons("ColecoVision-wController-L.png"),
+c64:commons("Commodore64.png"),
+pet:commons("Commodore 2001 Series-IMG 0448b.png"),
+vic20:commons("Commodore-VIC-20-FL.png"),
+threeDO:commons("3DO-FZ-1-Console-FL.png")
 };
 const systems=[
 ["nes","Nintendo Entertainment System","Nintendo","fceumm","nes"],
 ["snes","Super Nintendo","Nintendo","snes9x","snes"],
 ["gb","Game Boy","Nintendo","gambatte","gb"],
-["gbc","Game Boy Color","Nintendo","gambatte","gb"],
+["gbc","Game Boy Color","Nintendo","gambatte","gbc"],
 ["gba","Game Boy Advance","Nintendo","mgba","gba"],
 ["n64","Nintendo 64","Nintendo","mupen64plus_next","n64"],
 ["nds","Nintendo DS","Nintendo","melonds","nds"],
-["3ds","Nintendo 3DS","Nintendo","azahar","nds"],
-["vb","Virtual Boy","Nintendo","beetle_vb","gb"],
-["psx","PlayStation / PS1","Sony","pcsx_rearmed","psx"],
-["psp","PlayStation Portable","Sony","ppsspp","psp"],
+["3ds","Nintendo 3DS","Nintendo","azahar","3ds"],
+["vb","Virtual Boy","Nintendo","beetle_vb",null],
+["psx","PlayStation / PS1","Sony","pcsx_rearmed",null],
+["psp","PlayStation Portable","Sony","ppsspp",null],
 ["segaMD","Mega Drive / Genesis","Sega","genesis_plus_gx","mega"],
-["segaCD","Sega CD / Mega-CD","Sega","genesis_plus_gx","mega"],
-["segaGG","Game Gear","Sega","genesis_plus_gx","gamegear"],
+["segaCD","Sega CD / Mega-CD","Sega","genesis_plus_gx",null],
+["segaGG","Game Gear","Sega","genesis_plus_gx",null],
 ["segaMS","Master System","Sega","smsplus","master"],
-["sega32x","Mega Drive 32X","Sega","picodrive","thirtytwo"],
+["sega32x","Mega Drive 32X","Sega","picodrive","sega32x"],
 ["segaSaturn","Sega Saturn","Sega","yabause","saturn"],
 ["3do","3DO Interactive Multiplayer","Panasonic · 3DO","opera","threeDO"],
-["arcade","Arcade / FinalBurn Neo","Arcade","fbneo","nes"],
-["mame2003","MAME 2003","Arcade","mame2003","nes"],
-["atari2600","Atari 2600","Atari","stella2014","atari"],
-["a5200","Atari 5200","Atari","a5200","atari"],
-["atari7800","Atari 7800","Atari","prosystem","atari"],
+["arcade","Arcade / FinalBurn Neo","Arcade","fbneo",null],
+["mame2003","MAME 2003","Arcade","mame2003",null],
+["atari2600","Atari 2600","Atari","stella2014","atari2600"],
+["a5200","Atari 5200","Atari","a5200","atari5200"],
+["atari7800","Atari 7800","Atari","prosystem","atari7800"],
 ["jaguar","Atari Jaguar","Atari","virtualjaguar","jaguar"],
 ["lynx","Atari Lynx","Atari","handy","lynx"],
-["coleco","ColecoVision","Coleco","gearcoleco","master"],
+["coleco","ColecoVision","Coleco","gearcoleco","coleco"],
 ["c64","Commodore 64","Commodore","vice_x64sc","c64"],
-["c128","Commodore 128","Commodore","vice_x128","c64"],
-["amiga","Commodore Amiga","Commodore","puae","amiga"],
-["pet","Commodore PET","Commodore","vice_xpet","c64"],
-["plus4","Commodore Plus/4","Commodore","vice_xplus4","c64"],
-["vic20","Commodore VIC-20","Commodore","vice_xvic","c64"],
-["pce","PC Engine / TurboGrafx-16","NEC","mednafen_pce","mega"],
-["pcfx","PC-FX","NEC","mednafen_pcfx","threeDO"],
-["ngp","Neo Geo Pocket","SNK","mednafen_ngp","gba"],
-["ws","WonderSwan / Color","Bandai","mednafen_wswan","gba"],
-["dos","MS-DOS / PC","PC","dosbox_pure","c64"]
-].map(([id,name,maker,core,img])=>({id,name,maker,core,img:assets[img]}));
-let index=0,romObjectUrl=null,currentRom=null;
+["c128","Commodore 128","Commodore","vice_x128",null],
+["amiga","Commodore Amiga","Commodore","puae",null],
+["pet","Commodore PET","Commodore","vice_xpet","pet"],
+["plus4","Commodore Plus/4","Commodore","vice_xplus4",null],
+["vic20","Commodore VIC-20","Commodore","vice_xvic","vic20"],
+["pce","PC Engine / TurboGrafx-16","NEC","mednafen_pce",null],
+["pcfx","PC-FX","NEC","mednafen_pcfx",null],
+["ngp","Neo Geo Pocket","SNK","mednafen_ngp",null],
+["ws","WonderSwan / Color","Bandai","mednafen_wswan",null],
+["dos","MS-DOS / PC","PC","dosbox_pure",null]
+].map(([id,name,maker,core,img])=>({id,name,maker,core,img:img?assets[img]:null}));let index=0,romObjectUrl=null,currentRom=null;
 const $=id=>document.getElementById(id);
-function render(){const s=systems[index];$("slide").classList.add("changing");window.setTimeout(()=>{$("consoleImage").src=s.img;$("consoleImage").alt=s.name;$("consoleName").textContent=s.name;$("maker").textContent=s.maker;$("count").textContent=String(index+1).padStart(2,"0")+" / "+String(systems.length).padStart(2,"0");$("slide").classList.remove("changing")},130)}
+function render(){const s=systems[index];$("slide").classList.add("changing");window.setTimeout(()=>{$("consoleImage").hidden=!s.img;$("imageFallback").hidden=!!s.img;if(s.img){$("consoleImage").onerror=()=>{$("consoleImage").hidden=true;$("imageFallback").hidden=false};$("consoleImage").src=s.img}else{$("consoleImage").removeAttribute("src")}$("consoleImage").alt=s.name;$("consoleName").textContent=s.name;$("maker").textContent=s.maker;$("count").textContent=String(index+1).padStart(2,"0")+" / "+String(systems.length).padStart(2,"0");$("slide").classList.remove("changing")},130)}
 function move(dir){index=(index+dir+systems.length)%systems.length;render()}
-function choose(){const s=systems[index];$("catalog").style.display="none";$("romScreen").style.display="flex";$("romImage").src=s.img;$("romTitle").textContent="Carga tu "+s.name;$("fileName").textContent="";$("romInput").value="";$("romInput").accept="";$("romInput").click()}
+function choose(){const s=systems[index];$("catalog").style.display="none";$("romScreen").style.display="flex";$("romImage").hidden=!s.img;if(s.img)$("romImage").src=s.img;$("romTitle").textContent="Carga tu "+s.name;$("fileName").textContent="";$("romInput").value="";$("romInput").accept="";$("romInput").click()}
 $("slide").addEventListener("click",choose);$("slide").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose()}});
 $("prev").onclick=e=>{e.stopPropagation();move(-1)};$("next").onclick=e=>{e.stopPropagation();move(1)};
 let touchX=0,touchY=0;
@@ -144,7 +147,7 @@ $("catalog").addEventListener("touchend",e=>{const dx=e.changedTouches[0].client
 window.addEventListener("keydown",e=>{if($("catalog").style.display!=="none"){if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)}});
 $("romInput").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;currentRom=f;$("fileName").textContent=f.name+" · "+(f.size/1048576).toFixed(1)+" MB";launch()});
 function launch(){if(!currentRom)return;if(romObjectUrl)URL.revokeObjectURL(romObjectUrl);romObjectUrl=URL.createObjectURL(currentRom);$("romScreen").style.display="none";$("player").style.display="block";$("loadError").style.display="none";const s=systems[index];const game=$("game");game.innerHTML="";const old=document.getElementById("ejs-loader");if(old)old.remove();["EJS_player","EJS_core","EJS_gameUrl","EJS_pathtodata","EJS_startOnLoaded","EJS_fullscreenOnLoaded","EJS_gameName","EJS_color","EJS_backgroundColor","EJS_askBeforeExit","EJS_onExit"].forEach(k=>{try{delete window[k]}catch(_){window[k]=undefined}});window.EJS_player="#game";window.EJS_core=s.core;window.EJS_gameUrl=romObjectUrl;window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_startOnLoaded=true;window.EJS_fullscreenOnLoaded=true;window.EJS_gameName=currentRom.name;window.EJS_color="#d8d8d8";window.EJS_backgroundColor="#000000";window.EJS_askBeforeExit=false;const script=document.createElement("script");script.id="ejs-loader";script.src="https://cdn.emulatorjs.org/stable/data/loader.js";script.onerror=()=>{$("loadError").style.display="flex";$("loadError").textContent="No se pudo cargar EmulatorJS. Comprueba tu conexión y vuelve a elegir la ROM."};document.body.appendChild(script)}
-function openRomPicker(){const s=systems[index];$("player").style.display="none";$("romScreen").style.display="flex";$("romImage").src=s.img;$("romTitle").textContent="Cambiar ROM · "+s.name;$("fileName").textContent="";$("romInput").value="";$("romInput").click()}
+function openRomPicker(){const s=systems[index];$("player").style.display="none";$("romScreen").style.display="flex";$("romImage").hidden=!s.img;if(s.img)$("romImage").src=s.img;$("romTitle").textContent="Cambiar ROM · "+s.name;$("fileName").textContent="";$("romInput").value="";$("romInput").click()}
 $("changeRom").onclick=openRomPicker;
 $("goBack").onclick=()=>{if(romObjectUrl){URL.revokeObjectURL(romObjectUrl);romObjectUrl=null}currentRom=null;$("player").style.display="none";$("romScreen").style.display="none";$("catalog").style.display="flex";$("game").innerHTML="";render()};
 render();

@@ -53,7 +53,7 @@
 
 ## Game Boy Advance
 
-[![Game Boy Advance](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo%20DS%20%26%20GBA%20SP.jpg)](https://commons.wikimedia.org/wiki/File:Nintendo_DS_&_GBA_SP.jpg)
+[![Game Boy Advance](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Game_Boy_Advance_front.jpg/1280px-Game_Boy_Advance_front.jpg)](https://commons.wikimedia.org/wiki/File:Game_Boy_Advance_front.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -79,7 +79,7 @@
 
 ## Nintendo DS
 
-[![Nintendo DS](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo%20DS%20(16485019949).jpg)](https://commons.wikimedia.org/wiki/File:Nintendo_DS_(16485019949).jpg)
+[![Nintendo DS](https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Nintendo_DS.jpg/1280px-Nintendo_DS.jpg)](https://commons.wikimedia.org/wiki/File:Nintendo_DS.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -91,7 +91,7 @@
 
 ## Nintendo 3DS
 
-[![Nintendo 3DS](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo%203DS%20Aqua%20Blue%20open.png)](https://commons.wikimedia.org/wiki/File:Nintendo_3DS_Aqua_Blue_open.png)
+[![Nintendo 3DS](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Nintendo-3DS-XL-angled.jpg/1280px-Nintendo-3DS-XL-angled.jpg)](https://commons.wikimedia.org/wiki/File:Nintendo-3DS-XL-angled.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -186,7 +186,17 @@
 
 ## Atari (2600, 7800, Lynx y Jaguar)
 
-[![Atari (2600, 7800, Lynx y Jaguar)](https://commons.wikimedia.org/wiki/Special:FilePath/Atari-2600-Console.jpg)](https://commons.wikimedia.org/wiki/File:Atari-2600-Console.jpg)
+**Atari 2600**  
+[![Atari 2600](https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Atari-2600-Console.jpg/1280px-Atari-2600-Console.jpg)](https://commons.wikimedia.org/wiki/File:Atari-2600-Console.jpg)
+
+**Atari 7800**  
+[![Atari 7800](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Atari-7800-Console-Set.jpg/1280px-Atari-7800-Console-Set.jpg)](https://commons.wikimedia.org/wiki/File:Atari-7800-Console-Set.jpg)
+
+**Atari Lynx**  
+[![Atari Lynx](https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Atari-Lynx-Handheld-Angled.jpg/1280px-Atari-Lynx-Handheld-Angled.jpg)](https://commons.wikimedia.org/wiki/File:Atari-Lynx-Handheld-Angled.jpg)
+
+**Atari Jaguar**  
+[![Atari Jaguar](https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Atari_Jaguar_console.jpg/1280px-Atari_Jaguar_console.jpg)](https://commons.wikimedia.org/wiki/File:Atari_Jaguar_console.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -198,7 +208,7 @@
 
 ## Arcade / recreativas
 
-[![Arcade / recreativas](https://commons.wikimedia.org/wiki/Special:FilePath/Arcade%20cabinet.png)](https://commons.wikimedia.org/wiki/File:Arcade_cabinet.png)
+[![Arcade / recreativas](https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Arcade_cabinet.png/960px-Arcade_cabinet.png)](https://commons.wikimedia.org/wiki/File:Arcade_cabinet.png)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -236,7 +246,7 @@
 
 ## Microsoft Xbox / Xbox 360
 
-[![Microsoft Xbox / Xbox 360](https://commons.wikimedia.org/wiki/Special:FilePath/Xbox-360-S-and-E.png)](https://commons.wikimedia.org/wiki/File:Xbox-360-S-and-E.png)
+[![Microsoft Xbox / Xbox 360](https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Xbox-360S-Console-Set.jpg/960px-Xbox-360S-Console-Set.jpg)](https://commons.wikimedia.org/wiki/File:Xbox-360S-Console-Set.jpg)
 
 | # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
 |---:|---|---|---|---|
@@ -247,7 +257,7 @@
 
 ## Créditos de las fotografías
 
-Las fotografías enlazan a sus fichas originales de Wikimedia Commons. Muchas son de Evan-Amos y están en dominio público; otras tienen licencias Creative Commons que requieren atribución o compartir bajo la misma licencia. Consulta siempre la ficha enlazada antes de reutilizar, modificar o redistribuir una imagen.
+Las imágenes se cargan desde las URL directas de `upload.wikimedia.org` (no desde redirecciones `Special:FilePath`) para evitar los fallos de visualización en GitHub. Cada imagen enlaza a su ficha de origen. Créditos de las secciones corregidas: Nintendo DS — PiaCarrot (CC BY-SA); Game Boy Advance — gekkio / Joonas Javanainen (CC BY 4.0); Nintendo 3DS XL — Evan-Amos (dominio público); Atari 2600 — Evan-Amos (dominio público); Atari 7800 — Evan-Amos (CC BY-SA 3.0); Atari Lynx — Evan-Amos (dominio público); Atari Jaguar — Bilby (CC BY 3.0); recreativa — publicdomainq (CC0, con revisión de licencia pendiente en Commons); Xbox 360 S — Evan-Amos (dominio público). Consulta las fichas enlazadas para las condiciones exactas.
 
 ## Notas importantes para RetroHub
 

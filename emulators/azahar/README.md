@@ -7,7 +7,7 @@ Nintendo 3DS utiliza el reproductor web de [Azahar-Web](https://github.com/SomeR
 - `index.html` detecta Nintendo 3DS y abre Azahar en el reproductor, sin pasar por EmulatorJS.
 - `azahar-web.js` adapta el frontend de Azahar y entrega la ROM seleccionada al núcleo.
 - `Build/azahar_libretro.js` está alojado en este repositorio y es el núcleo Libretro aportado para RetroHub.
-- El archivo WebAssembly `azahar_libretro.wasm` se sirve desde la distribución original de Azahar-Web desde la versión fijada de Azahar-Web mediante jsDelivr. Por eso la primera carga necesita conexión a Internet.
+- El archivo WebAssembly `azahar_libretro.wasm` se descarga desde la versión fijada de Azahar-Web mediante jsDelivr. Por eso la primera carga necesita conexión a Internet.
 - Se incluyen controles táctiles básicos para iPad y móviles (cruceta, A/B/X/Y, L/R, Start y Select).
 
 Versión del frontend fijada: `6bc16f46031c4b4fe320307e29ddc204677386b0`.

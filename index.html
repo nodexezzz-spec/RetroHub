@@ -4,106 +4,172 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>RetroHub · Juegos</title>
+<title>RetroHub</title>
 <style>
-:root{color-scheme:dark;--white:#f7f7f7;--muted:#888}
+:root{color-scheme:dark;--white:#f7f7f7;--muted:#a5a5a5}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:var(--white);font-family:Arial,Helvetica,sans-serif}
-body{height:100svh;overscroll-behavior:none}
+body{height:100svh;min-height:100%;overscroll-behavior:none}
 #catalog{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y}
-#slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5vh 9vw 10vh;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
-#art{position:relative;width:min(78vw,900px);height:min(67vh,680px);display:flex;align-items:center;justify-content:center;overflow:hidden;background:#050505;pointer-events:none}
-#art:before{content:"";position:absolute;inset:8% 12%;background:radial-gradient(ellipse at 50% 50%,#3b0a18 0%,#16070c 38%,#050505 72%);filter:blur(16px)}
-#art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,#000 100%)}
-#artTitle{position:relative;z-index:1;text-align:center;font-weight:1000;font-style:italic;letter-spacing:-.08em;line-height:.8;font-size:clamp(54px,12vw,145px);text-transform:uppercase;transform:skew(-8deg);text-shadow:5px 5px 0 #7b101e,10px 10px 0 #25070d,0 0 35px #e32a4a88}
-#artTitle span{display:block;color:#fff}
-#artTitle small{display:block;font-size:.23em;letter-spacing:.35em;margin-top:22px;color:#e7c7c7;text-shadow:none}
-#gameName{font-size:clamp(23px,3vw,39px);font-weight:700;letter-spacing:-.7px;margin:12px 0 0;text-align:center}
+#slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5vh 8vw 10vh;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+#consoleImage{display:block;width:min(78vw,900px);height:min(67vh,680px);object-fit:contain;filter:drop-shadow(0 22px 40px #ffffff12);pointer-events:none;transition:opacity .22s ease,transform .35s ease}
+#slide.changing #consoleImage{opacity:0;transform:scale(.96)}
+#imageFallback{width:min(78vw,900px);height:min(67vh,680px);display:flex;align-items:center;justify-content:center;color:#555;font-size:13px;letter-spacing:1px;text-align:center}
+#imageFallback[hidden]{display:none}
+#consoleName{font-size:clamp(23px,3vw,39px);font-weight:700;letter-spacing:-.7px;margin:12px 0 0;text-align:center}
 #maker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-top:8px}
 #tapHint{font-size:11px;color:#686868;letter-spacing:1.6px;text-transform:uppercase;margin-top:25px}
 #count{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:2px;color:#656565;white-space:nowrap}
-.nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#777;font-size:42px;width:54px;height:80px;opacity:.5;cursor:pointer;z-index:2}
+.nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#777;font-size:42px;width:54px;height:80px;opacity:.5;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
 .nav:active{opacity:1;color:white}.nav.prev{left:10px}.nav.next{right:10px}
-#player{position:fixed;inset:0;z-index:5;display:none;background:#000;overflow:hidden}
+#romScreen{position:fixed;inset:0;z-index:5;display:none;background:#000;align-items:center;justify-content:center;padding:24px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+#romPanel{width:min(480px,100%);text-align:center;position:relative}
+.backButton{display:block;margin:0 auto 18px;opacity:1;background:#171717;color:#eee;border:1px solid #ffffff30;border-radius:20px;padding:10px 18px;font-size:12px;cursor:pointer}
+#romPanel img{width:min(52vw,280px);height:190px;object-fit:contain;filter:drop-shadow(0 12px 30px #fff2)}
+#romPanel h1{font-size:clamp(23px,5vw,34px);margin:18px 0 8px}
+#romPanel p{color:#999;font-size:13px;line-height:1.6;margin:0 auto 25px;max-width:380px}
+.pick{display:inline-flex;align-items:center;justify-content:center;background:#f4f4f4;color:#080808;border:0;border-radius:4px;padding:15px 25px;font-size:13px;font-weight:800;letter-spacing:.5px;cursor:pointer}
+#fileName{color:#bbb;font-size:12px;margin-top:16px;overflow-wrap:anywhere}
+#romFoot{color:#5d5d5d;font-size:10px;line-height:1.5;margin-top:28px}
+#romInput{display:none}
+#player{position:fixed;inset:0;z-index:8;display:none;background:#000;overflow:hidden}
 #game{position:absolute;inset:0;width:100%;height:100%;background:#000}
-#game iframe{border:0;width:100%;height:100%;display:block}
-#gameTools{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;z-index:20;display:flex;gap:7px;opacity:.18;transition:opacity .2s}
+#game canvas{max-width:100%;max-height:100%;object-fit:contain}
+#gameTools{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;z-index:20;display:flex;gap:7px;opacity:.12;transition:opacity .2s}
 #gameTools:focus-within,#gameTools:hover{opacity:1}
 .tool{background:#151515dd;border:1px solid #ffffff30;color:#eee;border-radius:4px;padding:10px 12px;font-size:11px;font-weight:700;backdrop-filter:blur(8px)}
-#loadScreen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;color:#aaa;font-size:13px;line-height:1.6;background:#000;z-index:2}
-@media(max-width:600px){#slide{padding:4vh 12vw 11vh}#art{width:88vw;height:57vh}#artTitle{font-size:clamp(58px,16vw,105px)}#gameName{font-size:25px}.nav{font-size:34px;width:35px}.nav.prev{left:0}.nav.next{right:0}}
+#loadError{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;color:#bbb;font-size:14px;line-height:1.6;background:#000}
+@media(max-width:600px){#slide{padding:4vh 12vw 11vh}#consoleImage{width:88vw;height:57vh}#consoleName{font-size:25px}.nav{font-size:34px;width:35px}.nav.prev{left:0}.nav.next{right:0}#romPanel img{height:150px}#gameTools{opacity:.55}}
 </style>
 </head>
 <body>
-<section id="catalog" aria-label="Juegos">
-<button class="nav prev" id="prev" aria-label="Juego anterior">‹</button>
-<div id="slide" role="button" tabindex="0" aria-label="Toca para jugar">
-<div id="art" aria-hidden="true"><div id="artTitle"><span>MARVEL</span><span>VS.</span><span>CAPCOM</span><small>CLASH OF SUPER HEROES</small></div></div>
-<div id="gameName">Marvel vs. Capcom</div>
-<div id="maker">CAPCOM · ARCADE · 1998</div>
-<div id="tapHint">Toca para jugar</div>
+<section id="catalog" aria-label="Consolas">
+<button class="nav prev" id="prev" aria-label="Consola anterior">‹</button>
+<div id="slide" role="button" tabindex="0" aria-label="Toca para cargar una ROM">
+<img id="consoleImage" alt=""><div id="imageFallback" hidden>Fotografía de esta consola pendiente</div>
+<div id="consoleName"></div>
+<div id="maker"></div>
+<div id="tapHint">Toca para elegir tu ROM</div>
 </div>
-<button class="nav next" id="next" aria-label="Siguiente juego">›</button>
-<div id="count">01 / 01</div>
+<button class="nav next" id="next" aria-label="Siguiente consola">›</button>
+<div id="count"></div>
+</section>
+<section id="romScreen">
+<div id="romPanel">
+<button id="romBack" class="tool backButton" type="button">← Volver</button>
+<img id="romImage" alt="">
+<h1 id="romTitle">Carga tu juego</h1>
+<p>Selecciona el archivo del juego que tienes guardado en tu dispositivo. Se abrirá directamente en el emulador y no se subirá a ningún servidor.</p>
+<label class="pick" for="romInput">SELECCIONAR ROM</label>
+<input id="romInput" type="file">
+<div id="fileName"></div>
+<div id="romFoot">RetroHub no incluye ROMs. Utiliza archivos que tengas derecho a usar.<br>La primera carga necesita conexión a Internet.<br>EmulatorJS es software de terceros de Ethan O'Brien, bajo licencia GPL-3.0-or-later. <a href="https://github.com/EmulatorJS/EmulatorJS/blob/main/LICENSE" target="_blank" rel="noopener" style="color:#aaa">Ver licencia</a>.</div>
+</div>
 </section>
 <section id="player">
 <div id="game"></div>
-<div id="loadScreen">Preparando el juego…</div>
-<div id="gameTools"><button class="tool" id="goBack">← Volver</button></div>
+<div id="gameTools">
+<button class="tool" id="changeRom">Cambiar ROM</button>
+<button class="tool" id="goBack">Volver</button>
+</div>
+<div id="loadError"></div>
 </section>
 <script>
-const games=[{
- name:"Marvel vs. Capcom",
- studio:"CAPCOM · ARCADE · 1998",
- loader:"https://mem.neptunjs.com/njs/njsLoader.js",
- gameUrl:"https://data.neptunjs.com/roms/cps/mvsc.zip"
-}];
-let index=0,loaderScript=null;
+const commons=name=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(name);
+const assets={
+nes:commons("NES-Console-Set.png"),
+snes:commons("SNES-Mod1-Console-Set.png"),
+gb:commons("Game Boy Play It Loud! Transparent American Edition.png"),
+gbc:commons("Nintendo-Game-Boy-Color-FL.png"),
+gba:commons("GameBoyAdvance-transparent.png"),
+n64:commons("N64-Console-Set.png"),
+nds:commons("Nintendo-DS-Fat-Blue.png"),
+"3ds":commons("Nintendo-3DS-AquaOpen.png"),
+mega:commons("Sega-Mega-Drive-JP-Mk1-Console-Set.png"),
+master:commons("Sega-Master-System-Set.png"),
+saturn:commons("Sega-Saturn-Console-Set-Mk1.png"),
+sega32x:commons("Sega 32x No BG.png"),
+atari2600:commons("Atari-2600-Jr-FL.png"),
+atari5200:commons("Atari 5200.png"),
+atari7800:commons("Atari-7800-Console-Set.png"),
+jaguar:commons("Atari-Jaguar-Console-Set.png"),
+lynx:commons("Atari-Lynx-I-Handheld.png"),
+coleco:commons("ColecoVision-wController-L.png"),
+c64:commons("Commodore64.png"),
+pet:commons("Commodore 2001 Series-IMG 0448b.png"),
+vic20:commons("Commodore-VIC-20-FL.png"),
+threeDO:commons("3DO-FZ-1-Console-FL.png"),
+psx:commons("PlayStationConsole bkg-transparent.png"),
+psp:commons("PSP-1000.png"),
+vb:commons("Virtual-Boy-Set.png"),
+segaGG:commons("Sega-Game-Gear-WB.png"),
+amiga:commons("Amiga500 system.jpg"),
+pce:commons("NEC-PC-Engine-Console-FL.png"),
+pcfx:commons("PC-FX-Console-Set.png"),
+ngp:commons("Neo-Geo-Pocket-Color-Anthra-Left.png"),
+ws:commons("WonderSwan-Black-Left.png"),
+arcade:commons("Pong cabinet - 320846208 - axeldeviaje.png"),
+segaCD:commons("MegaCD.png"),
+c128:commons("Commodore-128.png"),
+plus4:commons("Commodore Plus 4 Knurri.png"),
+dos:commons("IBM PC 5150.jpg")
+};
+const systems=[
+["nes","Nintendo Entertainment System","Nintendo","fceumm","nes"],
+["snes","Super Nintendo","Nintendo","snes9x","snes"],
+["gb","Game Boy","Nintendo","gambatte","gb"],
+["gbc","Game Boy Color","Nintendo","gambatte","gbc"],
+["gba","Game Boy Advance","Nintendo","mgba","gba"],
+["n64","Nintendo 64","Nintendo","mupen64plus_next","n64"],
+["nds","Nintendo DS","Nintendo","melonds","nds"],
+["3ds","Nintendo 3DS","Nintendo","azahar","3ds"],
+["vb","Virtual Boy","Nintendo","beetle_vb","vb"],
+["psx","PlayStation / PS1","Sony","pcsx_rearmed","psx"],
+["psp","PlayStation Portable","Sony","ppsspp","psp"],
+["segaMD","Mega Drive / Genesis","Sega","genesis_plus_gx","mega"],
+["segaCD","Sega CD / Mega-CD","Sega","genesis_plus_gx","segaCD"],
+["segaGG","Game Gear","Sega","genesis_plus_gx","segaGG"],
+["segaMS","Master System","Sega","smsplus","master"],
+["sega32x","Mega Drive 32X","Sega","picodrive","sega32x"],
+["segaSaturn","Sega Saturn","Sega","yabause","saturn"],
+["3do","3DO Interactive Multiplayer","Panasonic · 3DO","opera","threeDO"],
+["arcade","Arcade / FinalBurn Neo","Arcade","fbneo","arcade"],
+["mame2003","MAME 2003","Arcade","mame2003","arcade"],
+["atari2600","Atari 2600","Atari","stella2014","atari2600"],
+["a5200","Atari 5200","Atari","a5200","atari5200"],
+["atari7800","Atari 7800","Atari","prosystem","atari7800"],
+["jaguar","Atari Jaguar","Atari","virtualjaguar","jaguar"],
+["lynx","Atari Lynx","Atari","handy","lynx"],
+["coleco","ColecoVision","Coleco","gearcoleco","coleco"],
+["c64","Commodore 64","Commodore","vice_x64sc","c64"],
+["c128","Commodore 128","Commodore","vice_x128","c128"],
+["amiga","Commodore Amiga","Commodore","puae","amiga"],
+["pet","Commodore PET","Commodore","vice_xpet","pet"],
+["plus4","Commodore Plus/4","Commodore","vice_xplus4","plus4"],
+["vic20","Commodore VIC-20","Commodore","vice_xvic","vic20"],
+["pce","PC Engine / TurboGrafx-16","NEC","mednafen_pce","pce"],
+["pcfx","PC-FX","NEC","mednafen_pcfx","pcfx"],
+["ngp","Neo Geo Pocket","SNK","mednafen_ngp","ngp"],
+["ws","WonderSwan / Color","Bandai","mednafen_wswan","ws"],
+["dos","MS-DOS / PC","PC","dosbox_pure","dos"]
+].map(([id,name,maker,core,img])=>({id,name,maker,core,img:img?assets[img]:null}));let index=0,romObjectUrl=null,currentRom=null;
 const $=id=>document.getElementById(id);
-function render(){
- const game=games[index];
- $("gameName").textContent=game.name;
- $("maker").textContent=game.studio;
- $("count").textContent=String(index+1).padStart(2,"0")+" / "+String(games.length).padStart(2,"0");
- $("artTitle").innerHTML=game.name==="Marvel vs. Capcom"?"<span>MARVEL</span><span>VS.</span><span>CAPCOM</span><small>CLASH OF SUPER HEROES</small>":game.name;
-}
-function move(direction){index=(index+direction+games.length)%games.length;render()}
-function stopGame(){
- $("player").style.display="none";
- $("catalog").style.display="flex";
- $("game").replaceChildren();
- if(loaderScript){loaderScript.remove();loaderScript=null}
-}
-function play(){
- const selected=games[index];
- $("catalog").style.display="none";
- $("player").style.display="block";
- $("loadScreen").style.display="flex";
- $("loadScreen").textContent="Conectando con NeptunJS…";
- $("game").replaceChildren();
- if(loaderScript){loaderScript.remove();loaderScript=null}
- window.gameUrl=selected.gameUrl;
- window.EJS_player="#game";
- const script=document.createElement("script");
- script.src=selected.loader;
- script.async=true;
- script.onload=()=>{ $("loadScreen").style.display="none" };
- script.onerror=()=>{
-   $("loadScreen").style.display="flex";
-   $("loadScreen").textContent="No se ha podido cargar NeptunJS. Comprueba tu conexión e inténtalo de nuevo.";
- };
- loaderScript=script;
- document.body.appendChild(script);
-}
-$("slide").addEventListener("click",play);
-$("slide").addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();play()}});
-$("prev").addEventListener("click",event=>{event.stopPropagation();move(-1)});
-$("next").addEventListener("click",event=>{event.stopPropagation();move(1)});
-$("goBack").addEventListener("click",stopGame);
+function render(){const s=systems[index];$("slide").classList.add("changing");window.setTimeout(()=>{$("consoleImage").hidden=!s.img;$("imageFallback").hidden=!!s.img;if(s.img){$("imageFallback").textContent="Imagen no disponible · "+s.name;$("consoleImage").onerror=()=>{$("consoleImage").hidden=true;$("imageFallback").hidden=false};$("consoleImage").src=s.img}else{$("consoleImage").removeAttribute("src");$("imageFallback").textContent="Imagen no disponible · "+s.name}$("consoleImage").alt=s.name;$("consoleName").textContent=s.name;$("maker").textContent=s.maker;$("count").textContent=String(index+1).padStart(2,"0")+" / "+String(systems.length).padStart(2,"0");$("slide").classList.remove("changing")},130)}
+function move(dir){index=(index+dir+systems.length)%systems.length;render()}
+function backToCatalog(){currentRom=null;$("romInput").value="";$("romScreen").style.display="none";$("catalog").style.display="flex";render()}
+$("romBack").addEventListener("click",backToCatalog);
+function choose(){const s=systems[index];$("catalog").style.display="none";$("romScreen").style.display="flex";$("romImage").hidden=!s.img;if(s.img)$("romImage").src=s.img;$("romTitle").textContent="Carga tu "+s.name;$("fileName").textContent="";$("romInput").value="";$("romInput").accept="";$("romInput").click()}
+$("slide").addEventListener("click",choose);$("slide").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose()}});
+$("prev").onclick=e=>{e.stopPropagation();move(-1)};$("next").onclick=e=>{e.stopPropagation();move(1)};
 let touchX=0,touchY=0;
-$("catalog").addEventListener("touchstart",event=>{touchX=event.changedTouches[0].clientX;touchY=event.changedTouches[0].clientY},{passive:true});
-$("catalog").addEventListener("touchend",event=>{const dx=event.changedTouches[0].clientX-touchX,dy=event.changedTouches[0].clientY-touchY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25)move(dx<0?1:-1)},{passive:true});
-window.addEventListener("keydown",event=>{if($("catalog").style.display!=="none"){if(event.key==="ArrowRight")move(1);if(event.key==="ArrowLeft")move(-1)}if(event.key==="Escape"&&$("player").style.display==="block")stopGame()});
+$("catalog").addEventListener("touchstart",e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY},{passive:true});
+$("catalog").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25)move(dx<0?1:-1)},{passive:true});
+window.addEventListener("keydown",e=>{if($("catalog").style.display!=="none"){if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)}});
+$("romInput").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;currentRom=f;$("fileName").textContent=f.name+" · "+(f.size/1048576).toFixed(1)+" MB";launch()});
+function launch(){if(!currentRom)return;if(romObjectUrl)URL.revokeObjectURL(romObjectUrl);romObjectUrl=URL.createObjectURL(currentRom);$("romScreen").style.display="none";$("player").style.display="block";$("loadError").style.display="none";const s=systems[index];const game=$("game");game.innerHTML="";const old=document.getElementById("ejs-loader");if(old)old.remove();["EJS_player","EJS_core","EJS_gameUrl","EJS_pathtodata","EJS_startOnLoaded","EJS_fullscreenOnLoaded","EJS_gameName","EJS_color","EJS_backgroundColor","EJS_askBeforeExit","EJS_onExit"].forEach(k=>{try{delete window[k]}catch(_){window[k]=undefined}});window.EJS_player="#game";window.EJS_core=s.core;window.EJS_gameUrl=romObjectUrl;window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_startOnLoaded=true;window.EJS_fullscreenOnLoaded=true;window.EJS_gameName=currentRom.name;window.EJS_color="#d8d8d8";window.EJS_backgroundColor="#000000";window.EJS_askBeforeExit=false;const script=document.createElement("script");script.id="ejs-loader";script.src="https://cdn.emulatorjs.org/stable/data/loader.js";script.onerror=()=>{$("loadError").style.display="flex";$("loadError").textContent="No se pudo cargar EmulatorJS. Comprueba tu conexión y vuelve a elegir la ROM."};document.body.appendChild(script)}
+function openRomPicker(){const s=systems[index];$("player").style.display="none";$("romScreen").style.display="flex";$("romImage").hidden=!s.img;if(s.img)$("romImage").src=s.img;$("romTitle").textContent="Cambiar ROM · "+s.name;$("fileName").textContent="";$("romInput").value="";$("romInput").click()}
+$("changeRom").onclick=openRomPicker;
+$("goBack").onclick=()=>{if(romObjectUrl){URL.revokeObjectURL(romObjectUrl);romObjectUrl=null}currentRom=null;$("player").style.display="none";$("romScreen").style.display="none";$("catalog").style.display="flex";$("game").innerHTML="";render()};
 render();
 </script>
 </body>

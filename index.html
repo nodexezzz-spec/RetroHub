@@ -170,6 +170,7 @@ function launch(){if(!currentRom)return;if(romObjectUrl)URL.revokeObjectURL(romO
 function openRomPicker(){const s=systems[index];$("player").style.display="none";$("romScreen").style.display="flex";$("romImage").hidden=!s.img;if(s.img)$("romImage").src=s.img;$("romTitle").textContent="Cambiar ROM · "+s.name;$("fileName").textContent="";$("romInput").value="";$("romInput").click()}
 $("changeRom").onclick=openRomPicker;
 $("goBack").onclick=()=>{if(romObjectUrl){URL.revokeObjectURL(romObjectUrl);romObjectUrl=null}currentRom=null;$("player").style.display="none";$("romScreen").style.display="none";$("catalog").style.display="flex";$("game").innerHTML="";render()};
+systems.forEach(s=>{if(!s.img)return;const probe=new Image();probe.onerror=()=>{s.img=null;if(s===systems[index])render()};probe.src=s.img});
 render();
 </script>
 </body>

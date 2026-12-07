@@ -173,12 +173,12 @@ async function startAzahar(){
     let page=await pageResponse.text();
     let appCode=await appResponse.text();
     page=page.replace('new URLSearchParams(window.location.search).get("embed") === "1"',"true");
-    appCode=appCode.replace(/new URL\\(([^,]+),\\s*window\\.location\\.href\\)/g,"new URL($1, document.baseURI || window.location.href)");
-    appCode=appCode.replace(/<\\/script/gi,"<\\\\/script");
-    const inlineScript="<script>\\n"+appCode+"\\n<\\/script>";
-    if(!/<script[^>]*src=["']\\.\\/app\\.js["'][^>]*>\\s*<\\/script>/i.test(page))throw new Error("La versión de Azahar no contiene el punto de entrada app.js esperado");
-    page=page.replace(/<script[^>]*src=["']\\.\\/app\\.js["'][^>]*>\\s*<\\/script>/i,inlineScript);
-    page=page.replace(/<head([^>]*)>/i,'<head$1>\\n<base href="'+AZAHAR_FRONTEND_BASE+'">');
+    appCode=appCode.replace(/new URL\(([^,]+),\s*window\.location\.href\)/g,"new URL($1, document.baseURI || window.location.href)");
+    appCode=appCode.replace(/<\/script/gi,"<\\/script");
+    const inlineScript="<script>\n"+appCode+"\n<\/script>";
+    if(!/<script[^>]*src=["']\.\/app\.js["'][^>]*>\s*<\/script>/i.test(page))throw new Error("La versión de Azahar no contiene el punto de entrada app.js esperado");
+    page=page.replace(/<script[^>]*src=["']\.\/app\.js["'][^>]*>\s*<\/script>/i,inlineScript);
+    page=page.replace(/<head([^>]*)>/i,'<head$1>\n<base href="'+AZAHAR_FRONTEND_BASE+'">');
     const frame=document.createElement("iframe");
     frame.title="Azahar Nintendo 3DS";
     frame.allow="fullscreen; gamepad";

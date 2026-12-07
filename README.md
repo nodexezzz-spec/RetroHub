@@ -1,21 +1,38 @@
 # RetroHub
 
-**RetroHub** is a small, responsive guide to retro gaming: emulators, homebrew, open-source projects and places to discover browser games.
+**RetroHub** es un directorio web de emuladores, juegos retro, proyectos homebrew y recursos para descubrir videojuegos clásicos.
 
-🌐 **Website:** https://nodexezzz-spec.github.io/RetroHub/
+🌐 **Web:** https://nodexezzz-spec.github.io/RetroHub/
 
-## What you'll find
-- A curated directory of emulator projects.
-- Browser-playable game collections and homebrew communities.
-- Search and category filters.
-- Beginner-friendly guides and a short FAQ.
-- Responsive layout, accessible controls and no build step or external JavaScript dependencies.
+## Estructura del proyecto
 
-## Run locally
-Open `index.html` in a browser. The site is static HTML, CSS and JavaScript.
+```
+RetroHub/
+├── index.html
+├── assets/
+│   ├── css/
+│   │   ├── main.css
+│   │   └── guides.css
+│   └── js/
+│       └── main.js
+├── guias/
+│   ├── emuladores-retro.html
+│   ├── juegos-retro-gratis.html
+│   └── jugar-retro-en-navegador.html
+├── robots.txt
+├── sitemap.xml
+└── README.md
+```
 
-## Legal note
-RetroHub does not host ROMs, BIOS files, copyrighted game files or proprietary firmware. Links point to their respective project or community websites. Always check the licence and local law before downloading or using game files.
+## Desarrollo
+Es una web estática: abre `index.html` para verla localmente. No necesita instalación, compilación ni dependencias externas.
 
-## Contributing
-Suggestions for reliable emulator projects, original homebrew games and accessible browser-playable titles are welcome. Please include the official project link and its licence/usage terms.
+- **CSS:** estilos separados en `assets/css/`.
+- **JavaScript:** búsqueda y filtros en `assets/js/main.js`.
+- **Guías:** páginas informativas en `guias/`.
+
+## Nota legal
+RetroHub no aloja ROMs, BIOS, firmware propietario ni archivos de juegos protegidos. Los enlaces llevan a los proyectos y comunidades correspondientes. Comprueba siempre las licencias y las normas aplicables.
+
+## Contribuir
+Se agradecen sugerencias de emuladores fiables, juegos homebrew originales y proyectos que se puedan jugar desde el navegador. Incluye el enlace oficial y sus condiciones de uso.

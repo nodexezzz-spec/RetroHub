@@ -74,6 +74,7 @@ body{height:100svh;min-height:100%;overscroll-behavior:none}
 </div>
 <div id="loadError"></div>
 </section>
+<script src="./emulators/azahar/azahar-web.js"></script>
 <script>
 const commons=name=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(name);
 const assets={
@@ -153,55 +154,28 @@ const systems=[
 ["ws","WonderSwan / Color","Bandai","mednafen_wswan","ws"],
 ["dos","MS-DOS / PC","PC","dosbox_pure","dos"]
 ].map(([id,name,maker,core,img])=>({id,name,maker,core,img:img?assets[img]:null}));let index=0,romObjectUrl=null,currentRom=null;
-let azaharIframe=null,azaharApp=null,azaharInitPromise=null;
+let azaharPlayer=null,azaharApp=null,azaharInitPromise=null;
 const AZAHAR_FRONTEND_URL="https://cdn.jsdelivr.net/gh/SomeRandomFella/Azahar-Web@main/index.html";
-const AZAHAR_FRONTEND_BASE=new URL(".",AZAHAR_FRONTEND_URL).href;
 function disposeAzahar(){
-  try{azaharApp?.stopCore?.()}catch(_){}
-  if(azaharIframe){azaharIframe.remove();azaharIframe=null}
-  azaharApp=null;azaharInitPromise=null;
+  try{azaharPlayer?.destroy?.()}catch(_){}
+  azaharPlayer=null;azaharApp=null;azaharInitPromise=null;
 }
 async function startAzahar(){
   if(azaharInitPromise)return azaharInitPromise;
   azaharInitPromise=(async()=>{
-    const [pageResponse,appResponse]=await Promise.all([
-      fetch(AZAHAR_FRONTEND_URL,{mode:"cors"}),
-      fetch(new URL("app.js",AZAHAR_FRONTEND_BASE),{mode:"cors"})
-    ]);
-    if(!pageResponse.ok)throw new Error("No se pudo descargar la interfaz de Azahar ("+pageResponse.status+")");
-    if(!appResponse.ok)throw new Error("No se pudo descargar el motor web de Azahar ("+appResponse.status+")");
-    let page=await pageResponse.text();
-    let appCode=await appResponse.text();
-    page=page.replace('new URLSearchParams(window.location.search).get("embed") === "1"',"true");
-    appCode=appCode.replace(/new URL\(([^,]+),\s*window\.location\.href\)/g,"new URL($1, document.baseURI || window.location.href)");
-    appCode=appCode.replace(/<\/script/gi,"<\\/script");
-    const inlineScript="<script>\n"+appCode+"\n<\/script>";
-    if(!/<script[^>]*src=["']\.\/app\.js["'][^>]*>\s*<\/script>/i.test(page))throw new Error("La versión de Azahar no contiene el punto de entrada app.js esperado");
-    page=page.replace(/<script[^>]*src=["']\.\/app\.js["'][^>]*>\s*<\/script>/i,inlineScript);
-    page=page.replace(/<head([^>]*)>/i,'<head$1>\n<base href="'+AZAHAR_FRONTEND_BASE+'">');
-    const frame=document.createElement("iframe");
-    frame.title="Azahar Nintendo 3DS";
-    frame.allow="fullscreen; gamepad";
-    frame.setAttribute("allowfullscreen","");
-    frame.style.cssText="width:100%;height:100%;border:0;display:block;background:#000";
-    $("game").replaceChildren(frame);
-    azaharIframe=frame;
-    await new Promise((resolve,reject)=>{
-      frame.addEventListener("load",resolve,{once:true});
-      frame.addEventListener("error",()=>reject(new Error("No se pudo iniciar el reproductor de Azahar")),{once:true});
-      frame.srcdoc=page;
+    if(typeof window.createAzaharWeb!=="function")throw new Error("No se ha cargado el adaptador de Azahar");
+    azaharPlayer=await window.createAzaharWeb({
+      target: $("game"),
+      frontendHtmlUrl: AZAHAR_FRONTEND_URL,
+      embedUi: true,
+      autoLoadCore: true,
+      iframeTitle: "Azahar · Nintendo 3DS"
     });
-    const start=Date.now();
-    while(Date.now()-start<30000){
-      azaharApp=frame.contentWindow?.AzaharWebApp||null;
-      if(azaharApp)break;
-      await new Promise(resolve=>setTimeout(resolve,50));
-    }
-    if(!azaharApp)throw new Error("Azahar no ha terminado de preparar su interfaz");
-    await azaharApp.loadCore();
+    azaharApp=azaharPlayer.app;
     const bytes=new Uint8Array(await currentRom.arrayBuffer());
-    const booted=await azaharApp.bootRomData(currentRom.name,bytes);
+    const booted=await azaharPlayer.bootRomData(currentRom.name,bytes);
     if(booted===false)throw new Error("Azahar no ha podido iniciar este archivo. Comprueba que sea una ROM 3DS compatible y esté descifrada.");
+    return azaharPlayer;
   })();
   try{return await azaharInitPromise}catch(error){disposeAzahar();throw error}
 }

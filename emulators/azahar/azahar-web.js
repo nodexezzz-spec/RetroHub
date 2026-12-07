@@ -84,7 +84,7 @@ function patchFrontendScript(scriptContent) {
   );
   patched = patched.replace(
     /locateFile:\s*\(path\)\s*=>\s*new URL\(\x60\.\/Build\/\$\{path\}\x60,\s*window\.location\.href\)\.href/,
-    'locateFile: (path) => path.endsWith(".wasm") ? "https://cdn.jsdelivr.net/gh/SomeRandomFella/Azahar-Web@6bc16f46031c4b4fe320307e29ddc204677386b0/Build/" + path : new URL("./emulators/azahar/Build/" + path, window.parent.location.href).href',
+    'locateFile: (path) => new URL("./emulators/azahar/Build/" + path, window.parent.location.href).href',
   );
   return patched;
 }

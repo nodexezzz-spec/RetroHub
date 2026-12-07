@@ -1,180 +1,263 @@
-# RetroHub
+# RetroHub — Catálogo de 100 emuladores
 
-**RetroHub** es una biblioteca de consolas y ordenadores clásicos pensada para jugar desde el navegador. La idea es que la página sea muy sencilla: una cuadrícula de tarjetas, una imagen reconocible por sistema y un reproductor integrado.
+**Objetivo:** reunir 100 proyectos de emulación con enlaces directos a sus repositorios de GitHub, organizados por consola o sistema. Esta lista es un directorio para instalar en ordenador o Android; no significa que todos los proyectos funcionen dentro de RetroHub.
 
-**Web:** https://nodexezzz-spec.github.io/RetroHub/  
-**Repositorio:** https://github.com/nodexezzz-spec/RetroHub
+**Leyenda:** PC = Windows/macOS/Linux según el proyecto; Android = aplicación o port disponible; «vía RetroArch» = core que se instala desde RetroArch y no suele ser una app independiente. Los repositorios pueden cambiar de estado, archivarse o dejar de publicar APKs. Comprueba siempre la sección Releases y los requisitos del proyecto antes de instalar.
+
+**Integración web:** una aplicación de escritorio/Android no se puede incrustar automáticamente en una página web. Los cores Libretro tampoco son, por sí solos, un reproductor web: necesitan un frontend compatible o una compilación WebAssembly. Por eso se indica claramente cuándo la entrada no es incrustable directamente.
+
+**Imágenes:** cada sección incluye una imagen de referencia de la consola o familia. Se usan como identificación visual, no como prueba de compatibilidad.
 
 ---
 
-## Objetivo del proyecto
+## Nintendo Entertainment System (NES / Famicom)
 
-La página debe funcionar como una colección visual de sistemas retro:
+![Nintendo Entertainment System (NES / Famicom)](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo_Entertainment_System.png)
 
-1. Mostrar una tarjeta por consola, con una fotografía o imagen clara de la propia consola.
-2. Al pulsar una tarjeta, abrir el selector de archivos para elegir un juego compatible.
-3. Iniciar el motor de emulación adecuado y mostrarlo dentro de la misma página.
-4. Mantener una interfaz simple, rápida y adaptable a ordenador, móvil y iPad.
-5. No obligar al usuario a navegar por la web del emulador ni mostrar catálogos externos en lugar del juego.
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 1 | FCEUX | [fceux/fceux](https://github.com/fceux/fceux) | PC | No — aplicación nativa |
+| 2 | puNES | [puNESemu/puNES](https://github.com/puNESemu/puNES) | PC | No — aplicación nativa |
+| 3 | Mesen 2 | [SourMesen/Mesen2](https://github.com/SourMesen/Mesen2) | PC | No — aplicación nativa; repositorio archivado |
+| 4 | Nintendulator | [Quietust/nintendulator](https://github.com/Quietust/nintendulator) | PC | No — aplicación nativa |
+| 5 | FCEUmm (core) | [libretro/fceumm](https://github.com/libretro/fceumm) | PC / Android vía RetroArch | No directamente |
+| 6 | Nestopia (core) | [libretro/nestopia](https://github.com/libretro/nestopia) | PC / Android vía RetroArch | No directamente |
+| 7 | QuickNES (core) | [libretro/QuickNES](https://github.com/libretro/QuickNES) | PC / Android vía RetroArch | No directamente |
 
-No se deben mostrar tarjetas que lleven únicamente a repositorios o páginas informativas como si fueran emuladores jugables.
+## Super Nintendo (SNES / Super Famicom)
 
-## Sistemas que queremos incluir
+![Super Nintendo (SNES / Super Famicom)](https://commons.wikimedia.org/wiki/Special:FilePath/Super_Nintendo_Entertainment_System.jpg)
 
-La lista es una propuesta de catálogo. Antes de marcar un sistema como funcional, hay que comprobar que el motor elegido lo soporta, que el formato de archivo es correcto y que arranca un juego de prueba legal.
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 8 | Snes9x | [snes9xgit/snes9x](https://github.com/snes9xgit/snes9x) | PC / Android (ports) | No — aplicación nativa |
+| 9 | bsnes | [bsnes-emu/bsnes](https://github.com/bsnes-emu/bsnes) | PC | No — aplicación nativa |
+| 10 | higan | [higan-emu/higan](https://github.com/higan-emu/higan) | PC | No — aplicación nativa |
+| 11 | Mesen-SX | [NovaSquirrel/Mesen-SX](https://github.com/NovaSquirrel/Mesen-SX) | PC | No — aplicación nativa |
+| 12 | ares | [ares-emulator/ares](https://github.com/ares-emulator/ares) | PC | No — aplicación nativa |
+| 13 | Snes9x (core) | [libretro/snes9x](https://github.com/libretro/snes9x) | PC / Android vía RetroArch | No directamente |
 
-| Fabricante | Sistemas |
-|---|---|
-| Nintendo | NES, Super Nintendo, Game Boy, Game Boy Color, Game Boy Advance, Nintendo 64, Nintendo DS, Virtual Boy |
-| Sony | PlayStation, PlayStation Portable (PSP) |
-| Sega | Master System, Game Gear, Mega Drive / Genesis, Sega CD, 32X, Saturn |
-| Atari | Atari 2600, 5200, 7800, Lynx, Jaguar |
-| Otros | 3DO, Neo Geo Pocket, WonderSwan, PC Engine / TurboGrafx-16, ColecoVision |
-| Ordenadores | Commodore 64, Commodore 128, Amiga, MS-DOS / PC |
-| Recreativas | Arcade (solo con ROMs compatibles con el core seleccionado) |
+## Game Boy / Game Boy Color
 
-### Sistemas adicionales para investigar
+![Game Boy / Game Boy Color](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo_Game_Boy.jpg)
 
-Se pueden estudiar otros cores que aparezcan en la documentación oficial de EmulatorJS, por ejemplo Commodore PET, Plus/4, VIC-20, PC-FX o Nintendo 3DS. Deben aparecer como experimentales o quedar fuera hasta comprobar rendimiento, compatibilidad y requisitos. No prometas que un sistema funciona solo porque exista un core con ese nombre.
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 14 | SameBoy | [LIJI32/SameBoy](https://github.com/LIJI32/SameBoy) | PC | No — aplicación nativa |
+| 15 | Gambatte | [gambatte/gambatte](https://github.com/gambatte/gambatte) | PC | No — aplicación nativa |
+| 16 | Gearboy | [Gearboy/Gearboy](https://github.com/Gearboy/Gearboy) | PC / Android (ports) | No — aplicación nativa |
+| 17 | GBCC | [gb-emu/GBCC](https://github.com/gb-emu/GBCC) | PC / Android | No — aplicación nativa |
+| 18 | PyBoy | [Baekalfen/PyBoy](https://github.com/Baekalfen/PyBoy) | PC | No — biblioteca/emulador |
+| 19 | Gambatte (core) | [libretro/gambatte](https://github.com/libretro/gambatte) | PC / Android vía RetroArch | No directamente |
+| 20 | Gearboy (core) | [libretro/Gearboy](https://github.com/libretro/Gearboy) | PC / Android vía RetroArch | No directamente |
 
-## Motores web que se pueden integrar
+## Game Boy Advance
 
-La prioridad es usar más de un proyecto real de emulación web, escogiendo el más adecuado para cada sistema. Un motor debe aparecer como opción solo cuando se haya probado su integración.
+![Game Boy Advance](https://commons.wikimedia.org/wiki/Special:FilePath/Game_Boy_Advance.jpg)
 
-### 1. EmulatorJS — motor principal
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 21 | mGBA | [mgba-emu/mgba](https://github.com/mgba-emu/mgba) | PC | No — aplicación nativa |
+| 22 | VBA-M | [visualboyadvance-m/visualboyadvance-m](https://github.com/visualboyadvance-m/visualboyadvance-m) | PC | No — aplicación nativa |
+| 23 | NanoBoyAdvance | [LibreRetro/NanoBoyAdvance](https://github.com/LibreRetro/NanoBoyAdvance) | PC | No — aplicación nativa |
+| 24 | gpSP (core) | [libretro/gpsp](https://github.com/libretro/gpsp) | PC / Android vía RetroArch | No directamente |
+| 25 | VBA Next (core) | [libretro/vba-next](https://github.com/libretro/vba-next) | PC / Android vía RetroArch | No directamente |
+| 26 | SkyEmu | [skyemu/skyemu](https://github.com/skyemu/skyemu) | PC / Android / web | No — el programa no se incrusta automáticamente |
 
-- Proyecto: https://github.com/EmulatorJS/EmulatorJS
-- Web y documentación: https://emulatorjs.org/docs/
-- Sistemas: https://emulatorjs.org/docs/systems/
-- Lista de cores: https://emulatorjs.org/docs4devs/cores/
-- Inicio e integración: https://emulatorjs.org/docs/getting-started/
+## Nintendo 64
 
-EmulatorJS permite insertar un reproductor en una página web y utiliza cores de RetroArch compilados para WebAssembly. Es la primera opción para la mayoría de consolas clásicas.
+![Nintendo 64](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo_64_Console.jpg)
 
-Algunos cores documentados incluyen:
-- NES: `fceumm`, `nestopia`
-- SNES: `snes9x`, `bsnes`
-- Game Boy: `gambatte`
-- Game Boy Advance: `mgba`
-- Nintendo 64: `mupen64plus_next`, `parallel-n64`
-- Nintendo DS: `melonds`, `desmume`, `desmume2015`
-- PlayStation: `pcsx_rearmed`, `mednafen_psx_hw`
-- PSP: `ppsspp`
-- Mega Drive / Game Gear / Sega CD: `genesis_plus_gx`
-- Sega 32X: `picodrive`
-- Saturn: `yabause`
-- Arcade: `fbneo`, cores MAME compatibles
-- Atari: `stella2014`, `a5200`, `prosystem`
-- Amiga: `puae`
-- Commodore 64: `vice_x64sc`
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 27 | Mupen64Plus Core | [mupen64plus/mupen64plus-core](https://github.com/mupen64plus/mupen64plus-core) | PC / Android mediante front-end | No directamente |
+| 28 | simple64 | [simple64/simple64](https://github.com/simple64/simple64) | PC | No — aplicación nativa |
+| 29 | Project64 | [project64/project64](https://github.com/project64/project64) | PC | No — aplicación nativa |
+| 30 | DaedalusX64 | [DaedalusX64/daedalus](https://github.com/DaedalusX64/daedalus) | PC / Android (ports) | No — aplicación nativa |
+| 31 | Parallel-N64 (core) | [libretro/parallel-n64](https://github.com/libretro/parallel-n64) | PC / Android vía RetroArch | No directamente |
+| 32 | Mupen64Plus FZ | [mupen64plus-ae/mupen64plus-ae](https://github.com/mupen64plus-ae/mupen64plus-ae) | Android | No — aplicación Android |
 
-La lista completa y los nombres pueden cambiar: consultar siempre la documentación oficial antes de implementar o actualizar un core.
+## Nintendo DS
 
-### 2. WebRetro — alternativa para consolas
+![Nintendo DS](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo_DS.jpg)
 
-- Proyecto: https://github.com/BinBashBanana/webretro
-- Demo: https://binbashbanana.github.io/webretro/
-- Lanzamientos: https://github.com/BinBashBanana/webretro/releases
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 33 | melonDS | [melonDS-emu/melonDS](https://github.com/melonDS-emu/melonDS) | PC | No — aplicación nativa |
+| 34 | melonDS Android | [rafaelvcaetano/melonDS-android](https://github.com/rafaelvcaetano/melonDS-android) | Android | No — aplicación Android |
+| 35 | DeSmuME | [TASEmulators/desmume](https://github.com/TASEmulators/desmume) | PC | No — aplicación nativa |
+| 36 | NooDS | [Hydr8gon/NooDS](https://github.com/Hydr8gon/NooDS) | PC / Android (según versión) | No — aplicación nativa |
+| 37 | DeSmuME (core) | [libretro/desmume](https://github.com/libretro/desmume) | PC / Android vía RetroArch | No directamente |
 
-WebRetro es otra interfaz web basada en RetroArch/WebAssembly. Se puede integrar como reproductor incrustado y ofrece su propio selector de archivos. Es útil como alternativa y para comparar compatibilidad.
+## Nintendo 3DS
 
-Importante: WebRetro y EmulatorJS pueden utilizar cores de la misma familia Libretro/RetroArch. No deben presentarse como dos emuladores completamente distintos en cada sistema; son proyectos e interfaces diferentes que pueden compartir tecnología de emulación.
+![Nintendo 3DS](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo_3DS.jpg)
 
-### 3. js-dos — MS-DOS
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 38 | Azahar | [azahar-emu/azahar](https://github.com/azahar-emu/azahar) | PC / Android | No — aplicación nativa |
+| 39 | Lime3DS | [Lime3DS/Lime3DS](https://github.com/Lime3DS/Lime3DS) | PC / Android | No — aplicación nativa |
+| 40 | Citra (fork) | [PabloMK7/citra](https://github.com/PabloMK7/citra) | PC / Android (builds del proyecto) | No — aplicación nativa |
+| 41 | Citra (repositorio original) | [citra-emu/citra](https://github.com/citra-emu/citra) | PC / Android (proyecto archivado) | No — aplicación nativa; repositorio archivado |
 
-- Web: https://js-dos.com/
-- Documentación: https://js-dos.com/dos-api.html
-- Proyecto: https://github.com/caiiiycuk/js-dos
+## Nintendo GameCube / Wii
 
-Motor específico para ejecutar software y juegos de MS-DOS en el navegador. Es una opción para la sección de ordenadores, no para ROMs de consolas. Hay que respetar el formato de bundle que requiere la versión integrada.
+![Nintendo GameCube / Wii](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo_GameCube.png)
 
-### 4. v86 — PC x86 en navegador
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 42 | Dolphin | [dolphin-emu/dolphin](https://github.com/dolphin-emu/dolphin) | PC / Android | No — aplicación nativa |
+| 43 | Ishiiruka Dolphin | [Ishiiruka/dolphin](https://github.com/Ishiiruka/dolphin) | PC | No — aplicación nativa |
+| 44 | Dolphin (core) | [libretro/dolphin](https://github.com/libretro/dolphin) | PC / Android vía RetroArch | No directamente |
 
-- Proyecto: https://github.com/copy/v86
-- Demo: https://copy.sh/v86/
+## Nintendo Switch
 
-Emula un PC x86 en el navegador mediante JavaScript y WebAssembly. Puede servir para experiencias de PC antiguo y sistemas operativos retro, pero no es un emulador de consolas. Requiere imágenes de disco y configuración compatibles; no debe mezclarse con el selector de ROM de consolas.
+![Nintendo Switch](https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo_Switch.jpg)
 
-### 5. Ruffle — juegos Flash antiguos
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 45 | Ryujinx | [Ryujinx/Ryujinx](https://github.com/Ryujinx/Ryujinx) | PC (proyecto archivado) | No — aplicación nativa |
+| 46 | Yuzu | [yuzu-emu/yuzu](https://github.com/yuzu-emu/yuzu) | PC / Android (proyecto archivado) | No — aplicación nativa; repositorio archivado |
+| 47 | Sudachi | [sudachi-emu/sudachi](https://github.com/sudachi-emu/sudachi) | Android / PC (según builds) | No — aplicación nativa |
+| 48 | Suyu | [suyu-emu/suyu](https://github.com/suyu-emu/suyu) | PC / Android (según builds) | No — aplicación nativa |
 
-- Web: https://ruffle.rs/
-- Proyecto: https://github.com/ruffle-rs/ruffle
+## Sony PlayStation (PS1)
 
-Emulador de Adobe Flash para navegador. No es una consola, pero puede añadirse en una sección independiente de juegos web clásicos si se integra correctamente y se usan archivos que el usuario tenga derecho a utilizar.
+![Sony PlayStation (PS1)](https://commons.wikimedia.org/wiki/Special:FilePath/Sony-PlayStation-Console-Set.jpg)
 
-## Qué no se debe anunciar como emulador integrado
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 49 | DuckStation | [stenzek/duckstation](https://github.com/stenzek/duckstation) | PC / Android (ports) | No — aplicación nativa |
+| 50 | PCSX-Redux | [pcsx-redux/pcsx-redux](https://github.com/pcsx-redux/pcsx-redux) | PC | No — aplicación nativa |
+| 51 | PCSX-Reloaded | [PCSX-Reloaded/PCSX-Reloaded](https://github.com/PCSX-Reloaded/PCSX-Reloaded) | PC | No — aplicación nativa |
+| 52 | Avocado | [AvocadoTeam/Avocado](https://github.com/AvocadoTeam/Avocado) | Android | No — aplicación Android |
+| 53 | Beetle PSX (core) | [libretro/beetle-psx-libretro](https://github.com/libretro/beetle-psx-libretro) | PC / Android vía RetroArch | No directamente |
+| 54 | SwanStation (core) | [libretro/swanstation](https://github.com/libretro/swanstation) | PC / Android vía RetroArch | No directamente |
 
-Estos proyectos pueden ser útiles como aplicaciones o referencias, pero no se deben presentar como reproductores incrustados si no existe una integración web real y probada:
+## Sony PlayStation 2
 
-| Proyecto / sistema | Motivo |
-|---|---|
-| RetroArch de escritorio | Es una aplicación independiente; no equivale a RetroArch Web. |
-| Dolphin (GameCube / Wii) | No se debe prometer compatibilidad web general. El rendimiento y la disponibilidad de un port web no están garantizados. |
-| PCSX2 (PlayStation 2) | Aplicación de escritorio; no hay que presentarla como reproductor web genérico. |
-| mGBA de escritorio | Es una aplicación independiente. Para navegador, utilizar un port web o un core integrado como mGBA en EmulatorJS. |
-| melonDS de escritorio | Es una aplicación independiente. Para navegador, usar un core web compatible y explicar los requisitos de firmware. |
-| DuckStation | Aplicación de escritorio; no presentarla como emulador web integrado. |
+![Sony PlayStation 2](https://commons.wikimedia.org/wiki/Special:FilePath/Sony-PlayStation-2-30001.jpg)
 
-**Regla:** enlazar una descarga no es lo mismo que incrustar un emulador. Si no puede jugarse dentro de RetroHub, debe estar claramente etiquetado como enlace externo o no aparecer en la sección de reproductores.
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 55 | PCSX2 | [PCSX2/pcsx2](https://github.com/PCSX2/pcsx2) | PC | No — aplicación nativa |
+| 56 | Play! | [purei/play](https://github.com/purei/play) | PC / Android | No — aplicación nativa |
+| 57 | ARMSX2 | [ARMSX2/ARMSX2](https://github.com/ARMSX2/ARMSX2) | Android / ARM64 PC | No — aplicación nativa |
+| 58 | DobieStation | [PSI-Rockin/DobieStation](https://github.com/PSI-Rockin/DobieStation) | PC | No — aplicación nativa; experimental |
+| 59 | NetherSX2 patch | [Trixarian/NetherSX2-patch](https://github.com/Trixarian/NetherSX2-patch) | Android (parche para un emulador existente) | No — herramienta auxiliar, no emulador independiente |
 
-## Requisitos de la experiencia
+## Sony PlayStation Portable (PSP)
 
-- Una tarjeta cuadrada o casi cuadrada por sistema, con una imagen real de la consola y su nombre.
-- Al pulsar la tarjeta, pedir el archivo local compatible.
-- Mostrar el reproductor dentro de RetroHub, sin redirigir a la página principal del emulador.
-- Elegir automáticamente el motor y core adecuados cuando sea posible; permitir cambiar de motor si existe una alternativa real.
-- Indicar extensiones compatibles y requisitos especiales antes de iniciar.
-- Mostrar errores comprensibles si el archivo no es compatible, falta firmware o el motor no carga.
-- Controles táctiles y modo pantalla completa cuando el motor los soporte.
-- Diseño responsive y ligero, con especial atención a Safari en iPad.
-- No afirmar que un sistema funciona hasta probar la carga y el inicio de un juego de prueba.
+![Sony PlayStation Portable (PSP)](https://commons.wikimedia.org/wiki/Special:FilePath/Sony-PSP-1000-Body.png)
 
-## BIOS, firmware y archivos de juego
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 60 | PPSSPP | [hrydgard/ppsspp](https://github.com/hrydgard/ppsspp) | PC / Android | No — aplicación nativa |
+| 61 | PPSSPP (core) | [libretro/ppsspp](https://github.com/libretro/ppsspp) | PC / Android vía RetroArch | No directamente |
+| 62 | JPCSP | [jpcsp/jpcsp](https://github.com/jpcsp/jpcsp) | PC | No — aplicación Java nativa |
 
-Algunos sistemas necesitan BIOS, firmware, archivos auxiliares o formatos especiales. RetroHub no debe incluir ni distribuir esos archivos. Si son necesarios, debe explicarlo y permitir que el usuario aporte los archivos que tenga derecho a utilizar.
+## Sony PlayStation 3 / 4
 
-Los archivos de juego deben seleccionarse desde el dispositivo del usuario. No se deben subir automáticamente al repositorio ni a un servidor de RetroHub. No incluir ROMs comerciales, BIOS ni enlaces a descargas no autorizadas.
+![Sony PlayStation 3 / 4](https://commons.wikimedia.org/wiki/Special:FilePath/Sony-PlayStation-3-CECHA01-wController-L.jpg)
 
-## Pruebas antes de publicar
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 63 | RPCS3 | [RPCS3/rpcs3](https://github.com/RPCS3/rpcs3) | PC | No — aplicación nativa |
+| 64 | shadPS4 | [shadps4-emu/shadPS4](https://github.com/shadps4-emu/shadPS4) | PC | No — aplicación nativa; compatibilidad en desarrollo |
+| 65 | fpPS4 | [red-prig/fpPS4](https://github.com/red-prig/fpPS4) | PC | No — aplicación nativa; experimental |
+| 66 | Kyty | [InoriRus/Kyty](https://github.com/InoriRus/Kyty) | PC | No — aplicación nativa; experimental |
 
-Para cada sistema que se marque como compatible:
+## Sega (Master System, Mega Drive, Saturn y Dreamcast)
 
-- [ ] El selector acepta el formato correcto.
-- [ ] El core o motor corresponde al sistema seleccionado.
-- [ ] El reproductor aparece dentro de RetroHub.
-- [ ] Un juego de prueba legal llega al menú o empieza correctamente.
-- [ ] Se comprueban audio, controles y pantalla completa.
-- [ ] Se prueba al menos en un navegador de escritorio y Safari en iPad.
-- [ ] Se documentan los requisitos de BIOS/firmware, si existen.
-- [ ] Si falla, se marca como experimental o se retira temporalmente.
+![Sega (Master System, Mega Drive, Saturn y Dreamcast)](https://commons.wikimedia.org/wiki/Special:FilePath/Sega-Genesis-Mk2-Console-Set.jpg)
 
-## Tecnologías y alojamiento
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 67 | Genesis Plus GX | [ekeeke/Genesis-Plus-GX](https://github.com/ekeeke/Genesis-Plus-GX) | PC / Android mediante front-end | No directamente |
+| 68 | BlastEm | [blastem/blastem](https://github.com/blastem/blastem) | PC | No — aplicación nativa |
+| 69 | PicoDrive (core) | [libretro/picodrive](https://github.com/libretro/picodrive) | PC / Android vía RetroArch | No directamente |
+| 70 | Genesis Plus GX (core) | [libretro/Genesis-Plus-GX](https://github.com/libretro/Genesis-Plus-GX) | PC / Android vía RetroArch | No directamente |
+| 71 | Kronos (Saturn) | [FCare/Kronos](https://github.com/FCare/Kronos) | PC | No — aplicación nativa |
+| 72 | Yabause (core) | [libretro/yabause](https://github.com/libretro/yabause) | PC / Android vía RetroArch | No directamente |
+| 73 | Beetle Saturn (core) | [libretro/beetle-saturn-libretro](https://github.com/libretro/beetle-saturn-libretro) | PC / Android vía RetroArch | No directamente |
+| 74 | Flycast | [flyinghead/flycast](https://github.com/flyinghead/flycast) | PC / Android | No — aplicación nativa |
+| 75 | Reicast | [reicast/reicast-emulator](https://github.com/reicast/reicast-emulator) | PC / Android (según builds) | No — aplicación nativa |
+| 76 | SMS Plus GX (core) | [libretro/smsplus-gx](https://github.com/libretro/smsplus-gx) | PC / Android vía RetroArch | No directamente |
 
-- HTML, CSS y JavaScript.
-- GitHub Pages para alojar la web estática.
-- Motores y datos descargados desde sus proyectos oficiales o alojados respetando sus licencias.
-- HTTPS obligatorio para APIs del navegador y cargas remotas.
-- No depender de iframes de páginas de catálogo cuando lo que se necesita es un reproductor de emulación real.
+## Atari (2600, 7800, Lynx y Jaguar)
 
-## Estructura del proyecto
+![Atari (2600, 7800, Lynx y Jaguar)](https://commons.wikimedia.org/wiki/Special:FilePath/Atari-2600-Wood-4Sw-Set.jpg)
 
-```
-RetroHub/
-├── index.html
-├── assets/
-│   ├── css/
-│   ├── js/
-│   └── images/
-├── guias/
-├── robots.txt
-├── sitemap.xml
-└── README.md
-```
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 77 | Stella | [stella-emu/stella](https://github.com/stella-emu/stella) | PC | No — aplicación nativa |
+| 78 | Atari800 | [atari800/atari800](https://github.com/atari800/atari800) | PC | No — aplicación nativa |
+| 79 | ProSystem (core) | [libretro/prosystem-libretro](https://github.com/libretro/prosystem-libretro) | PC / Android vía RetroArch | No directamente |
+| 80 | Stella 2014 (core) | [libretro/stella2014-libretro](https://github.com/libretro/stella2014-libretro) | PC / Android vía RetroArch | No directamente |
+| 81 | Virtual Jaguar (core) | [libretro/virtualjaguar-libretro](https://github.com/libretro/virtualjaguar-libretro) | PC / Android vía RetroArch | No directamente |
 
-La estructura puede cambiar si mejora la organización, pero la página debe seguir siendo sencilla de mantener y compatible con GitHub Pages.
+## Arcade / recreativas
 
-## Licencias y créditos
+![Arcade / recreativas](https://commons.wikimedia.org/wiki/Special:FilePath/Arcade_game_machine.jpg)
 
-Cada motor conserva su propia licencia y condiciones de uso. Antes de alojar sus archivos directamente en este repositorio, comprobar las licencias, atribuciones y condiciones de redistribución. Es preferible utilizar los CDN o las instrucciones oficiales cuando estén permitidos.
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 82 | MAME | [mamedev/mame](https://github.com/mamedev/mame) | PC / Android (ports) | No — aplicación nativa |
+| 83 | FinalBurn Neo | [finalburnneo/FBNeo](https://github.com/finalburnneo/FBNeo) | PC / Android mediante front-end | No directamente |
+| 84 | MAME4droid | [seleuco/MAME4droid](https://github.com/seleuco/MAME4droid) | Android | No — aplicación Android |
+| 85 | MAME (core) | [libretro/mame](https://github.com/libretro/mame) | PC / Android vía RetroArch | No directamente |
+| 86 | FBNeo (core) | [libretro/FBNeo](https://github.com/libretro/FBNeo) | PC / Android vía RetroArch | No directamente |
 
-RetroHub es un proyecto independiente y no está afiliado a Nintendo, Sony, Sega, Atari ni a los fabricantes mencionados.
+## NEC PC Engine / TurboGrafx-16 y SNK Neo Geo
+
+![NEC PC Engine / TurboGrafx-16 y SNK Neo Geo](https://commons.wikimedia.org/wiki/Special:FilePath/NEC-PC-Engine.jpg)
+
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 87 | Geolith (Neo Geo) | [geolith/Geolith](https://github.com/geolith/Geolith) | PC | No — aplicación nativa |
+| 88 | Beetle PCE Fast (core) | [libretro/beetle-pce-fast-libretro](https://github.com/libretro/beetle-pce-fast-libretro) | PC / Android vía RetroArch | No directamente |
+| 89 | Beetle SuperGrafx (core) | [libretro/beetle-supergrafx-libretro](https://github.com/libretro/beetle-supergrafx-libretro) | PC / Android vía RetroArch | No directamente |
+| 90 | NeoCD (core) | [libretro/neocd_libretro](https://github.com/libretro/neocd_libretro) | PC / Android vía RetroArch | No directamente |
+| 91 | Mednafen PCE (core) | [libretro/mednafen-pce-fast-libretro](https://github.com/libretro/mednafen-pce-fast-libretro) | PC / Android vía RetroArch | No directamente |
+
+## Ordenadores clásicos (Commodore, Amiga, Atari ST y PC)
+
+![Ordenadores clásicos (Commodore, Amiga, Atari ST y PC)](https://commons.wikimedia.org/wiki/Special:FilePath/Commodore-64-Computer.png)
+
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 92 | VICE | [VICE-Team/svn-mirror](https://github.com/VICE-Team/svn-mirror) | PC / Android (ports) | No — aplicación nativa |
+| 93 | FS-UAE | [FrodeSolheim/fs-uae](https://github.com/FrodeSolheim/fs-uae) | PC | No — aplicación nativa |
+| 94 | Hatari | [hatari/hatari](https://github.com/hatari/hatari) | PC | No — aplicación nativa |
+| 95 | DOSBox Staging | [DOSBox-Staging/dosbox-staging](https://github.com/DOSBox-Staging/dosbox-staging) | PC | No — aplicación nativa |
+| 96 | DOSBox-X | [joncampbell123/dosbox-x](https://github.com/joncampbell123/dosbox-x) | PC | No — aplicación nativa |
+| 97 | v86 | [copy/v86](https://github.com/copy/v86) | PC / web | Sí, como proyecto web; no es una app de consola |
+| 98 | 86Box | [86Box/86Box](https://github.com/86Box/86Box) | PC | No — aplicación nativa |
+
+## Microsoft Xbox / Xbox 360
+
+![Microsoft Xbox / Xbox 360](https://commons.wikimedia.org/wiki/Special:FilePath/Xbox-Console.jpg)
+
+| # | Emulador / proyecto | GitHub | Instalación | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 99 | xemu | [xemu-project/xemu](https://github.com/xemu-project/xemu) | PC | No — aplicación nativa |
+| 100 | Xenia | [xenia-project/xenia](https://github.com/xenia-project/xenia) | PC | No — aplicación nativa |
+
+---
+
+## Notas importantes para RetroHub
+
+- **No se debe abrir un repositorio como si fuera el emulador.** Un enlace a GitHub sirve para descargar o consultar el proyecto; no inicia un juego dentro de RetroHub.
+- Para reproducir dentro de la web hay que integrar un motor web real y probado, por ejemplo [EmulatorJS](https://github.com/EmulatorJS/EmulatorJS) o [WebRetro](https://github.com/BinBashBanana/webretro), y comprobar que el sistema y el core concreto estén disponibles en esa versión.
+- Los proyectos marcados como *core* son componentes para un frontend como RetroArch; no deben presentarse como aplicaciones independientes.
+- Algunos repositorios de la lista son experimentales, forks, cores o proyectos archivados. No se debe prometer que ejecuten todos los juegos ni que tengan APK oficial.
+- Antes de publicar una tarjeta, comprobar el enlace, la licencia, la plataforma, el estado del proyecto y las instrucciones de instalación.
+- No se incluyen ROMs, BIOS ni firmware. El usuario debe aportar archivos que tenga derecho a utilizar.
+
+## Referencias de catálogo
+
+- [Awesome Emulators — listado comunitario por sistemas](https://github.com/DerekTurtleRoe/awesome-emulators)
+- [Awesome Android Emulators](https://github.com/daedric7/awesome-emulators-android)
+- [GitHub — tema emulators](https://github.com/topics/emulators)
+
+RetroHub es un proyecto independiente y no está afiliado a Nintendo, Sony, Sega, Atari, Microsoft ni a otros fabricantes mencionados.

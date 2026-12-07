@@ -122,7 +122,7 @@ const systems=[
 ["gba","Game Boy Advance","Nintendo","mgba","gba"],
 ["n64","Nintendo 64","Nintendo","mupen64plus_next","n64"],
 ["nds","Nintendo DS","Nintendo","melonds","nds"],
-["3ds","Nintendo 3DS","Nintendo","azahar","3ds"],
+["3ds","Nintendo 3DS","Nintendo","azahar-web","3ds"],
 ["vb","Virtual Boy","Nintendo","beetle_vb","vb"],
 ["psx","PlayStation / PS1","Sony","pcsx_rearmed","psx"],
 ["psp","PlayStation Portable","Sony","ppsspp","psp"],
@@ -153,6 +153,58 @@ const systems=[
 ["ws","WonderSwan / Color","Bandai","mednafen_wswan","ws"],
 ["dos","MS-DOS / PC","PC","dosbox_pure","dos"]
 ].map(([id,name,maker,core,img])=>({id,name,maker,core,img:img?assets[img]:null}));let index=0,romObjectUrl=null,currentRom=null;
+let azaharIframe=null,azaharApp=null,azaharInitPromise=null;
+const AZAHAR_FRONTEND_URL="https://cdn.jsdelivr.net/gh/SomeRandomFella/Azahar-Web@main/index.html";
+const AZAHAR_FRONTEND_BASE=new URL(".",AZAHAR_FRONTEND_URL).href;
+function disposeAzahar(){
+  try{azaharApp?.stopCore?.()}catch(_){}
+  if(azaharIframe){azaharIframe.remove();azaharIframe=null}
+  azaharApp=null;azaharInitPromise=null;
+}
+async function startAzahar(){
+  if(azaharInitPromise)return azaharInitPromise;
+  azaharInitPromise=(async()=>{
+    const [pageResponse,appResponse]=await Promise.all([
+      fetch(AZAHAR_FRONTEND_URL,{mode:"cors"}),
+      fetch(new URL("app.js",AZAHAR_FRONTEND_BASE),{mode:"cors"})
+    ]);
+    if(!pageResponse.ok)throw new Error("No se pudo descargar la interfaz de Azahar ("+pageResponse.status+")");
+    if(!appResponse.ok)throw new Error("No se pudo descargar el motor web de Azahar ("+appResponse.status+")");
+    let page=await pageResponse.text();
+    let appCode=await appResponse.text();
+    page=page.replace('new URLSearchParams(window.location.search).get("embed") === "1"',"true");
+    appCode=appCode.replace(/new URL\\(([^,]+),\\s*window\\.location\\.href\\)/g,"new URL($1, document.baseURI || window.location.href)");
+    appCode=appCode.replace(/<\\/script/gi,"<\\\\/script");
+    const inlineScript="<script>\\n"+appCode+"\\n<\\/script>";
+    if(!/<script[^>]*src=["']\\.\\/app\\.js["'][^>]*>\\s*<\\/script>/i.test(page))throw new Error("La versión de Azahar no contiene el punto de entrada app.js esperado");
+    page=page.replace(/<script[^>]*src=["']\\.\\/app\\.js["'][^>]*>\\s*<\\/script>/i,inlineScript);
+    page=page.replace(/<head([^>]*)>/i,'<head$1>\\n<base href="'+AZAHAR_FRONTEND_BASE+'">');
+    const frame=document.createElement("iframe");
+    frame.title="Azahar Nintendo 3DS";
+    frame.allow="fullscreen; gamepad";
+    frame.setAttribute("allowfullscreen","");
+    frame.style.cssText="width:100%;height:100%;border:0;display:block;background:#000";
+    $("game").replaceChildren(frame);
+    azaharIframe=frame;
+    await new Promise((resolve,reject)=>{
+      frame.addEventListener("load",resolve,{once:true});
+      frame.addEventListener("error",()=>reject(new Error("No se pudo iniciar el reproductor de Azahar")),{once:true});
+      frame.srcdoc=page;
+    });
+    const start=Date.now();
+    while(Date.now()-start<30000){
+      azaharApp=frame.contentWindow?.AzaharWebApp||null;
+      if(azaharApp)break;
+      await new Promise(resolve=>setTimeout(resolve,50));
+    }
+    if(!azaharApp)throw new Error("Azahar no ha terminado de preparar su interfaz");
+    await azaharApp.loadCore();
+    const bytes=new Uint8Array(await currentRom.arrayBuffer());
+    const booted=await azaharApp.bootRomData(currentRom.name,bytes);
+    if(booted===false)throw new Error("Azahar no ha podido iniciar este archivo. Comprueba que sea una ROM 3DS compatible y esté descifrada.");
+  })();
+  try{return await azaharInitPromise}catch(error){disposeAzahar();throw error}
+}
 const $=id=>document.getElementById(id);
 function render(){const s=systems[index];$("slide").classList.add("changing");window.setTimeout(()=>{$("consoleImage").hidden=!s.img;$("imageFallback").hidden=!!s.img;if(s.img){$("imageFallback").textContent="Imagen no disponible · "+s.name;$("consoleImage").onerror=()=>{$("consoleImage").hidden=true;$("imageFallback").hidden=false};$("consoleImage").src=s.img}else{$("consoleImage").removeAttribute("src");$("imageFallback").textContent="Imagen no disponible · "+s.name}$("consoleImage").alt=s.name;$("consoleName").textContent=s.name;$("maker").textContent=s.maker;$("count").textContent=String(index+1).padStart(2,"0")+" / "+String(systems.length).padStart(2,"0");$("slide").classList.remove("changing")},130)}
 function move(dir){index=(index+dir+systems.length)%systems.length;render()}
@@ -166,10 +218,32 @@ $("catalog").addEventListener("touchstart",e=>{touchX=e.changedTouches[0].client
 $("catalog").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25)move(dx<0?1:-1)},{passive:true});
 window.addEventListener("keydown",e=>{if($("catalog").style.display!=="none"){if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1)}});
 $("romInput").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;currentRom=f;$("fileName").textContent=f.name+" · "+(f.size/1048576).toFixed(1)+" MB";launch()});
-function launch(){if(!currentRom)return;if(romObjectUrl)URL.revokeObjectURL(romObjectUrl);romObjectUrl=URL.createObjectURL(currentRom);$("romScreen").style.display="none";$("player").style.display="block";$("loadError").style.display="none";const s=systems[index];const game=$("game");game.innerHTML="";const old=document.getElementById("ejs-loader");if(old)old.remove();["EJS_player","EJS_core","EJS_gameUrl","EJS_pathtodata","EJS_startOnLoaded","EJS_fullscreenOnLoaded","EJS_gameName","EJS_color","EJS_backgroundColor","EJS_askBeforeExit","EJS_onExit"].forEach(k=>{try{delete window[k]}catch(_){window[k]=undefined}});window.EJS_player="#game";window.EJS_core=s.core;window.EJS_gameUrl=romObjectUrl;window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_startOnLoaded=true;window.EJS_fullscreenOnLoaded=true;window.EJS_gameName=currentRom.name;window.EJS_color="#d8d8d8";window.EJS_backgroundColor="#000000";window.EJS_askBeforeExit=false;const script=document.createElement("script");script.id="ejs-loader";script.src="https://cdn.emulatorjs.org/stable/data/loader.js";script.onerror=()=>{$("loadError").style.display="flex";$("loadError").textContent="No se pudo cargar EmulatorJS. Comprueba tu conexión y vuelve a elegir la ROM."};document.body.appendChild(script)}
-function openRomPicker(){const s=systems[index];$("player").style.display="none";$("romScreen").style.display="flex";$("romImage").hidden=!s.img;if(s.img)$("romImage").src=s.img;$("romTitle").textContent="Cambiar ROM · "+s.name;$("fileName").textContent="";$("romInput").value="";$("romInput").click()}
+async function launch(){
+  if(!currentRom)return;
+  disposeAzahar();
+  if(romObjectUrl){URL.revokeObjectURL(romObjectUrl);romObjectUrl=null}
+  romObjectUrl=URL.createObjectURL(currentRom);
+  $("romScreen").style.display="none";
+  $("player").style.display="block";
+  $("loadError").style.display="none";
+  const s=systems[index];
+  const game=$("game");
+  game.innerHTML="";
+  const old=document.getElementById("ejs-loader");if(old)old.remove();
+  ["EJS_player","EJS_core","EJS_gameUrl","EJS_pathtodata","EJS_startOnLoaded","EJS_fullscreenOnLoaded","EJS_gameName","EJS_color","EJS_backgroundColor","EJS_askBeforeExit","EJS_onExit"].forEach(k=>{try{delete window[k]}catch(_){window[k]=undefined}});
+  if(s.id==="3ds"){
+    startAzahar().catch(error=>{
+      $("loadError").style.display="flex";
+      $("loadError").textContent="Error al iniciar Azahar: "+(error?.message||String(error));
+    });
+    return;
+  }
+  window.EJS_player="#game";window.EJS_core=s.core;window.EJS_gameUrl=romObjectUrl;window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";window.EJS_startOnLoaded=true;window.EJS_fullscreenOnLoaded=true;window.EJS_gameName=currentRom.name;window.EJS_color="#d8d8d8";window.EJS_backgroundColor="#000000";window.EJS_askBeforeExit=false;
+  const script=document.createElement("script");script.id="ejs-loader";script.src="https://cdn.emulatorjs.org/stable/data/loader.js";script.onerror=()=>{$("loadError").style.display="flex";$("loadError").textContent="No se pudo cargar EmulatorJS. Comprueba tu conexión y vuelve a elegir la ROM."};document.body.appendChild(script)
+}
+function openRomPicker(){disposeAzahar();const s=systems[index];$("player").style.display="none";$("romScreen").style.display="flex";$("romImage").hidden=!s.img;if(s.img)$("romImage").src=s.img;$("romTitle").textContent="Cambiar ROM · "+s.name;$("fileName").textContent="";$("romInput").value="";$("romInput").click()}
 $("changeRom").onclick=openRomPicker;
-$("goBack").onclick=()=>{if(romObjectUrl){URL.revokeObjectURL(romObjectUrl);romObjectUrl=null}currentRom=null;$("player").style.display="none";$("romScreen").style.display="none";$("catalog").style.display="flex";$("game").innerHTML="";render()};
+$("goBack").onclick=()=>{disposeAzahar();if(romObjectUrl){URL.revokeObjectURL(romObjectUrl);romObjectUrl=null}currentRom=null;$("player").style.display="none";$("romScreen").style.display="none";$("catalog").style.display="flex";$("game").innerHTML="";render()};
 render();
 </script>
 </body>

@@ -1,6 +1,44 @@
-# RetroHub — Catálogo de 109 emuladores
+# RetroHub
 
-**Objetivo:** reunir 109 proyectos de emulación con enlaces directos a sus repositorios de GitHub, organizados por consola o sistema. Esta lista es un directorio para instalar en ordenador o Android; no significa que todos los proyectos funcionen dentro de RetroHub.
+**RetroHub es una página web independiente creada por el autor de este repositorio para reunir la experiencia de los videojuegos clásicos y la emulación en un solo sitio.** Este proyecto está en desarrollo y su objetivo es ofrecer una interfaz sencilla, visual y cómoda para descubrir sistemas retro y jugar desde el navegador cuando exista un emulador web compatible.
+
+## ¿Qué ofrece RetroHub?
+
+- **Catálogo de consolas y sistemas:** una selección de plataformas clásicas organizada para que puedas recorrerlas y elegir qué sistema quieres usar.
+- **Interfaz visual:** una portada de consola destacada que puedes cambiar para explorar el catálogo, con una presentación centrada en las imágenes y sin elementos innecesarios.
+- **Selección de ROM local:** cuando eliges un juego, puedes cargar un archivo compatible desde tu propio dispositivo. El archivo se utiliza localmente en el navegador; RetroHub no lo sube a este repositorio.
+- **Juego desde el navegador:** para los sistemas compatibles, RetroHub utiliza EmulatorJS como motor externo de emulación. La compatibilidad depende del sistema, del core disponible, del archivo seleccionado y del navegador.
+- **Controles para volver y cambiar de juego:** la interfaz permite regresar al catálogo o seleccionar otra ROM sin tener que navegar por páginas distintas.
+- **Diseño pensado para pantallas táctiles:** la página busca ser cómoda tanto en ordenador como en dispositivos móviles y tablets. El rendimiento puede variar según el dispositivo y el juego.
+
+## Cómo se utiliza
+
+1. Abre RetroHub desde la página publicada.
+2. Desplázate por el catálogo y selecciona una consola o sistema.
+3. Elige un archivo de juego compatible desde tu dispositivo.
+4. Si el sistema y el archivo son compatibles, el emulador se iniciará en la propia página.
+5. Usa los controles disponibles para jugar, cambiar de ROM o volver al catálogo.
+
+**Importante:** no todos los sistemas del catálogo tienen necesariamente emulación integrada. Algunos enlaces son referencias a proyectos externos y no ejecutan juegos dentro de RetroHub. No se incluyen ROMs, BIOS ni firmware: cada usuario debe aportar archivos que tenga derecho a utilizar.
+
+## Tecnología y créditos de terceros
+
+### EmulatorJS
+
+RetroHub utiliza **[EmulatorJS](https://github.com/EmulatorJS/EmulatorJS)** como proyecto de terceros para ofrecer emulación en el navegador. **EmulatorJS no ha sido creado por el autor de RetroHub**: su autor principal y titular del aviso de copyright del proyecto es **Ethan O'Brien**.
+
+- **Licencia de EmulatorJS:** GNU General Public License, versión 3 o posterior (**GPL-3.0-or-later**).
+- **Repositorio oficial:** [EmulatorJS en GitHub](https://github.com/EmulatorJS/EmulatorJS).
+- **Texto oficial de la licencia:** [LICENSE — GPL](https://github.com/EmulatorJS/EmulatorJS/blob/main/LICENSE).
+
+RetroHub reconoce la autoría de EmulatorJS y enlaza su licencia. EmulatorJS es un componente independiente y sus créditos no implican que su autor haya creado, aprobado o esté afiliado a RetroHub. Los núcleos de emulación y otros recursos de terceros pueden tener licencias y autores diferentes; consulta sus respectivos repositorios para conocer sus condiciones.
+
+### Proyecto RetroHub
+
+La interfaz, la organización del catálogo y el trabajo de integración de esta página forman parte de RetroHub. Este README no declara que RetroHub sea propietario de EmulatorJS, de los emuladores externos, de las marcas de consolas ni de los juegos. La licencia de los archivos originales de RetroHub deberá consultarse en el archivo `LICENSE` del repositorio, si se incorpora uno.
+
+---
+
 
 **Leyenda:** PC = Windows/macOS/Linux según el proyecto; Android = aplicación o port disponible; «vía RetroArch» = core que se instala desde RetroArch y no suele ser una app independiente. Los repositorios pueden cambiar de estado, archivarse o dejar de publicar APKs. Comprueba siempre la sección Releases y los requisitos del proyecto antes de instalar.
 

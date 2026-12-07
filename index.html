@@ -219,7 +219,7 @@ function render(){const s=systems[index];$("slide").classList.add("changing");wi
 function move(dir){index=(index+dir+systems.length)%systems.length;render()}
 function backToCatalog(){currentRom=null;$("romInput").value="";$("romScreen").style.display="none";$("catalog").style.display="flex";render()}
 $("romBack").addEventListener("click",backToCatalog);
-function choose(){const s=systems[index];$("catalog").style.display="none";$("romScreen").style.display="flex";$("romImage").hidden=!s.img;if(s.img)$("romImage").src=s.img;$("romTitle").textContent="Carga tu "+s.name;$("fileName").textContent="";$("romInput").value="";$("romInput").accept=s.id==="3ds"?".3ds,.cci,.cxi,.app,.bin,.zip":"";$("romInput").click()}
+function choose(){const s=systems[index];$("catalog").style.display="none";$("romScreen").style.display="flex";$("romImage").hidden=!s.img;if(s.img)$("romImage").src=s.img;$("romTitle").textContent="Carga tu "+s.name;$("fileName").textContent="";$("romInput").value="";$("romInput").removeAttribute("accept"); // No filtrar ROMs: Safari/iPadOS puede rechazar la extensión .3ds$("romInput").click()}
 $("slide").addEventListener("click",choose);$("slide").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose()}});
 $("prev").onclick=e=>{e.stopPropagation();move(-1)};$("next").onclick=e=>{e.stopPropagation();move(1)};
 let touchX=0,touchY=0;

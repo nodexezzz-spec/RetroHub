@@ -1,6 +1,6 @@
-# RetroHub — Catálogo de 100 emuladores
+# RetroHub — Catálogo de 109 emuladores
 
-**Objetivo:** reunir 100 proyectos de emulación con enlaces directos a sus repositorios de GitHub, organizados por consola o sistema. Esta lista es un directorio para instalar en ordenador o Android; no significa que todos los proyectos funcionen dentro de RetroHub.
+**Objetivo:** reunir 109 proyectos de emulación con enlaces directos a sus repositorios de GitHub, organizados por consola o sistema. Esta lista es un directorio para instalar en ordenador o Android; no significa que todos los proyectos funcionen dentro de RetroHub.
 
 **Leyenda:** PC = Windows/macOS/Linux según el proyecto; Android = aplicación o port disponible; «vía RetroArch» = core que se instala desde RetroArch y no suele ser una app independiente. Los repositorios pueden cambiar de estado, archivarse o dejar de publicar APKs. Comprueba siempre la sección Releases y los requisitos del proyecto antes de instalar.
 
@@ -23,6 +23,9 @@
 | 5 | FCEUmm (core) | [libretro/fceumm](https://github.com/libretro/fceumm) | PC / Android vía RetroArch | No directamente |
 | 6 | Nestopia (core) | [libretro/nestopia](https://github.com/libretro/nestopia) | PC / Android vía RetroArch | No directamente |
 | 7 | QuickNES (core) | [libretro/QuickNES](https://github.com/libretro/QuickNES) | PC / Android vía RetroArch | No directamente |
+| 101 | vNES | [Página del proyecto](https://en.softonic.com/java) | Java / legado | No — applet Java antiguo; no recomendado para navegadores actuales |
+| 102 | NESbox | [nesbox/emulator](https://github.com/nesbox/emulator) | Flash / legado | No — requiere tecnología Flash obsoleta |
+| 103 | NESCafe | [Web oficial](https://www.nescafeplay.com/) | Java / legado | No — requiere Java antiguo; enlace y disponibilidad pueden haber cambiado |
 
 ## Super Nintendo (SNES / Super Famicom)
 
@@ -50,6 +53,7 @@
 | 18 | PyBoy | [Baekalfen/PyBoy](https://github.com/Baekalfen/PyBoy) | PC | No — biblioteca/emulador |
 | 19 | Gambatte (core) | [libretro/gambatte](https://github.com/libretro/gambatte) | PC / Android vía RetroArch | No directamente |
 | 20 | Gearboy (core) | [libretro/Gearboy](https://github.com/libretro/Gearboy) | PC / Android vía RetroArch | No directamente |
+| 104 | JavaBoy | [Web del autor](http://www.millstone.demon.co.uk) | Java | No — emulador Java antiguo; compatibilidad actual no garantizada |
 
 ## Game Boy Advance
 
@@ -183,6 +187,7 @@
 | 74 | Flycast | [flyinghead/flycast](https://github.com/flyinghead/flycast) | PC / Android | No — aplicación nativa |
 | 75 | Reicast | [reicast/reicast-emulator](https://github.com/reicast/reicast-emulator) | PC / Android (según builds) | No — aplicación nativa |
 | 76 | SMS Plus GX (core) | [libretro/smsplus-gx](https://github.com/libretro/smsplus-gx) | PC / Android vía RetroArch | No directamente |
+| 105 | JavaGear | [SourceForge](https://sourceforge.net/projects/javagear/) | Java | No — emulador Java antiguo; compatibilidad actual no garantizada |
 
 ## Atari (2600, 7800, Lynx y Jaguar)
 
@@ -205,6 +210,8 @@
 | 79 | ProSystem (core) | [libretro/prosystem-libretro](https://github.com/libretro/prosystem-libretro) | PC / Android vía RetroArch | No directamente |
 | 80 | Stella 2014 (core) | [libretro/stella2014-libretro](https://github.com/libretro/stella2014-libretro) | PC / Android vía RetroArch | No directamente |
 | 81 | Virtual Jaguar (core) | [libretro/virtualjaguar-libretro](https://github.com/libretro/virtualjaguar-libretro) | PC / Android vía RetroArch | No directamente |
+| 106 | JStella | [Página oficial](http://jstella.sourceforge.net/) | Java | No — aplicación Java; no se incrusta directamente |
+| 107 | Javatari | [ppeccin/javatari.js](https://github.com/ppeccin/javatari.js) | JavaScript / web | Sí, es un proyecto JavaScript para navegador; hay que integrarlo y probarlo |
 
 ## Arcade / recreativas
 
@@ -217,6 +224,16 @@
 | 84 | MAME4droid | [seleuco/MAME4droid](https://github.com/seleuco/MAME4droid) | Android | No — aplicación Android |
 | 85 | MAME (core) | [libretro/mame](https://github.com/libretro/mame) | PC / Android vía RetroArch | No directamente |
 | 86 | FBNeo (core) | [libretro/FBNeo](https://github.com/libretro/FBNeo) | PC / Android vía RetroArch | No directamente |
+
+## Emuladores multisistema
+
+NeptunJS se presenta como un emulador web de varias consolas. Su página indica compatibilidad con Atari 2600, NES, SNES, Sega Master System, Mega Drive/Genesis y Game Boy, entre otras. Al ser un proyecto web, conviene probarlo en el navegador objetivo antes de integrarlo.
+
+[![NeptunJS](https://www.retrogames.cz/grafika/Emulatory/NeptunJS.png)](http://neptunjs.xyz/)
+
+| # | Emulador / proyecto | Enlace | Plataforma / lenguaje | ¿Incrustable directamente? |
+|---:|---|---|---|---|
+| 109 | NeptunJS | [Web oficial](http://neptunjs.xyz/) | JavaScript / web | Potencialmente; comprobar que la web siga activa y permita integración |
 
 ## NEC PC Engine / TurboGrafx-16 y SNK Neo Geo
 
@@ -243,6 +260,7 @@
 | 96 | DOSBox-X | [joncampbell123/dosbox-x](https://github.com/joncampbell123/dosbox-x) | PC | No — aplicación nativa |
 | 97 | v86 | [copy/v86](https://github.com/copy/v86) | PC / web | Sí, como proyecto web; no es una app de consola |
 | 98 | 86Box | [86Box/86Box](https://github.com/86Box/86Box) | PC | No — aplicación nativa |
+| 108 | jDosbox | [Página del proyecto](http://jdosbox.sourceforge.net/) | Java | No — emulador DOS basado en Java; no es integración web automática |
 
 ## Microsoft Xbox / Xbox 360
 
@@ -267,6 +285,10 @@ Las imágenes se cargan desde las URL directas de `upload.wikimedia.org` (no des
 - Algunos repositorios de la lista son experimentales, forks, cores o proyectos archivados. No se debe prometer que ejecuten todos los juegos ni que tengan APK oficial.
 - Antes de publicar una tarjeta, comprobar el enlace, la licencia, la plataforma, el estado del proyecto y las instrucciones de instalación.
 - No se incluyen ROMs, BIOS ni firmware. El usuario debe aportar archivos que tenga derecho a utilizar.
+
+
+
+**Nota sobre proyectos clásicos:** se han añadido varios emuladores históricos escritos en Java o Flash. Algunos dependen de tecnologías retiradas o de páginas que pueden haber dejado de funcionar. Se incluyen como referencia del catálogo, no como recomendación de instalación ni como emuladores web modernos.
 
 ## Referencias de catálogo
 

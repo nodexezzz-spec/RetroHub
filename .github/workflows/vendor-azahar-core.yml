@@ -1,0 +1,40 @@
+name: Vendor Azahar WebAssembly core
+
+on:
+  push:
+    paths:
+      - ".github/workflows/vendor-azahar-core.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  vendor-core:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout RetroHub
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download the exact Azahar core
+        run: |
+          mkdir -p emulators/azahar/Build
+          curl --fail --location --retry 3 \
+            "https://raw.githubusercontent.com/SomeRandomFella/Azahar-Web/6bc16f46031c4b4fe320307e29ddc204677386b0/Build/azahar_libretro.wasm" \
+            --output emulators/azahar/Build/azahar_libretro.wasm
+          echo "07e9f31973704701a6fa2edc0ba512022c559e5f  emulators/azahar/Build/azahar_libretro.wasm" | sha1sum --check
+
+      - name: Commit core into RetroHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add emulators/azahar/Build/azahar_libretro.wasm
+          if git diff --cached --quiet; then
+            echo "Azahar core is already present."
+            exit 0
+          fi
+          git commit -m "Add Azahar Libretro WebAssembly core"
+          git push origin HEAD:main

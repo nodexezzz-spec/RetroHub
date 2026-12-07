@@ -12,7 +12,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 body{height:100svh;min-height:100%;overscroll-behavior:none}
 #catalog{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y}
 #slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5vh 8vw 10vh;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
-#consoleImage{display:block;width:min(78vw,900px);height:min(67vh,680px);object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.12) contrast(1.08) drop-shadow(0 22px 40px #ffffff12);pointer-events:none;transition:opacity .22s ease,transform .35s ease}
+#consoleImage{display:block;width:min(78vw,900px);height:min(67vh,680px);object-fit:contain;filter:drop-shadow(0 22px 40px #ffffff12);pointer-events:none;transition:opacity .22s ease,transform .35s ease}
 #slide.changing #consoleImage{opacity:0;transform:scale(.96)}
 #consoleName{font-size:clamp(23px,3vw,39px);font-weight:700;letter-spacing:-.7px;margin:12px 0 0;text-align:center}
 #maker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-top:8px}
@@ -22,7 +22,7 @@ body{height:100svh;min-height:100%;overscroll-behavior:none}
 .nav:active{opacity:1;color:white}.nav.prev{left:10px}.nav.next{right:10px}
 #romScreen{position:fixed;inset:0;z-index:5;display:none;background:#000;align-items:center;justify-content:center;padding:24px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
 #romPanel{width:min(480px,100%);text-align:center}
-#romPanel img{width:min(52vw,280px);height:190px;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.12) contrast(1.08) drop-shadow(0 12px 30px #fff2)}
+#romPanel img{width:min(52vw,280px);height:190px;object-fit:contain;filter:drop-shadow(0 12px 30px #fff2)}
 #romPanel h1{font-size:clamp(23px,5vw,34px);margin:18px 0 8px}
 #romPanel p{color:#999;font-size:13px;line-height:1.6;margin:0 auto 25px;max-width:380px}
 .pick{display:inline-flex;align-items:center;justify-content:center;background:#f4f4f4;color:#080808;border:0;border-radius:4px;padding:15px 25px;font-size:13px;font-weight:800;letter-spacing:.5px;cursor:pointer}

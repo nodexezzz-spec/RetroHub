@@ -25,7 +25,7 @@ jobs:
           curl --fail --location --retry 3 \
             "https://raw.githubusercontent.com/SomeRandomFella/Azahar-Web/6bc16f46031c4b4fe320307e29ddc204677386b0/Build/azahar_libretro.wasm" \
             --output emulators/azahar/Build/azahar_libretro.wasm
-          echo "cf53cfad117393d93f14a34a46621510ddfe42f86dd2577811f72bd34b14ac9c  emulators/azahar/Build/azahar_libretro.wasm" | sha1sum --check
+          echo "cf53cfad117393d93f14a34a46621510ddfe42f86dd2577811f72bd34b14ac9c  emulators/azahar/Build/azahar_libretro.wasm" | sha256sum --check
 
       - name: Commit core into RetroHub
         run: |

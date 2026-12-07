@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nodexezzz-spec.github.io/RetroHub/sitemap.xml

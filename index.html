@@ -190,7 +190,7 @@ const systems=[
 ["dos","MS-DOS / PC","PC","dosbox_pure","dos"]
 ].map(([id,name,maker,core,img])=>({id,name,maker,core,img:img?assets[img]:null}));let index=0,romObjectUrl=null,currentRom=null;
 let azaharPlayer=null,azaharApp=null,azaharInitPromise=null;
-const AZAHAR_FRONTEND_URL="https://cdn.jsdelivr.net/gh/SomeRandomFella/Azahar-Web@main/index.html";
+const AZAHAR_FRONTEND_URL="https://cdn.jsdelivr.net/gh/SomeRandomFella/Azahar-Web@6bc16f46031c4b4fe320307e29ddc204677386b0/index.html";
 function disposeAzahar(){
   try{azaharPlayer?.destroy?.()}catch(_){}
   azaharPlayer=null;azaharApp=null;azaharInitPromise=null;

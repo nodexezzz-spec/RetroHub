@@ -3,121 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f0e9">
-  <title>RetroHub — Juegos y emulación clásica</title>
-  <meta name="description" content="Un directorio cuidado de emuladores, juegos homebrew y proyectos retro. Prueba EmulatorJS directamente en RetroHub con tus propios archivos.">
-  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>RetroHub — Elige una consola y juega</title>
+  <meta name="description" content="Elige una consola clásica, carga tus propios juegos y juega en el navegador.">
   <link rel="canonical" href="https://nodexezzz-spec.github.io/RetroHub/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="RetroHub — Juegos y emulación clásica">
-  <meta property="og:description" content="Emuladores, juegos independientes y una zona de juego integrada.">
-  <meta property="og:url" content="https://nodexezzz-spec.github.io/RetroHub/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b64e3d'/%3E%3Cpath d='M15 18h34v8H23v7h22v8H23v7h-8z' fill='%23fffaf1'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/main.css">
   <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-<header class="site-header">
-  <div class="shell header-inner">
-    <a class="wordmark" href="#inicio" aria-label="RetroHub, inicio"><span class="mark">R</span><span>retrohub</span></a>
-    <nav class="main-nav" aria-label="Navegación principal">
-      <a href="#jugar">Jugar</a><a href="#emuladores">Emuladores</a><a href="#juegos">Juegos</a><a href="#proyecto">El proyecto</a>
-    </nav>
-    <a class="github-link" href="https://github.com/nodexezzz-spec/RetroHub" target="_blank" rel="noopener">GitHub <span>↗</span></a>
-  </div>
-</header>
-
-<main id="inicio">
-  <section class="intro shell">
-    <div class="intro-copy">
-      <p class="overline">ARCHIVO DE CULTURA DIGITAL · Nº 01</p>
-      <h1>Los juegos<br>siguen <em>vivos.</em></h1>
-      <p class="intro-text">Un lugar para encontrar emuladores, proyectos independientes y juegos que mantienen vivo el espíritu de las máquinas clásicas.</p>
-      <div class="intro-actions"><a class="button button-dark" href="#jugar">Abrir la zona de juego <span>↓</span></a><a class="text-link" href="#emuladores">Ver el directorio</a></div>
-    </div>
-    <div class="intro-art" aria-label="Ilustración geométrica de una consola retro">
-      <div class="art-label">RETRO<br>IS A STATE<br>OF MIND</div>
-      <div class="art-disc"></div><div class="art-square"></div><div class="art-line"></div>
-      <span class="art-caption">Desde los 8 bits hasta hoy.</span>
-    </div>
-    <div class="intro-bottom"><span>Una selección independiente</span><span>Actualizado a mano · 2026</span></div>
-  </section>
-
-  <section class="play-section" id="jugar">
-    <div class="shell">
-      <div class="section-heading">
-        <div><p class="overline">01 / JUGAR AQUÍ</p><h2>Tu navegador es la consola.</h2></div>
-        <p class="section-note">EmulatorJS está integrado en esta página. Elige el sistema y carga un archivo de juego que tengas derecho a utilizar.</p>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">R</span> retrohub</a>
+    <span class="top-note">CONSOLAS · EMULACIÓN · JUEGOS CLÁSICOS</span>
+    <a class="source-link" href="https://github.com/nodexezzz-spec/RetroHub" target="_blank" rel="noopener">GitHub ↗</a>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow">TU COLECCIÓN RETRO</p>
+      <h1>¿A qué consola<br>quieres volver?</h1>
+      <p>Elige una máquina, carga tu propio archivo y juega aquí mismo.</p>
+    </section>
+    <section class="library" aria-label="Consolas disponibles">
+      <div class="library-head"><h2>Elige tu consola</h2><span id="consoleCount">Cargando sistemas…</span></div>
+      <div class="console-grid" id="consoleGrid"></div>
+    </section>
+    <section class="setup-panel" id="setupPanel" hidden>
+      <div class="setup-head"><div><p class="eyebrow">PREPARAR PARTIDA</p><h2 id="selectedTitle">Consola</h2></div><button id="closeSetup" class="close-button" type="button" aria-label="Cerrar">×</button></div>
+      <div class="setup-fields">
+        <div class="field"><label for="engineChoice">Emulador</label><select id="engineChoice"></select></div>
+        <div class="field" id="romField"><label for="romFile">Tu archivo de juego</label><input id="romFile" type="file"></div>
+        <p id="engineHelp" class="engine-help">Selecciona un archivo compatible de tu dispositivo.</p>
+        <button id="startGame" class="start-button" type="button">Abrir emulador <span>→</span></button>
       </div>
-      <div class="player-layout">
-        <div class="player-controls">
-          <label for="system">Sistema</label>
-          <select id="system">
-            <option value="nes">Nintendo Entertainment System</option>
-            <option value="snes">Super Nintendo</option>
-            <option value="gb">Game Boy / Color</option>
-            <option value="gba">Game Boy Advance</option>
-            <option value="segaMD">Mega Drive / Genesis</option>
-          </select>
-          <label for="rom">Archivo del juego</label>
-          <input id="rom" type="file" accept=".nes,.unf,.unif,.sfc,.smc,.gb,.gbc,.gba,.md,.gen,.bin,.zip">
-          <p class="field-help">El archivo se utiliza desde tu navegador. No se sube a RetroHub ni se guarda en el servidor.</p>
-          <button class="button button-red" id="launch" type="button">Cargar juego <span>→</span></button>
-          <p class="player-status" id="playerStatus" role="status" aria-live="polite">Esperando un archivo.</p>
-        </div>
-        <div class="player-screen">
-          <div class="screen-top"><span>RETROHUB PLAYER</span><span class="screen-light">● STANDBY</span></div>
-          <div id="game" class="game-canvas"><div class="screen-placeholder"><span class="crosshair">+</span><strong>READY WHEN YOU ARE</strong><small>Selecciona un sistema y un archivo para empezar.</small></div></div>
-          <div class="screen-bottom"><span>EMULATORJS</span><span>CONTROLES EN PANTALLA SEGÚN EL SISTEMA</span></div>
-        </div>
-      </div>
-      <p class="player-footnote">La primera carga necesita conexión para descargar el motor de emulación. Algunos sistemas o juegos pueden requerir archivos de firmware adicionales y el rendimiento depende del navegador y del dispositivo.</p>
-    </div>
-  </section>
-
-  <section class="shell content-section" id="emuladores">
-    <div class="section-heading">
-      <div><p class="overline">02 / SOFTWARE</p><h2>Emuladores para instalar.</h2></div>
-      <p class="section-note">Programas mantenidos por sus comunidades. Estos proyectos no se ejecutan dentro de RetroHub: visita sus páginas oficiales para descargarlos y consultar compatibilidad.</p>
-    </div>
-    <div class="directory">
-      <a class="directory-item" href="https://www.retroarch.com/" target="_blank" rel="noopener"><span class="item-index">01</span><span class="item-name">RetroArch</span><span class="item-detail">Multi-sistema · PC y móvil</span><span class="item-arrow">↗</span></a>
-      <a class="directory-item" href="https://mgba.io/" target="_blank" rel="noopener"><span class="item-index">02</span><span class="item-name">mGBA</span><span class="item-detail">Game Boy · GBC · GBA</span><span class="item-arrow">↗</span></a>
-      <a class="directory-item" href="https://melonds.kuribo64.net/" target="_blank" rel="noopener"><span class="item-index">03</span><span class="item-name">melonDS</span><span class="item-detail">Nintendo DS</span><span class="item-arrow">↗</span></a>
-      <a class="directory-item" href="https://dolphin-emu.org/" target="_blank" rel="noopener"><span class="item-index">04</span><span class="item-name">Dolphin</span><span class="item-detail">GameCube · Wii</span><span class="item-arrow">↗</span></a>
-      <a class="directory-item" href="https://www.duckstation.org/" target="_blank" rel="noopener"><span class="item-index">05</span><span class="item-name">DuckStation</span><span class="item-detail">PlayStation</span><span class="item-arrow">↗</span></a>
-      <a class="directory-item" href="https://pcsx2.net/" target="_blank" rel="noopener"><span class="item-index">06</span><span class="item-name">PCSX2</span><span class="item-detail">PlayStation 2</span><span class="item-arrow">↗</span></a>
-      <a class="directory-item" href="https://dosbox-staging.github.io/" target="_blank" rel="noopener"><span class="item-index">07</span><span class="item-name">DOSBox Staging</span><span class="item-detail">MS-DOS</span><span class="item-arrow">↗</span></a>
-      <a class="directory-item" href="https://sameboy.github.io/" target="_blank" rel="noopener"><span class="item-index">08</span><span class="item-name">SameBoy</span><span class="item-detail">Game Boy · Game Boy Color</span><span class="item-arrow">↗</span></a>
-    </div>
-    <div class="inline-note"><span class="note-mark">i</span><p><strong>¿Por qué no están incrustados?</strong> Son aplicaciones independientes, no reproductores web que permitan cargar su interfaz en otra página. Por eso enlazamos a sus sitios oficiales en lugar de mostrar un marco vacío.</p></div>
-  </section>
-
-  <section class="games-section" id="juegos">
-    <div class="shell">
-      <div class="section-heading">
-        <div><p class="overline">03 / DESCUBRIR</p><h2>Juegos y comunidades.</h2></div>
-        <p class="section-note">Sitios donde descubrir creaciones originales, homebrew y juegos web. Cada ficha lleva a la página del proyecto; no todos sus títulos permiten incrustación externa.</p>
-      </div>
-      <div class="game-tools"><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Buscar por nombre o plataforma" aria-label="Buscar juegos y comunidades"></label><div class="filters" id="filters"><button class="filter active" data-filter="all">Todo</button><button class="filter" data-filter="browser">Navegador</button><button class="filter" data-filter="homebrew">Homebrew</button><button class="filter" data-filter="retro">Retro</button></div></div>
-      <div class="game-list" id="games">
-        <a class="game-row" data-tags="browser retro" data-search="tic-80 fantasy console navegador juegos" href="https://tic80.com/play" target="_blank" rel="noopener"><span class="game-type">WEB</span><span><strong>TIC-80</strong><small>Una consola fantasy con juegos que se pueden probar online.</small></span><span class="game-arrow">↗</span></a>
-        <a class="game-row" data-tags="homebrew retro" data-search="pico-8 bbs fantasy console pixel art" href="https://www.lexaloffle.com/bbs/" target="_blank" rel="noopener"><span class="game-type">PIXEL</span><span><strong>PICO-8 BBS</strong><small>Cartuchos y creaciones de la comunidad PICO-8.</small></span><span class="game-arrow">↗</span></a>
-        <a class="game-row" data-tags="browser retro" data-search="itch.io retro browser indie html5" href="https://itch.io/games/tag-retro" target="_blank" rel="noopener"><span class="game-type">INDIE</span><span><strong>itch.io / Retro</strong><small>Juegos independientes con estética y mecánicas clásicas.</small></span><span class="game-arrow">↗</span></a>
-        <a class="game-row" data-tags="homebrew retro" data-search="gb studio game boy homebrew" href="https://itch.io/games/tag-gb-studio" target="_blank" rel="noopener"><span class="game-type">GB</span><span><strong>GB Studio</strong><small>Juegos creados por la comunidad con estilo Game Boy.</small></span><span class="game-arrow">↗</span></a>
-        <a class="game-row" data-tags="browser" data-search="js13kgames javascript html5 juegos navegador" href="https://js13kgames.com/" target="_blank" rel="noopener"><span class="game-type">HTML5</span><span><strong>js13kGames</strong><small>Pequeños juegos web creados en una competición anual.</small></span><span class="game-arrow">↗</span></a>
-        <a class="game-row" data-tags="retro" data-search="dosgames ms dos archive clásicos" href="https://www.dosgames.com/" target="_blank" rel="noopener"><span class="game-type">DOS</span><span><strong>DOS Games</strong><small>Archivo y descubrimiento de juegos de ordenador clásicos.</small></span><span class="game-arrow">↗</span></a>
-        <a class="game-row" data-tags="homebrew retro" data-search="supertux plataformas open source" href="https://www.supertux.org/" target="_blank" rel="noopener"><span class="game-type">OPEN</span><span><strong>SuperTux</strong><small>Un plataformas gratuito y de código abierto.</small></span><span class="game-arrow">↗</span></a>
-      </div>
-      <p class="no-results" id="empty" hidden>No hay resultados para esa búsqueda.</p>
-    </div>
-  </section>
-
-  <section class="shell project-section" id="proyecto">
-    <div class="project-copy"><p class="overline">04 / SOBRE RETROHUB</p><h2>Hecho para encontrar,<br>no para complicar.</h2><p>RetroHub reúne herramientas y sitios útiles en una sola página. No distribuye juegos comerciales, ROMs, BIOS ni firmware. El contenido enlazado pertenece a sus respectivos autores.</p></div>
-    <div class="project-links"><a href="guias/emuladores-retro.html">Guía de emuladores <span>↗</span></a><a href="guias/juegos-retro-gratis.html">Juegos gratis y homebrew <span>↗</span></a><a href="guias/jugar-retro-en-navegador.html">Jugar desde el navegador <span>↗</span></a><a href="https://github.com/nodexezzz-spec/RetroHub" target="_blank" rel="noopener">Código fuente en GitHub <span>↗</span></a></div>
-  </section>
-</main>
-<footer class="site-footer"><div class="shell footer-inner"><a class="wordmark" href="#inicio"><span class="mark">R</span><span>retrohub</span></a><span>Una guía independiente para la cultura del videojuego.</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+    </section>
+    <section class="player-panel" id="playerPanel" hidden>
+      <div class="player-title"><div><p class="eyebrow">REPRODUCTOR</p><h2 id="playerTitle">Ahora jugando</h2></div><button id="backToLibrary" class="back-button" type="button">Elegir otra consola ↗</button></div>
+      <div id="game" class="game-screen"><div class="loading-message">Preparando el emulador…</div></div>
+      <p class="player-disclaimer" id="playerDisclaimer">El motor y sus archivos se cargan desde sus proyectos oficiales. La compatibilidad depende del juego, el navegador y el dispositivo.</p>
+    </section>
+    <footer class="footer"><span>RETROHUB</span><span>Usa únicamente juegos y archivos que tengas derecho a utilizar.</span><a href="README.md">Cómo funciona ↗</a></footer>
+  </main>
 </body>
 </html>
